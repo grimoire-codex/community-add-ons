@@ -134,8 +134,8 @@ and the entries go in `condition.json` beside the rest.
   `textarea` fields, with long prose in a `textarea` named `description`.
 - Grimoire shows these types, read-only, in a system's **Compendium** tab once an
   admin or GM links the pack to a library system.
-- Older Grimoire releases ignore the key and store the entries as written, so
-  adding reference types to a published pack is safe.
+- Needs Grimoire 1.12.0 or later. Older releases ignore the key and store the
+  entries as written, so adding reference types to a published pack is safe.
 
 The two D&D SRD packs use it for their conditions, rules and monsters.
 

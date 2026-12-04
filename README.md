@@ -18,6 +18,7 @@ sheets**, the **content packs** they draw from, **GM screen presets**, and
 | [`content-packs/`](content-packs/) | Content packs — the spells, classes and feats a character sheet draws from, installed server-wide by an admin |
 | [`gm-screens/`](gm-screens/) | GM screen presets — a campaign's board of GM trackers, set up for a game |
 | [`skills/`](skills/) | Assistant skills — teach Claude Code and other AI assistants to organise, check and describe a Grimoire library, answer rules questions from it, and prep sessions |
+| [`integrations/`](integrations/) | Integrations - modules that bring a Grimoire library into other apps, such as Foundry VTT |
 | [`plugins/`](plugins/) | Reserved for future add-on kinds |
 | [`schema/`](schema/) | JSON Schemas that every add-on, template, theme, sheet, pack, and index are validated against |
 | [`docs/`](docs/) | Authoring reference - including the full [character sheet reference](docs/character-sheets.md) |
@@ -167,6 +168,15 @@ the person who connected them.
 ```bash
 npx skills add grimoire-codex/community-add-ons
 ```
+
+### Integrations
+
+Installed into another app, not into Grimoire. They read your library through an
+API key.
+
+| Integration | For | What it does |
+| --- | --- | --- |
+| [Grimoire Library](integrations/grimoire-foundry/) | Foundry VTT | Browse your library from Foundry, and import maps with their walls and lights, tokens and audio |
 
 Note templates are **not add-ons** — nobody installs them into a server. A GM
 browses this catalogue from inside their campaign wiki and downloads a copy into

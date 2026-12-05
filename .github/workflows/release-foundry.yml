@@ -1,0 +1,36 @@
+name: Release the Foundry module
+
+# Publishes the version in module.json once it reaches main. A push that doesn't
+# change the version releases nothing.
+on:
+  push:
+    branches: [main]
+    paths: ["integrations/grimoire-foundry/**"]
+
+permissions:
+  contents: write
+
+concurrency: release-foundry
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Release a new version
+        working-directory: integrations/grimoire-foundry
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          tag="grimoire-foundry-v$(jq -r .version module.json)"
+          if gh release view "$tag" >/dev/null 2>&1; then
+            echo "$tag is already released."
+            exit 0
+          fi
+          node --test tests/*.mjs
+          zip -r "$RUNNER_TEMP/grimoire-foundry.zip" . -x "tests/*"
+          gh release create "$tag" "$RUNNER_TEMP/grimoire-foundry.zip" module.json \
+            --target "$GITHUB_SHA" --latest=false \
+            --title "Foundry module ${tag#grimoire-foundry-v}" \
+            --notes "Install it in Foundry with the manifest URL in the module's README."

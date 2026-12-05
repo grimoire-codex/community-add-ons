@@ -1,0 +1,16 @@
+{
+  "id": "grimoire-foundry",
+  "title": "Grimoire Library",
+  "description": "Browse your self-hosted Grimoire library inside Foundry, and import its maps (with walls, doors and lights), tokens and audio.",
+  "version": "1.0.0",
+  "compatibility": { "minimum": "12" },
+  "authors": [{ "name": "Grimoire Codex", "url": "https://github.com/grimoire-codex" }],
+  "esmodules": ["scripts/main.js"],
+  "styles": ["styles/grimoire.css"],
+  "languages": [{ "lang": "en", "name": "English", "path": "lang/en.json" }],
+  "url": "https://github.com/grimoire-codex/community-add-ons/tree/main/integrations/grimoire-foundry",
+  "readme": "https://github.com/grimoire-codex/community-add-ons/blob/main/integrations/grimoire-foundry/README.md",
+  "bugs": "https://github.com/grimoire-codex/community-add-ons/issues",
+  "manifest": "https://raw.githubusercontent.com/grimoire-codex/community-add-ons/main/integrations/grimoire-foundry/module.json",
+  "download": "https://github.com/grimoire-codex/community-add-ons/releases/download/grimoire-foundry-v1.0.0/grimoire-foundry.zip"
+}

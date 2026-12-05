@@ -31,6 +31,13 @@ jobs:
           pip install pytest pymupdf
           python3 -m pytest skills/tests -q -p no:cacheprovider
 
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Test the Foundry module
+        run: node --test integrations/grimoire-foundry/tests/*.mjs
+
   # The other half of Grimoire's contract tests (grimoire issue #581). Grimoire's
   # CI checks these add-ons against its own code; this checks a change here
   # against Grimoire's current main, so an add-on PR that would break once

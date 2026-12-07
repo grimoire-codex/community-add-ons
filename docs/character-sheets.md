@@ -247,6 +247,10 @@ How values behave, which is what keeps a half-filled sheet drawing:
 - **An empty or unknown value reads as 0** in arithmetic. A level box mid-edit
   is `0`, not an error.
 - **Dividing by zero gives 0.**
+- **Text reads as a number only when it is a plain decimal**: `12`, `-3.5`,
+  `+4`, `.5`. Anything else - `1e3`, `0x10`, `1,000` - reads as 0.
+- `%` gives the remainder with the divisor's sign, so `x % 2` is 0 or 1 even
+  when `x` is negative: `-7 % 3` is 2.
 - `==` and `!=` compare values as written, so `ancestry == 'elf'` works; `<`,
   `>` and friends compare numerically.
 - In a condition, `0`, `"0"`, `"false"`, an empty string and an empty list are
@@ -256,6 +260,9 @@ How values behave, which is what keeps a half-filled sheet drawing:
   'equipped')`. A bare `equipped` would be read as a field of that name first.
 - Inside a [`<g-repeat>`](#custom-html-layout), the current row's columns are
   names too, along with `_index` (the row's position, from 0).
+- A formula fails, as one with a mistake does, when it is longer than 20,000
+  characters, nests more than 64 levels deep, or works out a number larger than
+  10^15 (a million billion).
 
 ## Function reference
 
@@ -267,7 +274,7 @@ install.
 | Function | Result |
 | --- | --- |
 | `floor(x)`, `ceil(x)` | Round down / up |
-| `round(x)`, `round(x, digits)` | Round to the nearest whole number, or to `digits` places |
+| `round(x)`, `round(x, digits)` | Round to the nearest whole number, or to `digits` places (up to 15; a negative `digits` rounds to tens, hundreds…). A half rounds away from zero: `round(2.5)` is 3, `round(-2.5)` is -3. Grimoire 1.12.0 and earlier rounded a half to the even number on the server, so `round(2.5)` was stored as 2 |
 | `abs(x)` | Absolute value |
 | `min(a, b, …)`, `max(a, b, …)` | Smallest / largest. Also takes a list: `max(column(gear, 'qty'))` |
 | `sum(a, b, …)` | Total. Also takes a list |
@@ -277,8 +284,8 @@ install.
 
 | Function | Result |
 | --- | --- |
-| `signed(x)` | A modifier as a sheet prints one: `+3`, `-1`, `+0` |
-| `concat(a, b, …)` | Values joined as text: `concat(level, 'd', 8)` is `5d8`. Empty values print as nothing; capped at 1000 characters |
+| `signed(x)` | A modifier as a sheet prints one: `+3`, `-1`, `+0`. A whole number has no `.0`: `signed(3.0)` is `+3` |
+| `concat(a, b, …)` | Values joined as text: `concat(level, 'd', 8)` is `5d8`. Empty values print as nothing, whole numbers without `.0`, and `true` and `false` in lower case; capped at 1000 characters |
 | `if(cond, a, b)` | `a` when `cond` is true, else `b` - the same as `cond ? a : b` |
 | `len(x)` | Length of a list or a string |
 | `contains(x, value)` | Whether a list (a `multiselect`) holds `value`, or text contains it (case-insensitive): `contains(skill_profs, 'Athletics')` |

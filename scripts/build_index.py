@@ -588,6 +588,10 @@ def build_content_packs() -> tuple[dict, list[str]]:
     # A pack's own content types are a sheet's, so its schema borrows the
     # sheet schema's definition by reference, resolved from this checkout.
     validator = jsonschema.Draft202012Validator(schema, registry=schema_registry())
+    # A server installs every pack for a sheet together, and a character stores
+    # a pick as its id alone, so an id must be unique across all the packs that
+    # share a schema_id, not only within one pack.
+    owner_of: dict[tuple[str, str], str] = {}
 
     for directory in sorted(p for p in PACK_DIR.iterdir() if p.is_dir()):
         meta_path = directory / "_meta.json"
@@ -619,6 +623,19 @@ def build_content_packs() -> tuple[dict, list[str]]:
         ]
         content_types: list[str] = []
         total = 0
+        schema_id = meta.get("schema_id", "")
+        pack_id = meta.get("pack_id", directory.name)
+        # The content types the sheet declares, when the sheet is in this repo,
+        # plus any the pack declares for itself in its own _meta.json: a pack
+        # may carry reference material no sheet picks from, such as conditions,
+        # rules and monsters. schema_id is not a hard reference, so a pack for
+        # a sheet hosted elsewhere is not checked.
+        sheet_path = SHEET_DIR / schema_id / f"{schema_id}.json"
+        declared = None
+        if schema_id and sheet_path.is_file():
+            declared = set(json.loads(sheet_path.read_text()).get("content_types") or {})
+            declared |= set(meta.get("content_types") or {})
+        in_pack: dict[str, str] = {}
 
         for content_file in sorted(directory.glob("*.json")):
             if content_file.name == "_meta.json":
@@ -644,7 +661,23 @@ def build_content_packs() -> tuple[dict, list[str]]:
                     continue
                 if entry_id in seen:
                     errors.append(f"{crel}: defines {entry_id!r} twice")
+                elif entry_id in in_pack:
+                    errors.append(f"{crel}: {entry_id!r} is also in {in_pack[entry_id]}")
+                elif (schema_id, entry_id) in owner_of:
+                    errors.append(
+                        f"{crel}: {entry_id!r} is also in pack "
+                        f"{owner_of[(schema_id, entry_id)]!r}, for the same sheet "
+                        f"{schema_id!r}"
+                    )
                 seen.add(entry_id)
+                in_pack.setdefault(entry_id, content_file.name)
+                owner_of.setdefault((schema_id, entry_id), pack_id)
+
+            if declared is not None and content_file.stem not in declared:
+                errors.append(
+                    f"{crel}: {content_file.stem!r} is not a content type the "
+                    f"{schema_id!r} sheet or the pack's _meta.json declares"
+                )
 
             content_types.append(content_file.stem)
             total += len(entries)

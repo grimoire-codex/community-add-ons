@@ -144,6 +144,8 @@ Installed server-wide by an admin, then imported into a campaign's ruleset. See
 | [D&D 5e SRD 5.1](content-packs/dnd-5e-srd-5-1/) | D&D 5e (2014) | CC BY 4.0 |
 | [Draw Steel: Heroes](content-packs/draw-steel-core/) | Draw Steel | Draw Steel Creator License |
 | [Pathfinder Player Core](content-packs/pf2e-player-core/) | Pathfinder 2e | ORC |
+| [Starfinder Player Core](content-packs/sf2e-player-core/) | Starfinder 2e | ORC |
+| [Starfinder Tech Core](content-packs/sf2e-tech-core/) | Starfinder 2e | ORC |
 
 ### GM screen presets
 

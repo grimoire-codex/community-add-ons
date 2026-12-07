@@ -1,0 +1,460 @@
+[
+ {
+  "_id": "athlete",
+  "name": "Athlete",
+  "boosts": "Dexterity or Strength, Free",
+  "skills": [
+   "Athletics"
+  ],
+  "either_skills": [],
+  "lore": "Sports Lore",
+  "feat": "Deadlift",
+  "feat_id": "deadlift",
+  "rarity": "Common",
+  "description": "Choose two attribute boosts. One must be to Strength or Dexterity, and one is a free attribute boost.\n\nYou're trained in the Athletics skill and the Sports Lore skill. You gain the Deadlift skill feat."
+ },
+ {
+  "_id": "bounty-hunter",
+  "name": "Bounty Hunter",
+  "boosts": "Constitution or Strength, Free",
+  "skills": [
+   "Survival"
+  ],
+  "either_skills": [],
+  "lore": "Underworld Lore",
+  "feat": "Experienced Tracker",
+  "feat_id": "",
+  "rarity": "Common",
+  "description": "Choose two attribute boosts. One must be to Strength or Constitution, and one is a free attribute boost.\n\nYou're trained in the Survival skill and the Underworld Lore skill. You gain the Experienced Tracker skill feat."
+ },
+ {
+  "_id": "city-slicker",
+  "name": "City Slicker",
+  "boosts": "Charisma or Dexterity, Free",
+  "skills": [
+   "Deception"
+  ],
+  "either_skills": [],
+  "lore": "",
+  "feat": "Face in the Crowd",
+  "feat_id": "face-in-the-crowd",
+  "rarity": "Common",
+  "description": "Choose two attribute boosts. One must be to Dexterity or Charisma, and one is a free attribute boost.\n\nYou're trained in the Deception skill and a Lore skill about a specific settlement. You gain the Face in the Crowd skill feat."
+ },
+ {
+  "_id": "cleaner",
+  "name": "Cleaner",
+  "boosts": "Charisma or Dexterity, Free",
+  "skills": [
+   "Deception"
+  ],
+  "either_skills": [],
+  "lore": "Underworld Lore",
+  "feat": "Without a Trace",
+  "feat_id": "without-a-trace",
+  "rarity": "Common",
+  "description": "Choose two attribute boosts. One must be to Dexterity or Charisma, and one is a free attribute boost.\n\nYou're trained in the Deception skill and Underworld Lore skill. You gain the Without a Trace skill feat."
+ },
+ {
+  "_id": "comedian",
+  "name": "Comedian",
+  "boosts": "Charisma or Wisdom, Free",
+  "skills": [
+   "Performance"
+  ],
+  "either_skills": [],
+  "lore": "Media Lore",
+  "feat": "Just Kidding",
+  "feat_id": "just-kidding",
+  "rarity": "Common",
+  "description": "Choose two attribute boosts. One must be to Wisdom or Charisma, and one is a free attribute boost.\n\nYou're trained in the Performance skill and the Media Lore skill. You gain the Just Kidding skill feat."
+ },
+ {
+  "_id": "corporate-agent",
+  "name": "Corporate Agent",
+  "boosts": "Charisma or Intelligence, Free",
+  "skills": [
+   "Society"
+  ],
+  "either_skills": [],
+  "lore": "Corporate Lore",
+  "feat": "Management Material",
+  "feat_id": "management-material",
+  "rarity": "Common",
+  "description": "Choose two attribute boosts. One must be to Intelligence or Charisma, and one is a free attribute boost.\n\nYou're trained in the Society skill and the Corporate Lore skill. You gain the Management Material skill feat."
+ },
+ {
+  "_id": "cyberborn",
+  "name": "Cyberborn",
+  "boosts": "Constitution or Strength, Free",
+  "skills": [
+   "Crafting"
+  ],
+  "either_skills": [],
+  "lore": "Augmentation Lore",
+  "feat": "Augmented Body",
+  "feat_id": "augmented-body",
+  "rarity": "Uncommon",
+  "description": "Choose two attribute boosts. One must be to Strength or Constitution, and one is a free attribute boost.\n\nYou're trained in the Crafting skill and the Augmentation Lore skill. You gain the Augmented Body feat."
+ },
+ {
+  "_id": "detective",
+  "name": "Detective",
+  "boosts": "Intelligence or Wisdom, Free",
+  "skills": [
+   "Society"
+  ],
+  "either_skills": [],
+  "lore": "Underworld Lore",
+  "feat": "Streetwise",
+  "feat_id": "",
+  "rarity": "Common",
+  "description": "Choose two attribute boosts. One must be to Intelligence or Wisdom, and one is a free attribute boost.\n\nYou're trained in the Society skill, and the Underworld Lore skill. You gain the Streetwise skill feat."
+ },
+ {
+  "_id": "diplomat",
+  "name": "Diplomat",
+  "boosts": "Charisma or Intelligence, Free",
+  "skills": [
+   "Diplomacy"
+  ],
+  "either_skills": [],
+  "lore": "",
+  "feat": "Group Impression",
+  "feat_id": "",
+  "rarity": "Common",
+  "description": "Choose two attribute boosts. One must be to Intelligence or Charisma, and one is a free attribute boost.\n\nYou're trained in the Diplomacy skill and one Lore skill for a planet of your choosing. You gain the Group Impression skill feat."
+ },
+ {
+  "_id": "disciple",
+  "name": "Disciple",
+  "boosts": "Free, Free",
+  "skills": [],
+  "either_skills": [],
+  "lore": "",
+  "feat": "Religious Talisman",
+  "feat_id": "religious-talisman",
+  "rarity": "Common",
+  "description": "Choose two attribute boosts. One must be an attribute specified in your deity's Divine Attribute entry, and one is a free attribute boost.\n\nYou gain the Religious Talisman skill feat even if you do not meet the feat's prerequisites."
+ },
+ {
+  "_id": "doctor",
+  "name": "Doctor",
+  "boosts": "Dexterity or Intelligence, Free",
+  "skills": [
+   "Medicine"
+  ],
+  "either_skills": [],
+  "lore": "Life Science Lore",
+  "feat": "Battle Medicine",
+  "feat_id": "battle-medicine",
+  "rarity": "Common",
+  "description": "Choose two attribute boosts. One must be to Dexterity or Intelligence, and one is a free attribute boost.\n\nYou're trained in the Medicine skill and the Life Science Lore skill. You gain the Battle Medicine skill feat."
+ },
+ {
+  "_id": "dream-prophet",
+  "name": "Dream Prophet",
+  "boosts": "Charisma or Wisdom, Free",
+  "skills": [
+   "Occultism"
+  ],
+  "either_skills": [],
+  "lore": "",
+  "feat": "Schooled in Secrets",
+  "feat_id": "",
+  "rarity": "Common",
+  "description": "Choose two attribute boosts. One must be to Wisdom or Charisma, and one is a free attribute boost.\n\nYou're trained in the Occultism skill and a Lore skill related to your choice of metaphysical topics. You gain the Schooled in Secrets skill feat."
+ },
+ {
+  "_id": "electrician",
+  "name": "Electrician",
+  "boosts": "Constitution or Intelligence, Free",
+  "skills": [
+   "Crafting"
+  ],
+  "either_skills": [],
+  "lore": "Physical Science Lore",
+  "feat": "Electrical Engineer",
+  "feat_id": "electrical-engineer",
+  "rarity": "Common",
+  "description": "Choose two attribute boosts. One must be to Constitution or Intelligence, and one is a free attribute boost.\n\nYou're trained in the Crafting skill and the Physical Science Lore skill. You gain the Electrical Engineer skill feat."
+ },
+ {
+  "_id": "emissary",
+  "name": "Emissary",
+  "boosts": "Charisma or Intelligence, Free",
+  "skills": [
+   "Society"
+  ],
+  "either_skills": [],
+  "lore": "",
+  "feat": "Multilingual",
+  "feat_id": "",
+  "rarity": "Common",
+  "description": "Choose two attribute boosts. One must be to Intelligence or Charisma, and one is a free attribute boost.\n\nYou're trained in the Society skill and a Lore Skill related to one city or region you've visited often. You gain the Multilingual skill feat."
+ },
+ {
+  "_id": "gambler",
+  "name": "Gambler",
+  "boosts": "Charisma or Dexterity, Free",
+  "skills": [
+   "Deception"
+  ],
+  "either_skills": [],
+  "lore": "Games Lore",
+  "feat": "Lie to Me",
+  "feat_id": "",
+  "rarity": "Common",
+  "description": "Choose two attribute boosts. One must be to Dexterity or Charisma, and one is a free attribute boost.\n\nYou're trained in the Deception skill, and the Games Lore skill. You gain the Lie to Me skill feat."
+ },
+ {
+  "_id": "gene-splicer",
+  "name": "Gene Splicer",
+  "boosts": "Intelligence or Strength, Free",
+  "skills": [
+   "Crafting"
+  ],
+  "either_skills": [],
+  "lore": "",
+  "feat": "Serum Crafting",
+  "feat_id": "serum-crafting",
+  "rarity": "Common",
+  "description": "Choose two attribute boosts. One must be to Strength or Intelligence, and one is a free attribute boost.\n\nYou're trained in the Crafting skill and the Augmentation or Life Science Lore skill. You gain the Serum Crafting skill feat."
+ },
+ {
+  "_id": "grifter",
+  "name": "Grifter",
+  "boosts": "Charisma or Intelligence, Free",
+  "skills": [
+   "Deception"
+  ],
+  "either_skills": [],
+  "lore": "",
+  "feat": "Charming Liar",
+  "feat_id": "",
+  "rarity": "Common",
+  "description": "Choose two attribute boosts. One must be to Intelligence or Charisma, and one is a free attribute boost.\n\nYou're trained in the Deception skill and a Lore skill related to a profession or subject you fake expertise in. You gain the Charming Liar skill feat."
+ },
+ {
+  "_id": "hacker",
+  "name": "Hacker",
+  "boosts": "Dexterity or Intelligence, Free",
+  "skills": [
+   "Computers"
+  ],
+  "either_skills": [],
+  "lore": "Infosphere Lore",
+  "feat": "Phreaker",
+  "feat_id": "phreaker",
+  "rarity": "Common",
+  "description": "Choose two attribute boosts. One must be to Dexterity or Intelligence, and one is a free attribute boost.\n\nYou're trained in the Computers skill and the Infosphere Lore skill. You gain the Phreaker skill feat."
+ },
+ {
+  "_id": "icon",
+  "name": "Icon",
+  "boosts": "Charisma or Constitution, Free",
+  "skills": [
+   "Performance"
+  ],
+  "either_skills": [],
+  "lore": "Media Lore",
+  "feat": "Impressive Performance",
+  "feat_id": "",
+  "rarity": "Common",
+  "description": "Choose two attribute boosts. One must be to Constitution or Charisma, and one is a free attribute boost.\n\nYou're trained in the Performance skill and the Media Lore skill. You gain the Impressive Performance skill feat."
+ },
+ {
+  "_id": "outlaw",
+  "name": "Outlaw",
+  "boosts": "Charisma or Strength, Free",
+  "skills": [
+   "Intimidation"
+  ],
+  "either_skills": [],
+  "lore": "Underworld Lore",
+  "feat": "Intimidating Shot",
+  "feat_id": "intimidating-shot",
+  "rarity": "Common",
+  "description": "Choose two attribute boosts. One must be to Strength or Charisma, and one is a free attribute boost.\n\nYou're trained in the Intimidation skill and the Underworld Lore skill. You gain the Intimidating Shot skill feat."
+ },
+ {
+  "_id": "prisoner",
+  "name": "Prisoner",
+  "boosts": "Constitution or Strength, Free",
+  "skills": [
+   "Stealth"
+  ],
+  "either_skills": [],
+  "lore": "Underworld Lore",
+  "feat": "Experienced Smuggler",
+  "feat_id": "",
+  "rarity": "Common",
+  "description": "Choose two attribute boosts. One must be to Strength or Constitution, and one is a free attribute boost.\n\nYou're trained in the Stealth skill, and the Underworld Lore skill. You gain the Experienced Smuggler skill feat."
+ },
+ {
+  "_id": "raised-by-belief",
+  "name": "Raised by Belief",
+  "boosts": "Free, Free",
+  "skills": [],
+  "either_skills": [],
+  "lore": "",
+  "feat": "Assurance",
+  "feat_id": "",
+  "rarity": "Common",
+  "description": "Choose two attribute boosts. One must be an attribute specified in your deity's divine attribute entry, and the other is a free attribute boost.\n\nYou're trained in the deity's listed divine skill and gain the Assurance feat with that skill."
+ },
+ {
+  "_id": "recluse",
+  "name": "Recluse",
+  "boosts": "Constitution or Wisdom, Free",
+  "skills": [
+   "Survival"
+  ],
+  "either_skills": [],
+  "lore": "",
+  "feat": "Dubious Knowledge",
+  "feat_id": "",
+  "rarity": "Common",
+  "description": "Choose two attribute boosts. One must be to Constitution or Wisdom, and one is a free attribute boost.\n\nYou're trained in the Survival skill and a Lore skill related to your former life. You gain the Dubious Knowledge skill feat."
+ },
+ {
+  "_id": "scientist",
+  "name": "Scientist",
+  "boosts": "Intelligence or Wisdom, Free",
+  "skills": [
+   "Crafting"
+  ],
+  "either_skills": [],
+  "lore": "",
+  "feat": "Assurance",
+  "feat_id": "",
+  "rarity": "Common",
+  "description": "Choose two attribute boosts. One must be to Intelligence or Wisdom, and one is a free attribute boost.\n\nYou're trained in the Crafting skill and a Lore skill related to your field of research. You gain the Assurance skill feat with that Lore skill."
+ },
+ {
+  "_id": "smuggler",
+  "name": "Smuggler",
+  "boosts": "Dexterity or Wisdom, Free",
+  "skills": [
+   "Stealth"
+  ],
+  "either_skills": [],
+  "lore": "Piracy Lore",
+  "feat": "Experienced Smuggler",
+  "feat_id": "",
+  "rarity": "Common",
+  "description": "Choose two attribute boosts. One must be to Dexterity or Wisdom, and one is a free attribute boost.\n\nYou're trained in the Stealth skill and the Piracy Lore skill. You gain the Experienced Smuggler skill feat."
+ },
+ {
+  "_id": "socialite",
+  "name": "Socialite",
+  "boosts": "Charisma or Intelligence, Free",
+  "skills": [
+   "Society"
+  ],
+  "either_skills": [],
+  "lore": "",
+  "feat": "Plant Rumor",
+  "feat_id": "plant-rumor",
+  "rarity": "Common",
+  "description": "Choose two attribute boosts. One must be to Intelligence or Charisma, and one is a free attribute boost.\n\nYou're trained in the Society skill and a Lore skill related to your home planet. You gain the Plant Rumor skill feat."
+ },
+ {
+  "_id": "space-pirate",
+  "name": "Space Pirate",
+  "boosts": "Dexterity or Strength, Free",
+  "skills": [
+   "Intimidation"
+  ],
+  "either_skills": [],
+  "lore": "Piracy Lore",
+  "feat": "Group Coercion",
+  "feat_id": "",
+  "rarity": "Common",
+  "description": "Choose two attribute boosts. One must be to Strength or Dexterity, and one is a free attribute boost.\n\nYou're trained in the Intimidation skill and the Piracy Lore skill. You gain the Group Coercion skill feat."
+ },
+ {
+  "_id": "spacefarer",
+  "name": "Spacefarer",
+  "boosts": "Constitution or Dexterity, Free",
+  "skills": [
+   "Piloting"
+  ],
+  "either_skills": [],
+  "lore": "",
+  "feat": "Express Driver",
+  "feat_id": "express-driver",
+  "rarity": "Common",
+  "description": "Choose two attribute boosts. One must be to Dexterity or Constitution, and one is a free attribute boost.\n\nYou gain the Express Driver skill feat."
+ },
+ {
+  "_id": "street-rat",
+  "name": "Street Rat",
+  "boosts": "Dexterity or Wisdom, Free",
+  "skills": [
+   "Survival"
+  ],
+  "either_skills": [],
+  "lore": "",
+  "feat": "Urban Survivalist",
+  "feat_id": "urban-survivalist",
+  "rarity": "Common",
+  "description": "Choose two attribute boosts. One must be to Dexterity or Wisdom, and one is a free attribute boost.\n\nYou're trained in the Survival skill and a Lore skill about a specific settlement. You gain the Urban Survivalist skill feat."
+ },
+ {
+  "_id": "tech-support",
+  "name": "Tech Support",
+  "boosts": "Constitution or Intelligence, Free",
+  "skills": [
+   "Computers"
+  ],
+  "either_skills": [],
+  "lore": "Business Lore",
+  "feat": "Quick Install",
+  "feat_id": "quick-install",
+  "rarity": "Common",
+  "description": "Choose two attribute boosts. One must be to Constitution or Intelligence, and one is a free attribute boost.\n\nYou're trained in the Computers skill and the Business Lore skill. You gain the Quick Install skill feat."
+ },
+ {
+  "_id": "timelost",
+  "name": "Timelost",
+  "boosts": "Free, Free",
+  "skills": [
+   "Society"
+  ],
+  "either_skills": [],
+  "lore": "History Lore",
+  "feat": "Dubious Knowledge",
+  "feat_id": "",
+  "rarity": "Common",
+  "description": "You gain two free attribute boosts.\n\nYou're trained in the Society skill and the History Lore skill. You gain the Dubious Knowledge skill feat."
+ },
+ {
+  "_id": "trooper",
+  "name": "Trooper",
+  "boosts": "Constitution or Strength, Free",
+  "skills": [
+   "Athletics"
+  ],
+  "either_skills": [],
+  "lore": "Warfare Lore",
+  "feat": "Barricade",
+  "feat_id": "barricade",
+  "rarity": "Uncommon",
+  "description": "Choose two attribute boosts. One must be to Strength or Constitution, and one is a free attribute boost.\n\nYou're trained in the Athletics skill and the Warfare Lore skill. You gain the Barricade feat."
+ },
+ {
+  "_id": "vidgamer",
+  "name": "Vidgamer",
+  "boosts": "Dexterity or Intelligence, Free",
+  "skills": [
+   "Computers"
+  ],
+  "either_skills": [],
+  "lore": "Vidgame Lore",
+  "feat": "Hologram Skeptic",
+  "feat_id": "hologram-skeptic",
+  "rarity": "Common",
+  "description": "Choose two attribute boosts. One must be to Dexterity or Intelligence, and one is a free attribute boost.\n\nYou're trained in the Computers skill and the Vidgame Lore skill. You gain the Hologram Skeptic skill feat."
+ }
+]

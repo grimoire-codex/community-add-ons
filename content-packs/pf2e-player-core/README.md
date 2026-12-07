@@ -32,6 +32,11 @@ python3 scripts/foundry-pf2e/import_pf2e.py /path/to/pf2e
 python3 scripts/build_index.py
 ```
 
+That converter serves both games Paizo publishes there: add `--system sf2e` to
+build the Starfinder packs instead, from the same checkout once its
+sparse-checkout list also covers `packs/sf2e/...`, and `--book "TITLE"` to build
+one book on its own. The command above is unchanged and still rebuilds this pack.
+
 Foundry's descriptions are HTML with its own inline macros. The importer turns
 them into plain paragraphs: `@Damage[6d6[fire]]` becomes "6d6 fire",
 `@Check[reflex|dc:20|basic]` becomes "DC 20 basic Reflex", and links to Foundry's

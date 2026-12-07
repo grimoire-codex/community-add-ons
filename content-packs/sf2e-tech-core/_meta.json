@@ -1,0 +1,13 @@
+{
+  "$schema": "../../schema/content-pack.schema.json",
+  "pack_id": "sf2e-tech-core",
+  "schema_id": "starfinder-2e",
+  "name": "Starfinder Tech Core",
+  "version": "1.0.0",
+  "description": "The ancestries, heritages, backgrounds, classes, class features, feats and spells of Starfinder Tech Core, converted from the Pathfinder Second Edition system for Foundry VTT. ORC-licensed content from that one book only.",
+  "license": "ORC",
+  "license_url": "https://paizo.com/orclicense",
+  "attribution": "ORC Notice: This product is licensed under the ORC License located at the Library of Congress at TX 9-307-067 and available online at various locations. All warranties are disclaimed as set forth therein. Attribution: This product is based on the following Licensed Material: Starfinder Tech Core © 2026 Paizo Inc. Authors: James Abendroth, Alexander Augunas, Kate Baker, James Beck, Vishesh Bhartiya, Harry Bigle, Joseph Blomquist, Tineke Bolleman, Jessica Catalan, Brite Cheney, John Curtin, Alison Cybe, Kim Frandsen, Sasha Laranoa Harving, Dustin Knight, Derry Luttrell, Mahpiya, Randal Meyer, Solomon St. John, Tony Saunders, Abbey Schnell, Sam W Tennyson, Aras Yazgan. Reserved Material: Starfinder and its trademarks are Paizo Inc.'s, and this pack is not published, endorsed, or specifically approved by Paizo Inc. Converted from the Pathfinder Second Edition system for Foundry Virtual Tabletop (https://github.com/foundryvtt/pf2e), whose code is licensed under the Apache License 2.0.",
+  "source_url": "https://github.com/foundryvtt/pf2e",
+  "source": "sf-tech-core"
+}

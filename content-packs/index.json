@@ -1,7 +1,7 @@
 {
   "$schema": "../schema/content-pack-index.schema.json",
   "version": 1,
-  "generated": "2026-11-19T23:05:22+00:00",
+  "generated": "2026-12-07T23:54:11+00:00",
   "packs": [
     {
       "pack_id": "dnd-5e-srd",
@@ -418,6 +418,148 @@
       "license": "ORC",
       "license_url": "https://paizo.com/orclicense",
       "attribution": "ORC Notice: This product is licensed under the ORC License located at the Library of Congress at TX 9-307-067 and available online at various locations. All warranties are disclaimed as set forth therein. Attribution: This product is based on the following Licensed Material: Pathfinder Player Core \u00a9 2023, Paizo Inc.; Designers: Logan Bonner, Jason Bulmahn, Stephen Radney-MacFarland, and Mark Seifter. Authors: Alexander Augunas, Kate Baker, Logan Bonner, Jason Bulmahn, Carlos Cabrera, Calder CaDavid, James Case, Eleanor Ferron, Steven Hammond, Joan Hong, Vanessa Hoskins, James Jacobs, Jenny Jarzabski, Erik Keith, Dustin Knight, Lyz Liddell, Luis Loza, Patchen Mortimer, Dennis Muldoon, Stephen Radney-MacFarland, Mikhail Rekun, David N. Ross, Michael Sayre, Mark Seifter, Kendra Leigh Speedling, Mark Thompson, Clark Valentine, Andrew White, Landon Winkler, and Linda Zayas-Palmer. Reserved Material: Pathfinder and its trademarks are Paizo Inc.'s, and this pack is not published, endorsed, or specifically approved by Paizo Inc. Converted from the Pathfinder Second Edition system for Foundry Virtual Tabletop (https://github.com/foundryvtt/pf2e), whose code is licensed under the Apache License 2.0.",
+      "source_url": "https://github.com/foundryvtt/pf2e"
+    },
+    {
+      "pack_id": "sf2e-player-core",
+      "schema_id": "starfinder-2e",
+      "name": "Starfinder Player Core",
+      "files": [
+        {
+          "name": "_meta.json",
+          "path": "content-packs/sf2e-player-core/_meta.json",
+          "sha256": "facc82195949bd25dba23d73195a9135cf46957c42e9c7b2d5f118af6e3df453",
+          "bytes": 1329
+        },
+        {
+          "name": "ancestry.json",
+          "path": "content-packs/sf2e-player-core/ancestry.json",
+          "sha256": "f5f5d1488b80463dc98eeada1381c56d8340210f19ecf82ae5fdfb7f4c977c79",
+          "bytes": 5127
+        },
+        {
+          "name": "background.json",
+          "path": "content-packs/sf2e-player-core/background.json",
+          "sha256": "c8c4eb9febe3b25f4ac396f92205a00de439752ad337b914a5eeb3020e2406de",
+          "bytes": 16084
+        },
+        {
+          "name": "class.json",
+          "path": "content-packs/sf2e-player-core/class.json",
+          "sha256": "11cd100a4ac36c1c84ff2e3020ac5ce95a0a3e509815f5d0ee117e4486670c1c",
+          "bytes": 8321
+        },
+        {
+          "name": "feat.json",
+          "path": "content-packs/sf2e-player-core/feat.json",
+          "sha256": "3be9b1b0a463f42c4bfd384ce72e675a35c043352f02ef9bc3c889da19f5af55",
+          "bytes": 292543
+        },
+        {
+          "name": "feature.json",
+          "path": "content-packs/sf2e-player-core/feature.json",
+          "sha256": "0733761809c4fe498221fc4f27f58eafb7cd05abcc967ffa54a1ca0318aa9b9e",
+          "bytes": 76722
+        },
+        {
+          "name": "heritage.json",
+          "path": "content-packs/sf2e-player-core/heritage.json",
+          "sha256": "7c8edab916cac85640c4ea5e6e3c2a876567372acbfeeab63e3ddb0b834154f8",
+          "bytes": 14789
+        },
+        {
+          "name": "spell.json",
+          "path": "content-packs/sf2e-player-core/spell.json",
+          "sha256": "a88e3746d85311ad83734f901fcac689ab34dc6723c8c7d3d8acb00aa49774ce",
+          "bytes": 170769
+        }
+      ],
+      "entry_count": 888,
+      "content_types": [
+        "ancestry",
+        "background",
+        "class",
+        "feat",
+        "feature",
+        "heritage",
+        "spell"
+      ],
+      "version": "1.0.0",
+      "description": "The ancestries, heritages, backgrounds, classes, class features, feats and spells of Starfinder Player Core, converted from the Pathfinder Second Edition system for Foundry VTT. ORC-licensed content from that one book only.",
+      "license": "ORC",
+      "license_url": "https://paizo.com/orclicense",
+      "attribution": "ORC Notice: This product is licensed under the ORC License located at the Library of Congress at TX 9-307-067 and available online at various locations. All warranties are disclaimed as set forth therein. Attribution: This product is based on the following Licensed Material: Starfinder Player Core \u00a9 2025 Paizo Inc., Authors: Jessica Catalan, Thurston Hillman, Jenny Jarzabski, Mike Kimmel, and Dustin Knight. Reserved Material: Starfinder and its trademarks are Paizo Inc.'s, and this pack is not published, endorsed, or specifically approved by Paizo Inc. Converted from the Pathfinder Second Edition system for Foundry Virtual Tabletop (https://github.com/foundryvtt/pf2e), whose code is licensed under the Apache License 2.0.",
+      "source_url": "https://github.com/foundryvtt/pf2e"
+    },
+    {
+      "pack_id": "sf2e-tech-core",
+      "schema_id": "starfinder-2e",
+      "name": "Starfinder Tech Core",
+      "files": [
+        {
+          "name": "_meta.json",
+          "path": "content-packs/sf2e-tech-core/_meta.json",
+          "sha256": "f1a57307a714cc20ff66195ede559cd346f9873bd6b336e7178620f86323df64",
+          "bytes": 1585
+        },
+        {
+          "name": "ancestry.json",
+          "path": "content-packs/sf2e-tech-core/ancestry.json",
+          "sha256": "4b37fc2c08e4a98dac4f6bea6f5fa7b58f4c5e776193c14e05663cce4c0771a2",
+          "bytes": 1692
+        },
+        {
+          "name": "background.json",
+          "path": "content-packs/sf2e-tech-core/background.json",
+          "sha256": "edd5cc5d120ad2042824028feb16f2f6ce225f64cc3d50fad772449031165caa",
+          "bytes": 7534
+        },
+        {
+          "name": "class.json",
+          "path": "content-packs/sf2e-tech-core/class.json",
+          "sha256": "7de5093d2a5bbb8ecab9085c8c23c2b162039fb556410407a3c55f52f8734881",
+          "bytes": 2690
+        },
+        {
+          "name": "feat.json",
+          "path": "content-packs/sf2e-tech-core/feat.json",
+          "sha256": "732a9ae44648e755b5b4bf9e46ec763199e455b8e625265cc400aad11b1636be",
+          "bytes": 184317
+        },
+        {
+          "name": "feature.json",
+          "path": "content-packs/sf2e-tech-core/feature.json",
+          "sha256": "08e014a1b19c23b5422f63977e55327a3b0144ac5cf5e2c4e2ec807cf8cff26d",
+          "bytes": 37868
+        },
+        {
+          "name": "heritage.json",
+          "path": "content-packs/sf2e-tech-core/heritage.json",
+          "sha256": "eb6c6d271bc14c0305cf9e9a6865f0fccc1b654e33f97cfea5ab17174a744fba",
+          "bytes": 7222
+        },
+        {
+          "name": "spell.json",
+          "path": "content-packs/sf2e-tech-core/spell.json",
+          "sha256": "f0eed7a487fcb7fbf4afdb119ef8e9dc68bc85efd9c9abbd6634ba3a6c501d74",
+          "bytes": 88082
+        }
+      ],
+      "entry_count": 498,
+      "content_types": [
+        "ancestry",
+        "background",
+        "class",
+        "feat",
+        "feature",
+        "heritage",
+        "spell"
+      ],
+      "version": "1.0.0",
+      "description": "The ancestries, heritages, backgrounds, classes, class features, feats and spells of Starfinder Tech Core, converted from the Pathfinder Second Edition system for Foundry VTT. ORC-licensed content from that one book only.",
+      "license": "ORC",
+      "license_url": "https://paizo.com/orclicense",
+      "attribution": "ORC Notice: This product is licensed under the ORC License located at the Library of Congress at TX 9-307-067 and available online at various locations. All warranties are disclaimed as set forth therein. Attribution: This product is based on the following Licensed Material: Starfinder Tech Core \u00a9 2026 Paizo Inc. Authors: James Abendroth, Alexander Augunas, Kate Baker, James Beck, Vishesh Bhartiya, Harry Bigle, Joseph Blomquist, Tineke Bolleman, Jessica Catalan, Brite Cheney, John Curtin, Alison Cybe, Kim Frandsen, Sasha Laranoa Harving, Dustin Knight, Derry Luttrell, Mahpiya, Randal Meyer, Solomon St. John, Tony Saunders, Abbey Schnell, Sam W Tennyson, Aras Yazgan. Reserved Material: Starfinder and its trademarks are Paizo Inc.'s, and this pack is not published, endorsed, or specifically approved by Paizo Inc. Converted from the Pathfinder Second Edition system for Foundry Virtual Tabletop (https://github.com/foundryvtt/pf2e), whose code is licensed under the Apache License 2.0.",
       "source_url": "https://github.com/foundryvtt/pf2e"
     }
   ]

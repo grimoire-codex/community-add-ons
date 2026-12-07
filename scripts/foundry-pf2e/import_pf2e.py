@@ -1,15 +1,26 @@
 #!/usr/bin/env python3
-"""Build the pf2e-player-core content pack from the Foundry VTT pf2e system.
+"""Build content packs from the Foundry VTT pf2e system, which carries the rules
+content of both Pathfinder and Starfinder.
 
     git clone --depth 1 --filter=blob:none --sparse https://github.com/foundryvtt/pf2e.git
     cd pf2e && git sparse-checkout set packs/pf2e/ancestries packs/pf2e/ancestry-features \\
         packs/pf2e/heritages packs/pf2e/backgrounds packs/pf2e/classes \\
-        packs/pf2e/class-features packs/pf2e/feats packs/pf2e/spells
+        packs/pf2e/class-features packs/pf2e/feats packs/pf2e/spells \\
+        packs/sf2e/ancestries packs/sf2e/ancestry-features packs/sf2e/heritages \\
+        packs/sf2e/backgrounds packs/sf2e/classes packs/sf2e/class-features \\
+        packs/sf2e/feats packs/sf2e/spells
+    # then, from this repository
     python3 scripts/foundry-pf2e/import_pf2e.py /path/to/pf2e
+    python3 scripts/foundry-pf2e/import_pf2e.py /path/to/pf2e --system sf2e
+    python3 scripts/foundry-pf2e/import_pf2e.py /path/to/pf2e --system sf2e --book "Starfinder Tech Core"
 
-Every Foundry item records the book it comes from and that book's licence. This
-takes **Pathfinder Player Core only**, and only items Foundry marks as ORC - the
-remastered core book, whose rules Paizo publishes under the ORC License. Other
+`--system` is `pf2e` (the default) or `sf2e`, and chooses that game's skills,
+class spell traditions, reserved-material denylist and output packs. Without
+`--book` a run builds every book of the system; with it, only that book.
+
+Every Foundry item records the book it comes from and that book's licence. Each
+pack takes **one book only**, and only items Foundry marks as ORC - Paizo's
+remastered core books, whose rules it publishes under the ORC License. Other
 books are left out even when they are ORC too, the way the Draw Steel pack
 takes only its core book.
 
@@ -19,11 +30,13 @@ what a sheet's text fields hold - and **rules text only**. Paizo licenses its
 rules under ORC but keeps its world as Reserved Material, so colour text goes:
 an ancestry's or class's description becomes a summary of what it gives, a
 background, heritage, feature or feat loses its lead-in, and any sentence,
-section or entry naming a deity, place, plane or organisation is dropped. Ids are slugs of the names, unique across the
-whole pack because a character stores a pick as the id alone.
+section or entry naming a deity, place, plane or organisation is dropped. Each
+game's terms are a data file under `reserved/`. Ids are slugs of the names,
+unique across the whole run because a character stores a pick as the id alone.
 """
 from __future__ import annotations
 
+import argparse
 import glob
 import html
 import json
@@ -31,25 +44,52 @@ import os
 import pathlib
 import re
 import sys
+from typing import NoReturn
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
-PACK = ROOT / "content-packs" / "pf2e-player-core"
-BOOK = "Pathfinder Player Core"
+
+SYSTEMS = {
+    "pf2e": {
+        "books": {"Pathfinder Player Core": "pf2e-player-core"},
+        "skills": ["Acrobatics", "Arcana", "Athletics", "Crafting", "Deception", "Diplomacy",
+                   "Intimidation", "Medicine", "Nature", "Occultism", "Performance", "Religion",
+                   "Society", "Stealth", "Survival", "Thievery"],
+        "traditions": {"Bard": "Occult", "Cleric": "Divine", "Druid": "Primal", "Wizard": "Arcane",
+                       # A witch's tradition comes from their patron, so it is chosen.
+                       "Witch": ""},
+        "tradition_fallback": "your patron's",
+    },
+    "sf2e": {
+        "books": {"Starfinder Player Core": "sf2e-player-core",
+                  "Starfinder Tech Core": "sf2e-tech-core"},
+        "skills": ["Acrobatics", "Arcana", "Athletics", "Computers", "Crafting", "Deception",
+                   "Diplomacy", "Intimidation", "Medicine", "Nature", "Occultism", "Performance",
+                   "Piloting", "Religion", "Society", "Stealth", "Survival", "Thievery"],
+        # A Mystic's tradition comes from its connection and a Witchwarper's from its
+        # paradox, so both are chosen; a Technomancer's is always arcane, which
+        # Foundry's class data does not record.
+        "traditions": {"Mystic": "", "Witchwarper": "", "Technomancer": "Arcane"},
+        "tradition_fallback": "your chosen",
+    },
+}
 
 ATTRIBUTES = {"str": "Strength", "dex": "Dexterity", "con": "Constitution",
               "int": "Intelligence", "wis": "Wisdom", "cha": "Charisma"}
-SKILLS = ["Acrobatics", "Arcana", "Athletics", "Crafting", "Deception", "Diplomacy",
-          "Intimidation", "Medicine", "Nature", "Occultism", "Performance", "Religion",
-          "Society", "Stealth", "Survival", "Thievery"]
 SIZES = {"tiny": "Tiny", "sm": "Small", "med": "Medium", "lg": "Large", "huge": "Huge",
          "grg": "Gargantuan"}
 RANKS = ["Untrained", "Trained", "Expert", "Master", "Legendary"]
 ACTIONS = {"1": "[one action]", "2": "[two actions]", "3": "[three actions]",
            "A": "[one action]", "D": "[two actions]", "T": "[three actions]",
            "R": "[reaction]", "F": "[free action]"}
-TRADITIONS = {"Bard": "Occult", "Cleric": "Divine", "Druid": "Primal", "Wizard": "Arcane",
-              # A witch's tradition comes from their patron, so it is chosen.
-              "Witch": ""}
+
+
+# --- errors ---------------------------------------------------------------------
+
+
+def fail(message: str) -> NoReturn:
+    """One error line naming what it concerns, and a non-zero exit."""
+    print(message, file=sys.stderr)
+    raise SystemExit(1)
 
 
 def slug(text: str) -> str:
@@ -126,29 +166,22 @@ def text(markup: str | None) -> str:
 
 # --- rules text only ------------------------------------------------------------
 
-#: Paizo's setting: deities, places, planes and organisations. Under the ORC
-#: License these are Reserved Material - Paizo licenses the rules, not the world
-#: - so no sentence naming one is carried, and no entry named after one.
-RESERVED = re.compile(r"\b(" + "|".join([
-    # the world and its regions
-    "Golarion", "Inner Sea", "Absalom", "Varisia", "Tian Xia", "Avistan", "Garund", "Casmaron",
-    "Arcadia", "Cheliax", "Andoran", "Taldor", "Qadira", "Osirion", "Katapesh", "Numeria",
-    "Ustalav", "Geb", "Nex", "Mwangi", "Galt", "Isger", "Kyonin", "Highhelm", "Sarkoris",
-    "Worldwound", "Lastwall", "Belkzen", "Irrisen", "Mendev", "Brevoy", "Rahadoum", "Thuvia",
-    "Jalmer\\w*", "Vudra", "Alkenstar", "Nidal", "Razmir", "Druma", "Starstone",
-    # the planes
-    "First World", "Netherworld", "Boneyard", "Maelstrom", "Abaddon", "Nirvana", "Elysium",
-    "Axis", "Heaven", "Hell", "Abyss", "Shadow Plane", "Plane of \\w+", "Great Beyond",
-    # organisations and villains
-    "Pathfinder Society", "Magaambya", "Arclords", "Tar-Baphon", "Whispering Tyrant",
-    # deities
-    "Nethys", "Sarenrae", "Iomedae", "Pharasma", "Desna", "Gozreh", "Abadar", "Cayden Cailean",
-    "Erastil", "Gorum", "Irori", "Lamashtu", "Norgorber", "Rovagug", "Torag", "Urgathoa",
-    "Zon-Kuthon", "Asmodeus", "Calistria", "Shelyn", "Aroden", "Arazni", "Achaekek", "Alseta",
-    "Grandmother Spider", "Besmara", "Groetus", "Milani", "Brigh", "Kurgess", "Ketephys",
-    "Dahak", "Apsu", "Zura", "Nocticula", "Ragathiel", "Kazutal", "Tsukiyo", "Hei Feng",
-]) + r")\b")
 
+def reserved(system: str) -> re.Pattern:
+    """One system's reserved-material terms, as they stand in its data file."""
+    path = pathlib.Path(__file__).with_name("reserved") / f"{system}.txt"
+    terms = [line.strip() for line in path.read_text(encoding="utf-8").splitlines()
+             if line.strip() and not line.lstrip().startswith("#")]
+    return re.compile(r"\b(" + "|".join(terms) + r")\b")
+
+
+#: Each game's setting: deities, places, planes and organisations, listed in its
+#: data file under `reserved/`. Under the ORC License these are Reserved
+#: Material - Paizo licenses the rules, not the world - so no sentence naming
+#: one is carried, and no entry named after one. `run()` sets these two to the
+#: system being built before anything else happens; the filters below read them
+#: by name rather than taking them as arguments.
+RESERVED = reserved("pf2e")
 RESERVED_CLAUSE = re.compile(r"\s*,?\s*(?:or|and)\s+(?:the\s+)?" + RESERVED.pattern)
 
 #: Words that mark a sentence as a rule rather than colour. Deliberately broad:
@@ -207,6 +240,11 @@ def scrub_clause(value: str) -> str:
     return RESERVED_CLAUSE.sub("", value).strip()
 
 
+def kept(names) -> list[str]:
+    """A list field (languages, lores, prerequisites) loses each member that names the setting."""
+    return [n for n in names if n and not RESERVED.search(n)]
+
+
 def without_flavour(markup: str) -> str:
     """Foundry marks an ancestry's or class's colour text as italic paragraphs."""
     return re.sub(r"<p>\s*<em>.*?</em>\s*</p>", "", markup or "", flags=re.S)
@@ -239,23 +277,37 @@ def lead_trimmed(body: str, whole_paragraphs: bool = False) -> str:
 # --- sources ---------------------------------------------------------------------
 
 
-def load(source: str, directory: str) -> list[dict]:
-    """The Player Core, ORC-licensed items of one Foundry pack directory."""
+def load(source: str, system: str, book: str, directory: str,
+         reserved_re: re.Pattern) -> tuple[list[dict], int, list[str]]:
+    """One Foundry pack directory's items that `book` published under ORC.
+
+    Returns them sorted by name, how many of the directory's items that book
+    published at all, counting the ones whose names are Reserved Material and
+    so are left out, and the names of those left out.
+    """
     items = []
-    for path in sorted(glob.glob(os.path.join(source, "packs", "pf2e", directory, "**", "*.json"),
+    matched = 0
+    dropped: list[str] = []
+    for path in sorted(glob.glob(os.path.join(source, "packs", system, directory, "**", "*.json"),
                                  recursive=True)):
-        with open(path, encoding="utf-8") as handle:
-            item = json.load(handle)
+        try:
+            with open(path, encoding="utf-8") as handle:
+                item = json.load(handle)
+        except (json.JSONDecodeError, OSError) as error:
+            fail(f"error: {path}: {error}")
         if not isinstance(item, dict) or "system" not in item:
             continue
         publication = item["system"].get("publication") or {}
+        if publication.get("title") != book or publication.get("license") != "ORC":
+            continue
+        matched += 1
         # An entry named after the setting (First World Magic) is Reserved
         # Material in its name, so it is left out whole.
-        if RESERVED.search(item["name"]):
+        if reserved_re.search(item["name"]):
+            dropped.append(item["name"])
             continue
-        if publication.get("title") == BOOK and publication.get("license") == "ORC":
-            items.append(item)
-    return sorted(items, key=lambda i: i["name"])
+        items.append(item)
+    return sorted(items, key=lambda i: i["name"]), matched, dropped
 
 
 def item_name(uuid: str) -> str:
@@ -294,11 +346,11 @@ def ancestry_rules(system: dict) -> str:
         f"Attribute boosts: {boosts(system)}."
         + (f" Attribute flaw: {', '.join(ATTRIBUTES[v] for slot in (system.get('flaws') or {}).values() for v in slot.get('value') or [])}."
            if system.get("flaws") else ""),
-        "Languages: " + ", ".join(title(l) for l in (system.get("languages") or {}).get("value") or []) + ".",
+        "Languages: " + ", ".join(kept(title(l) for l in (system.get("languages") or {}).get("value") or [])) + ".",
     ]
     if extra.get("value"):
         parts.append("Additional languages equal to your Intelligence modifier (if it's positive), "
-                     "chosen from " + ", ".join(title(l) for l in extra["value"]) + ".")
+                     "chosen from " + ", ".join(kept(title(l) for l in extra["value"])) + ".")
     if (system.get("vision") or "normal") != "normal":
         parts.append(f"{title(system['vision'])}.")
     parts.append(f"Traits: {traits(system)}.")
@@ -306,7 +358,7 @@ def ancestry_rules(system: dict) -> str:
     return "\n\n".join(parts + ([body] if body else []))
 
 
-def class_rules(name: str, system: dict) -> str:
+def class_rules(name: str, system: dict, cfg: dict) -> str:
     """A class's starting numbers and proficiencies, in words."""
     saves = system.get("savingThrows") or {}
     trained = system.get("trainedSkills") or {}
@@ -322,7 +374,7 @@ def class_rules(name: str, system: dict) -> str:
         "Class DC: Trained.",
     ]
     if system.get("spellcasting"):
-        tradition = TRADITIONS.get(name) or "your patron's"
+        tradition = cfg["traditions"].get(name) or cfg["tradition_fallback"]
         parts.append(f"Spellcasting: Trained in {tradition.lower()} spell attack modifier and spell DC.")
     body = rules(without_flavour((system.get("description") or {}).get("value")))
     return "\n\n".join(parts + ([body] if body else []))
@@ -336,10 +388,22 @@ def rarity(system: dict) -> str:
     return title((system.get("traits") or {}).get("rarity") or "common")
 
 
-def main(source: str) -> None:
+def build(source: str, system: str, book: str, cfg: dict,
+          ids: dict[str, str]) -> dict[str, list[dict]]:
+    """One book's content rows by kind; this writes nothing."""
     out: dict[str, list[dict]] = {k: [] for k in (
         "ancestry", "heritage", "background", "class", "feature", "feat", "spell")}
-    ids: dict[str, str] = {}
+    matched = 0
+    # The names left out by their own name so far; the feats loop below also
+    # puts the names of feats that require one of them.
+    left_out: set[str] = set()
+
+    def load_all(directory: str) -> list[dict]:
+        nonlocal matched
+        items, count, dropped = load(source, system, book, directory, RESERVED)
+        matched += count
+        left_out.update(dropped)
+        return items
 
     def claim(name: str, kind: str) -> str:
         # First come keeps the plain slug; a later type with the same name -
@@ -352,8 +416,43 @@ def main(source: str) -> None:
 
     by_name: dict[tuple[str, str], str] = {}
 
-    # Feats first, so a feat keeps the plain id that backgrounds point at.
-    for f in load(source, "feats"):
+    # Load every directory before any output: the chain check below matches
+    # requirements against the entries left out of every kind, not only the
+    # feats - a feat can require a class feature or a heritage just as it can
+    # a feat.
+    feats = load_all("feats")
+    classes = load_all("classes")
+    class_features = load_all("class-features")
+    ancestry_features = load_all("ancestry-features")
+    spells = load_all("spells")
+    ancestries = load_all("ancestries")
+    heritages = load_all("heritages")
+    backgrounds = load_all("backgrounds")
+
+    # A feat that requires an entry left out goes with it, so a whole
+    # archetype leaves when its dedication's name is Reserved Material: the
+    # Starfinder Field Agent feats all require the dedication, and Veteran
+    # Trap Finder requires one of those. Scrub Psyche requires the Gap
+    # Influenced paradox, which Foundry writes in lower case, so the match
+    # ignores case. Each pass adds the next link of the chain, until no
+    # requirement names anything left out.
+    changed = True
+    while changed:
+        changed = False
+        for f in feats:
+            if f["name"] in left_out:
+                continue
+            required = [p.get("value", "")
+                        for p in (f["system"].get("prerequisites") or {}).get("value") or []]
+            if any(re.search(r"\b" + re.escape(gone) + r"\b", value, re.IGNORECASE)
+                   for gone in left_out for value in required):
+                left_out.add(f["name"])
+                changed = True
+    # Feats come first in the output, so a feat keeps the plain id that
+    # backgrounds point at.
+    for f in feats:
+        if f["name"] in left_out:
+            continue
         s = f["system"]
         entry_id = claim(f["name"], "feat")
         by_name[("feat", f["name"])] = entry_id
@@ -361,12 +460,11 @@ def main(source: str) -> None:
             "_id": entry_id, "name": f["name"], "level": (s.get("level") or {}).get("value", 1),
             "category": title(s.get("category", "")), "actions": actions(s), "traits": traits(s),
             "rarity": rarity(s),
-            "prerequisites": scrub_clause("; ".join(p.get("value", "") for p in (s.get("prerequisites") or {}).get("value") or [])),
+            "prerequisites": "; ".join(kept(scrub_clause(p.get("value", "")) for p in (s.get("prerequisites") or {}).get("value") or [])),
             "description": lead_trimmed(rules(s["description"]["value"]))})
 
-    classes = load(source, "classes")
     class_names = {c["name"].lower(): c["name"] for c in classes}
-    for f in load(source, "class-features"):
+    for f in class_features:
         s = f["system"]
         entry_id = claim(f["name"], "feature")
         by_name[("feature", f["name"])] = entry_id
@@ -376,7 +474,7 @@ def main(source: str) -> None:
             "level": (s.get("level") or {}).get("value", 1), "actions": actions(s),
             "traits": traits(s),
             "description": lead_trimmed(rules(s["description"]["value"]), whole_paragraphs=True)})
-    for f in load(source, "ancestry-features"):
+    for f in ancestry_features:
         s = f["system"]
         entry_id = claim(f["name"], "feature")
         by_name[("feature", f["name"])] = entry_id
@@ -384,7 +482,7 @@ def main(source: str) -> None:
             "_id": entry_id, "name": f["name"], "origin": "Ancestry", "level": 0,
             "actions": actions(s), "traits": traits(s), "description": rules(s["description"]["value"])})
 
-    for sp in load(source, "spells"):
+    for sp in spells:
         s = sp["system"]
         kinds = (s.get("traits") or {}).get("value") or []
         area = s.get("area") or {}
@@ -408,7 +506,7 @@ def main(source: str) -> None:
             "duration": ("sustained up to " if duration.get("sustained") else "") + (duration.get("value") or ""),
             "description": rules(s["description"]["value"])})
 
-    for a in load(source, "ancestries"):
+    for a in ancestries:
         s = a["system"]
         features = [i["name"] for i in (s.get("items") or {}).values()
                     if ("feature", i["name"]) in by_name]
@@ -417,13 +515,13 @@ def main(source: str) -> None:
             "_id": claim(a["name"], "ancestry"), "name": a["name"], "hp": s.get("hp", 0),
             "size": SIZES.get(s.get("size"), "Medium"), "speed": s.get("speed", 25),
             "boosts": boosts(s), "flaws": ", ".join(flaws), "rarity": rarity(s),
-            "languages": ", ".join(title(l) for l in (s.get("languages") or {}).get("value") or []),
+            "languages": ", ".join(kept(title(l) for l in (s.get("languages") or {}).get("value") or [])),
             "vision": title(s.get("vision") or "normal"),
             "feature_ids": ", ".join(by_name[("feature", n)] for n in features),
             "feature_names": ", ".join(n.replace(",", "") for n in features),
             "description": ancestry_rules(s)})
 
-    for h in load(source, "heritages"):
+    for h in heritages:
         s = h["system"]
         out["heritage"].append({
             "_id": claim(h["name"], "heritage"), "name": h["name"],
@@ -432,7 +530,7 @@ def main(source: str) -> None:
             "rarity": rarity(s), "traits": traits(s),
             "description": lead_trimmed(rules(s["description"]["value"]), whole_paragraphs=True)})
 
-    for b in load(source, "backgrounds"):
+    for b in backgrounds:
         s = b["system"]
         automation = s.get("rules") or []
         feats = [item_name(i["uuid"]) for i in (s.get("items") or {}).values()]
@@ -447,13 +545,13 @@ def main(source: str) -> None:
             feat = " or ".join(conditional)
         either = [title(ch["value"]) for r in automation if r.get("key") == "ChoiceSet"
                   and isinstance(r.get("choices"), list)
-                  for ch in r["choices"] if title(ch.get("value", "")) in SKILLS]
+                  for ch in r["choices"] if title(ch.get("value", "")) in cfg["skills"]]
         trained = s.get("trainedSkills") or {}
         out["background"].append({
             "_id": claim(b["name"], "background"), "name": b["name"], "boosts": boosts(s),
-            "skills": [title(v) for v in trained.get("value") or [] if title(v) in SKILLS],
+            "skills": [title(v) for v in trained.get("value") or [] if title(v) in cfg["skills"]],
             "either_skills": either,
-            "lore": ", ".join(trained.get("lore") or []), "feat": feat,
+            "lore": ", ".join(kept(trained.get("lore") or [])), "feat": feat,
             "feat_id": by_name.get(("feat", feat), ""), "rarity": rarity(s),
             "description": from_first_rule(rules(s["description"]["value"]), "attribute boost")})
 
@@ -463,7 +561,7 @@ def main(source: str) -> None:
                  if i["level"] == 1 and ("feature", i["name"]) in by_name]
         either = [title(ch["value"]) for r in s.get("rules") or [] if r.get("key") == "ChoiceSet"
                   and isinstance(r.get("choices"), list)
-                  for ch in r["choices"] if title(ch.get("value", "")) in SKILLS]
+                  for ch in r["choices"] if title(ch.get("value", "")) in cfg["skills"]]
         saves = s.get("savingThrows") or {}
         defenses = s.get("defenses") or {}
         trained = s.get("trainedSkills") or {}
@@ -480,21 +578,61 @@ def main(source: str) -> None:
                                for k in ("unarmored", "light", "medium", "heavy") if defenses.get(k)),
             "weapons": ", ".join(f"{RANKS[r]} in {k} " + ("attacks" if k == "unarmed" else "weapons")
                                  for k, r in (s.get("attacks") or {}).items() if isinstance(r, int) and r),
-            "trained_skills": [title(v) for v in trained.get("value") or [] if title(v) in SKILLS],
+            "trained_skills": [title(v) for v in trained.get("value") or [] if title(v) in cfg["skills"]],
             "either_skills": either,
             "additional_skills": trained.get("additional", 0),
-            "skill_options": SKILLS,
-            "tradition": TRADITIONS.get(c["name"], "") if s.get("spellcasting") else "",
+            "skill_options": cfg["skills"],
+            "tradition": cfg["traditions"].get(c["name"], "") if s.get("spellcasting") else "",
             "spellcaster": bool(s.get("spellcasting")),
             "feature_ids": ", ".join(by_name[("feature", n)] for n in first),
             "feature_names": ", ".join(n.replace(",", "") for n in first),
-            "description": class_rules(c["name"], s)})
+            "description": class_rules(c["name"], s, cfg)})
 
-    PACK.mkdir(parents=True, exist_ok=True)
-    for kind, rows in out.items():
-        (PACK / f"{kind}.json").write_text(json.dumps(rows, indent=1, ensure_ascii=False) + "\n")
-        print(f"{kind:11} {len(rows)}")
+    if not matched:
+        fail(f'error: book "{book}": no ORC items found in {os.path.join(source, "packs", system)}')
+    return out
+
+
+def run(argv: list[str]) -> None:
+    parser = argparse.ArgumentParser(
+        description="Build content packs from a sparse checkout of foundryvtt/pf2e.")
+    parser.add_argument("source", nargs="?", default=".", help="path to that checkout")
+    parser.add_argument("--system", choices=sorted(SYSTEMS), default="pf2e",
+                        help="which game's content to build")
+    parser.add_argument("--book", help="build one book of that system instead of all of them")
+    args = parser.parse_args(argv)
+    cfg = SYSTEMS[args.system]
+
+    # The filters read the denylist by name, so it is set here once, before the
+    # run looks at any text.
+    global RESERVED, RESERVED_CLAUSE
+    RESERVED = reserved(args.system)
+    RESERVED_CLAUSE = re.compile(r"\s*,?\s*(?:or|and)\s+(?:the\s+)?" + RESERVED.pattern)
+
+    books = cfg["books"]
+    if args.book is not None:
+        if args.book not in books:
+            fail(f'error: book "{args.book}": {args.system} has no such book; '
+                 "choose from " + ", ".join(books))
+        books = {args.book: books[args.book]}
+
+    packs_dir = os.path.join(args.source, "packs", args.system)
+    if not os.path.isdir(packs_dir):
+        fail(f"error: {packs_dir}: not found (sparse-checkout packs/{args.system}/...?)")
+
+    # One id namespace for the whole run, since a sheet installs a system's packs
+    # together, and every book is built before any pack is written.
+    ids: dict[str, str] = {}
+    packs = [(pack_id, build(args.source, args.system, book, cfg, ids))
+             for book, pack_id in books.items()]
+    for pack_id, rows in packs:
+        pack = ROOT / "content-packs" / pack_id
+        pack.mkdir(parents=True, exist_ok=True)
+        for kind, entries in rows.items():
+            (pack / f"{kind}.json").write_text(json.dumps(entries, indent=1, ensure_ascii=False) + "\n")
+            print(f"{kind:11} {len(entries)}" if len(packs) == 1
+                  else f"{pack_id} {kind:11} {len(entries)}")
 
 
 if __name__ == "__main__":
-    main(sys.argv[1] if len(sys.argv) > 1 else ".")
+    run(sys.argv[1:])

@@ -1,0 +1,210 @@
+[
+ {
+  "_id": "animator",
+  "name": "Animator",
+  "boosts": "Charisma or Intelligence, Free",
+  "skills": [
+   "Computers"
+  ],
+  "either_skills": [],
+  "lore": "Media Lore",
+  "feat": "Hologram Skeptic",
+  "feat_id": "",
+  "rarity": "Common",
+  "description": "Choose two attribute boosts. One must be to Intelligence or Charisma, and one is a free attribute boost.\n\nYou're trained in the Computers skill and the Media Lore skill. You gain the Hologram Skeptic skill feat."
+ },
+ {
+  "_id": "arms-dealer",
+  "name": "Arms Dealer",
+  "boosts": "Charisma or Strength, Free",
+  "skills": [
+   "Intimidation"
+  ],
+  "either_skills": [],
+  "lore": "Warfare Lore",
+  "feat": "Intimidating Shot",
+  "feat_id": "",
+  "rarity": "Common",
+  "description": "Choose two attribute boosts. One must be to Strength or Charisma, and one is a free attribute boost.\n\nYou're trained in the Intimidation skill and the Warfare Lore skill. You gain the Intimidating Shot skill feat."
+ },
+ {
+  "_id": "coder",
+  "name": "Coder",
+  "boosts": "Intelligence or Wisdom, Free",
+  "skills": [
+   "Computers"
+  ],
+  "either_skills": [],
+  "lore": "Technology Lore",
+  "feat": "Programmer",
+  "feat_id": "programmer",
+  "rarity": "Common",
+  "description": "Choose two attribute boosts. One must be to Intelligence or Wisdom, and one is a free attribute boost.\n\nYou're trained in the Computers skill and the Technology Lore skill. You gain the Programmer skill feat."
+ },
+ {
+  "_id": "combat-engineer",
+  "name": "Combat Engineer",
+  "boosts": "Intelligence or Strength, Free",
+  "skills": [
+   "Crafting"
+  ],
+  "either_skills": [],
+  "lore": "Warfare Lore",
+  "feat": "Repair Expert",
+  "feat_id": "repair-expert",
+  "rarity": "Common",
+  "description": "Choose two attribute boosts. One must be to Strength or Intelligence, and one is a free attribute boost.\n\nYou're trained in the Crafting skill and the Warfare Lore skill. You gain the Repair Expert skill feat."
+ },
+ {
+  "_id": "documentarian",
+  "name": "Documentarian",
+  "boosts": "Charisma or Wisdom, Free",
+  "skills": [
+   "Performance"
+  ],
+  "either_skills": [],
+  "lore": "",
+  "feat": "Hit Record",
+  "feat_id": "hit-record",
+  "rarity": "Common",
+  "description": "Choose two attribute boosts. One must be to Wisdom or Charisma, and one is a free attribute boost.\n\nYou're trained in the Performance skill and a Lore skill of your choice related to your subject of study. You gain the Hit Record skill feat."
+ },
+ {
+  "_id": "field-quartermaster",
+  "name": "Field Quartermaster",
+  "boosts": "Intelligence or Strength, Free",
+  "skills": [
+   "Survival"
+  ],
+  "either_skills": [],
+  "lore": "Engineering Lore",
+  "feat": "Principled Packer",
+  "feat_id": "principled-packer",
+  "rarity": "Common",
+  "description": "Choose two attribute boosts. One must be to Strength or Intelligence, and one is a free attribute boost.\n\nYou're trained in the Survival skill and the Engineering Lore skill. You gain the Principled Packer skill feat."
+ },
+ {
+  "_id": "gearhead",
+  "name": "Gearhead",
+  "boosts": "Dexterity or Intelligence, Free",
+  "skills": [
+   "Crafting"
+  ],
+  "either_skills": [],
+  "lore": "Vehicle Lore",
+  "feat": "Pit Stop",
+  "feat_id": "pit-stop",
+  "rarity": "Common",
+  "description": "Choose two attribute boosts. One must be to Dexterity or Intelligence, and one is a free attribute boost.\n\nYou're trained in the Crafting skill and the Vehicle Lore skill. You gain the Pit Stop skill feat."
+ },
+ {
+  "_id": "getaway-driver",
+  "name": "Getaway Driver",
+  "boosts": "Dexterity or Intelligence, Free",
+  "skills": [
+   "Crafting"
+  ],
+  "either_skills": [],
+  "lore": "Vehicle Lore",
+  "feat": "Quick Starter",
+  "feat_id": "quick-starter",
+  "rarity": "Common",
+  "description": "Choose two attribute boosts. One must be to Dexterity or Intelligence, and one is a free attribute boost.\n\nYou're trained in the Crafting skill and the Vehicle Lore skill. You gain the Quick Starter skill feat."
+ },
+ {
+  "_id": "infosphere-troll",
+  "name": "Infosphere Troll",
+  "boosts": "Charisma or Constitution, Free",
+  "skills": [
+   "Intimidation"
+  ],
+  "either_skills": [],
+  "lore": "Infosphere Lore",
+  "feat": "Cyberbully",
+  "feat_id": "cyberbully",
+  "rarity": "Common",
+  "description": "Choose two attribute boosts. One must be to Constitution or Charisma, and one is a free attribute boost.\n\nYou're trained in the Intimidation skill and the Infosphere Lore skill. You gain the Cyberbully skill feat."
+ },
+ {
+  "_id": "junkyard-picker",
+  "name": "Junkyard Picker",
+  "boosts": "Intelligence or Strength, Free",
+  "skills": [
+   "Crafting"
+  ],
+  "either_skills": [],
+  "lore": "Junker Lore",
+  "feat": "Junk Cobbler",
+  "feat_id": "junk-cobbler",
+  "rarity": "Common",
+  "description": "Choose two attribute boosts. One must be to Strength or Intelligence, and one is a free attribute boost.\n\nYou're trained in the Crafting skill and the Junker Lore skill. You gain the Junk Cobbler skill feat."
+ },
+ {
+  "_id": "living-rocket",
+  "name": "Living Rocket",
+  "boosts": "Dexterity or Intelligence, Free",
+  "skills": [
+   "Acrobatics"
+  ],
+  "either_skills": [],
+  "lore": "Technology Lore",
+  "feat": "Living Missile",
+  "feat_id": "living-missile",
+  "rarity": "Common",
+  "description": "Choose two attribute boosts. One must be to Dexterity or Intelligence, and one is a free attribute boost.\n\nYou're trained in the Acrobatics skill and the Technology Lore skill. You gain the Living Missile skill feat."
+ },
+ {
+  "_id": "maker",
+  "name": "Maker",
+  "boosts": "Dexterity or Intelligence, Free",
+  "skills": [
+   "Computers"
+  ],
+  "either_skills": [],
+  "lore": "Technology Lore",
+  "feat": "Fabricator",
+  "feat_id": "fabricator",
+  "rarity": "Common",
+  "description": "Choose two attribute boosts. One must be to Dexterity or Intelligence, and one is a free attribute boost.\n\nYou're trained in the Computers skill and the Technology Lore skill. You gain the Fabricator skill feat."
+ },
+ {
+  "_id": "nanomechanical-organical",
+  "name": "Nanomechanical Organical",
+  "boosts": "Constitution or Wisdom, Free",
+  "skills": [
+   "Medicine"
+  ],
+  "either_skills": [],
+  "lore": "Technology Lore",
+  "feat": "Nanomedical Safeguards",
+  "feat_id": "nanomedical-safeguards",
+  "rarity": "Common",
+  "description": "Choose two attribute boosts. One must be to Constitution or Wisdom, and the other one is a free attribute boost.\n\nYou're trained in the Medicine skill and the Technology Lore skill. You gain the Nanomedical Safeguards skill feat."
+ },
+ {
+  "_id": "off-the-grid-owner",
+  "name": "Off-the-Grid Owner",
+  "boosts": "Constitution or Wisdom, Free",
+  "skills": [],
+  "either_skills": [],
+  "lore": "Labor Lore",
+  "feat": "",
+  "feat_id": "",
+  "rarity": "Common",
+  "description": "Choose two attribute boosts. One must be to Constitution or Wisdom, and one is a free attribute boost.\n\nYou're trained in your choice of either the Nature or Survival skill as well as the Labor Lore skill. You gain the Pet skill feat."
+ },
+ {
+  "_id": "open-sourcer",
+  "name": "Open-Sourcer",
+  "boosts": "Intelligence or Wisdom, Free",
+  "skills": [
+   "Computers"
+  ],
+  "either_skills": [],
+  "lore": "Infosphere Lore",
+  "feat": "Open-Source Research",
+  "feat_id": "open-source-research",
+  "rarity": "Common",
+  "description": "Choose two attribute boosts. One must be to Intelligence or Wisdom, and one is a free attribute boost.\n\nYou're trained in the Computers skill and the Infosphere Lore skill. You gain the Open-Source Research skill feat."
+ }
+]

@@ -1,0 +1,154 @@
+[
+ {
+  "_id": "aeonheart-living-hologram",
+  "name": "Aeonheart Living Hologram",
+  "ancestry": "Living Hologram",
+  "rarity": "Common",
+  "traits": "",
+  "description": "Whenever you invest an aeon stone, you gain its resonant power."
+ },
+ {
+  "_id": "aetherkin-verthani",
+  "name": "Aetherkin Verthani",
+  "ancestry": "Verthani",
+  "rarity": "Common",
+  "traits": "",
+  "description": "You become trained in Piloting. If you would automatically become trained in Piloting (from your background or class, for example), you instead become trained in a skill of your choice. In addition, you gain the Breath Control general feat."
+ },
+ {
+  "_id": "bioharmonic-verthani",
+  "name": "Bioharmonic Verthani",
+  "ancestry": "Verthani",
+  "rarity": "Common",
+  "traits": "",
+  "description": "You gain the Temperature Acclimation reaction."
+ },
+ {
+  "_id": "colorweaver-verthani",
+  "name": "Colorweaver Verthani",
+  "ancestry": "Verthani",
+  "rarity": "Common",
+  "traits": "",
+  "description": "The bonus you gain from Shift Skin whenever the color of your skin generally matches your surroundings increases to +2, rather than +1."
+ },
+ {
+  "_id": "combatant-sro",
+  "name": "Combatant SRO",
+  "ancestry": "SRO",
+  "rarity": "Common",
+  "traits": "",
+  "description": "You gain one of the following general feats of your choice: Armor Proficiency or Weapon Proficiency."
+ },
+ {
+  "_id": "cyborg",
+  "name": "Cyborg",
+  "ancestry": "Versatile",
+  "rarity": "Common",
+  "traits": "Cyborg",
+  "description": "You gain the cyborg and tech traits, in addition to the traits from your ancestry. Your body has an integrated comm unit you can operate by thought alone, even making calls and taking photos without audibly speaking or moving. This doesn't count as an augmentation. Your implant limit is increased by 4. You can choose from cyborg feats and feats from your ancestry whenever you gain an ancestry feat."
+ },
+ {
+  "_id": "devotional-verthani",
+  "name": "Devotional Verthani",
+  "ancestry": "Verthani",
+  "rarity": "Common",
+  "traits": "",
+  "description": "You've dedicated much of your life to gaining a deeper understanding of a god or philosophy. The religious symbol of this deity or philosophy is permanently marked onto your flesh, either as a birthmark, intentional pattern choice, or a devotional branding.\n\nThis religious symbol sheds bright light in a 20-foot radius around you (and dim light to the next 20 feet). You can extinguish or rekindle this light as a single action that has the concentrate trait."
+ },
+ {
+  "_id": "educator-living-hologram",
+  "name": "Educator Living Hologram",
+  "ancestry": "Living Hologram",
+  "rarity": "Common",
+  "traits": "",
+  "description": "You gain the Additional Lore skill feat and the Assurance skill feat for the chosen Lore."
+ },
+ {
+  "_id": "emojiborn-living-hologram",
+  "name": "Emojiborn Living Hologram",
+  "ancestry": "Living Hologram",
+  "rarity": "Common",
+  "traits": "",
+  "description": "You become trained in Diplomacy. If you would automatically become trained in Diplomacy (from your background or class, for example), you instead become trained in a skill of your choice. When you attempt a Diplomacy check to make-an-impression, you can choose to have the action lose the auditory and linguistic traits and gain the visual trait."
+ },
+ {
+  "_id": "hover-ad-living-hologram",
+  "name": "Hover Ad Living Hologram",
+  "ancestry": "Living Hologram",
+  "rarity": "Common",
+  "traits": "",
+  "description": "Your land Speed gains the hover trait, and you treat falls as 10 feet shorter."
+ },
+ {
+  "_id": "mascot-living-hologram",
+  "name": "Mascot Living Hologram",
+  "ancestry": "Living Hologram",
+  "rarity": "Common",
+  "traits": "",
+  "description": "You gain the Let Me Hear You Cheer action."
+ },
+ {
+  "_id": "medic-sro",
+  "name": "Medic SRO",
+  "ancestry": "SRO",
+  "rarity": "Common",
+  "traits": "",
+  "description": "You're familiar with the anatomical structure of many types of organic creatures and the sorts of illnesses, diseases, and injuries they're vulnerable to. You become trained in Medicine. If you would automatically become trained in Medicine (from your background or class, for example), you instead become trained in another skill of your choice. You gain the Battle Medicine skill feat."
+ },
+ {
+  "_id": "moodsynced-verthani",
+  "name": "Moodsynced Verthani",
+  "ancestry": "Verthani",
+  "rarity": "Common",
+  "traits": "",
+  "description": "You don't gain the skin artistry ability or Skin Shift action.\n\nIn addition, your open and honest manner makes it easy for you to influence others. You gain a +1 circumstance bonus on Diplomacy checks to make-an-impression and Request whenever you're feeling a positive emotion (such as happiness or curiosity) and on Intimidation checks to coerce and demoralize whenever you're feeling a negative emotion (such as anger or frustration)."
+ },
+ {
+  "_id": "repair-sro",
+  "name": "Repair SRO",
+  "ancestry": "SRO",
+  "rarity": "Common",
+  "traits": "",
+  "description": "You become trained in one of the following skills: Computers or Crafting. If you would automatically become trained in both of those skills (from your background or class, for example), you instead become trained in another skill of your choice. If you selected Computers, you gain the Phreaker skill feat. If you selected Crafting, you gain the Quick Repair skill feat."
+ },
+ {
+  "_id": "specialist-sro",
+  "name": "Specialist SRO",
+  "ancestry": "SRO",
+  "rarity": "Common",
+  "traits": "",
+  "description": "Whether this skill brings you joy or is mindless drudgery, you retain a talent for it. You gain the Additional Lore feat and the Assurance feat for the chosen Lore."
+ },
+ {
+  "_id": "swift-sro",
+  "name": "Swift SRO",
+  "ancestry": "SRO",
+  "rarity": "Common",
+  "traits": "",
+  "description": "This doesn't just mean you can accelerate to a high speed, but also, you can calculate how to maneuver quickly through different terrains and obstacles without damaging your delicate components or overheating and shutting down. Perhaps you were a delivery drone working in food service, shipping, or medical transports; a messenger robot designed to deliver highly sensitive mail and missives from point to point; a scout tasked with remotely exploring new worlds; or a spy working for the military or engaged in corporate espionage. Your Speed increases by 5 feet."
+ },
+ {
+  "_id": "synthflesh-verthani",
+  "name": "Synthflesh Verthani",
+  "ancestry": "Verthani",
+  "rarity": "Common",
+  "traits": "",
+  "description": "You gain the Augmented Body general feat."
+ },
+ {
+  "_id": "wacky-living-hologram",
+  "name": "Wacky Living Hologram",
+  "ancestry": "Living Hologram",
+  "rarity": "Common",
+  "traits": "",
+  "description": "You gain the Cartoonish Stretch action."
+ },
+ {
+  "_id": "worker-sro",
+  "name": "Worker SRO",
+  "ancestry": "SRO",
+  "rarity": "Common",
+  "traits": "",
+  "description": "They often work in conditions that would kill an organic laborer. You become trained in Athletics. If you would automatically become trained in Athletics (from your background or class, for example), you instead become trained in another skill of your choice. You gain the Hefty Hauler skill feat."
+ }
+]

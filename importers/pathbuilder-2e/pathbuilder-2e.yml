@@ -19,9 +19,19 @@ importer:
   # There is no `url` block: pathbuilder2e.com answers anything that is not a
   # browser with a Cloudflare challenge, so Grimoire cannot fetch the Export
   # JSON link itself. The player opens it in their browser and uploads the file.
+  #
+  # Pathbuilder's Starfinder mode writes the same format Hephaistos 2E does,
+  # so the second path below mirrors hephaistos-2e's detect, inverted: the
+  # file is this importer's only while the proficiencies do not carry both
+  # Starfinder skills. The filter sits on `proficiencies` and its test reads
+  # the two skills by absolute path, so only the skill ranks can pass it; a
+  # negation over the `build` members would let a Starfinder file through on
+  # its other members too. A missing skill fails its comparison, so the `!`
+  # is what lets a Pathfinder export - which has neither skill - match. As in
+  # hephaistos-2e, `>= 0` catches rank 0, which Grimoire reads as absent.
   detect:
     - $.build.abilities
-    - $.build.proficiencies
+    - $.build.proficiencies[?(!($.build.proficiencies.computers >= 0 && $.build.proficiencies.piloting >= 0))]
 
   name: $.build.name
 

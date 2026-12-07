@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generated": "2026-11-21T05:41:16Z",
+  "generated": "2026-12-07T23:39:10Z",
   "addons": [
     {
       "id": "dicecloud-v1",
@@ -81,6 +81,22 @@
       "user_installable": true
     },
     {
+      "id": "hephaistos-2e",
+      "name": "Hephaistos 2E",
+      "kind": "character-importer",
+      "target": "character",
+      "version": "1.0.0",
+      "path": "importers/hephaistos-2e/hephaistos-2e.yml",
+      "requires_script": false,
+      "sha256": "975c327daff30476f208c06c8993e42063e9c18e4b8e4127ac30c0352edf9dd9",
+      "description": "Starfinder 2e characters from Hephaistos 2E or Pathbuilder 2e's Starfinder mode, which write the same JSON. In Hephaistos open the menu at the top left and download the character's JSON; in Pathbuilder choose Menu \u2192 Export \u2192 Export JSON, open the link it gives you and save the page as a .json file. Upload that file. Builds the character on the starfinder-2e sheet.",
+      "homepage": "https://sf2e.hephaistos.online",
+      "author": "jonstump",
+      "grimoire_min_version": "1.9.0",
+      "sheet": "starfinder-2e",
+      "user_installable": true
+    },
+    {
       "id": "nobleknight",
       "name": "Noble Knight Games",
       "kind": "scraper",
@@ -111,7 +127,7 @@
       "version": "1.0.0",
       "path": "importers/pathbuilder-2e/pathbuilder-2e.yml",
       "requires_script": false,
-      "sha256": "76d61a70f6e74822faab96525373eede6586619323033f14945c259f20092b0e",
+      "sha256": "b2f93bc0c29e41f5f513ff55c44dd812ab4eb3c981f9768a237de2198ea1fefd",
       "description": "Pathfinder 2e characters from Pathbuilder 2e. In Pathbuilder choose Menu \u2192 Export \u2192 Export JSON, open the link it gives you, save the page as a .json file, and upload that. Builds the character on the pathfinder-2e sheet.",
       "homepage": "https://pathbuilder2e.com",
       "author": "hunter-read",

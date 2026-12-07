@@ -24,12 +24,17 @@ jobs:
       - name: Validate everything, and check the indexes are current
         run: python3 scripts/build_index.py --check
 
+      # Grimoire checks a layout parses; this checks the names it draws exist
+      # and that a phone layout reaches every value the desktop one shows.
+      - name: Check sheet layouts against their fields
+        run: python3 scripts/check_sheet_layouts.py character-sheets/*/
+
       # The assistant skills' helper scripts run on users' own machines, so
       # they carry real tests rather than schema checks alone.
       - name: Test the assistant skills' scripts
         run: |
           pip install pytest pymupdf
-          python3 -m pytest skills/tests -q -p no:cacheprovider
+          python3 -m pytest skills/tests scripts/tests -q -p no:cacheprovider
 
       - uses: actions/setup-node@v4
         with:
@@ -76,3 +81,14 @@ jobs:
           COMMUNITY_ADDONS_PATH: ${{ github.workspace }}/community-add-ons
           REQUIRE_COMMUNITY_ADDONS: "true"
         run: python -m pytest -m community_addons -q -p no:cacheprovider
+
+      # The importer test runs Grimoire's importer engine against a
+      # hand-built Hephaistos 2E export; Grimoire's own contract tests only
+      # check the manifest loads. REQUIRE_GRIMOIRE makes a missing engine a
+      # failure here rather than a skip.
+      - name: Test the Hephaistos 2E importer against Grimoire's engine
+        working-directory: community-add-ons
+        env:
+          GRIMOIRE_PATH: ${{ github.workspace }}/grimoire
+          REQUIRE_GRIMOIRE: "true"
+        run: python -m pytest scripts/tests/test_hephaistos_importer.py -q -p no:cacheprovider

@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generated": "2026-11-26T20:53:23Z",
+  "generated": "2026-12-07T23:39:10Z",
   "sheets": [
     {
       "id": "basic-fantasy",
@@ -265,6 +265,31 @@
       "license": "Chaosium Fan Material Policy",
       "license_url": "https://www.chaosium.com/fan-material-policy/",
       "attribution": "This character sheet uses trademarks and/or copyrights owned by Chaosium Inc/Moon Design Publications LLC, which are used under Chaosium Inc's Fan Material Policy. We are expressly prohibited from charging you to use or access this content. This character sheet is not published, endorsed, or specifically approved by Chaosium Inc. For more information about Chaosium Inc's products, please visit www.chaosium.com."
+    },
+    {
+      "id": "starfinder-2e",
+      "name": "Starfinder 2e",
+      "version": "1.1.0",
+      "path": "character-sheets/starfinder-2e/starfinder-2e.json",
+      "sha256": "0f0242ac66b0c58040430347cf24362e70b9100969912bc3454b4357b3ceeb82",
+      "custom_layout": true,
+      "custom_mobile_layout": true,
+      "field_count": 84,
+      "layout_path": "character-sheets/starfinder-2e/starfinder-2e.html",
+      "layout_sha256": "b99a5ccea85640e22ef11850cef9eda5ec5fc10c4a30a5e6ed50d48295191426",
+      "styles_path": "character-sheets/starfinder-2e/starfinder-2e.css",
+      "styles_sha256": "68c973d754d2ecbba298151691b36b2f954df5e629983010ecf9afc9456f4ef8",
+      "mobile_layout_path": "character-sheets/starfinder-2e/starfinder-2e.mobile.html",
+      "mobile_layout_sha256": "5d3032da9841f5ce5ad29ec29c3e3ac224ee87d857d8e2fdffa3adc9d94deb85",
+      "mobile_styles_path": "character-sheets/starfinder-2e/starfinder-2e.mobile.css",
+      "mobile_styles_sha256": "1ba121fdba90ca9bea68820c0c92d9d191e7407deea0c217426df344f9c8cd4d",
+      "system": "Starfinder 2e",
+      "description": "A character sheet for Starfinder 2e: proficiency ranks that add your level once trained, three saves, ranged strikes with ammunition, bulk-based encumbrance, credits, and rank-based spellcasting. Picking an ancestry, background or class fills in what it gives; every value can still be set by hand.",
+      "author": "jonstump",
+      "homepage": "https://paizo.com/orclicense",
+      "license": "ORC",
+      "license_url": "https://paizo.com/orclicense",
+      "attribution": "This product is based on the Starfinder Second Edition rules, published by Paizo Inc. under the ORC License. Starfinder is a trademark of Paizo Inc. See https://paizo.com/orclicense."
     },
     {
       "id": "traveller-2e",

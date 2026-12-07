@@ -1,0 +1,143 @@
+$schema: ../../schema/addon.schema.json
+id: hephaistos-2e
+name: Hephaistos 2E
+kind: character-importer
+version: 1.0.0
+description: >-
+  Starfinder 2e characters from Hephaistos 2E or Pathbuilder 2e's Starfinder
+  mode, which write the same JSON. In Hephaistos open the menu at the top left
+  and download the character's JSON; in Pathbuilder choose Menu → Export →
+  Export JSON, open the link it gives you and save the page as a .json file.
+  Upload that file. Builds the character on the starfinder-2e sheet.
+homepage: https://sf2e.hephaistos.online
+author: jonstump
+attribution: Hephaistos 2E (sf2e.hephaistos.online)
+grimoire_min_version: 1.9.0
+
+importer:
+  sheet: starfinder-2e
+  # Hephaistos exports Pathbuilder 2e's JSON, so this recognises that format
+  # and picks out the Starfinder characters within it.
+  #
+  # There is no `url` block: Hephaistos needs sign-in and has no public link
+  # per character, so Grimoire can only read a file the player downloads.
+  #
+  # Grimoire treats a 0 as absent, so `$.build.proficiencies.computers` would
+  # miss a character untrained in Computers. The filter selects the
+  # `proficiencies` object whenever both Starfinder skills are there, at any
+  # rank. A Pathfinder export has neither skill, so it never matches.
+  detect:
+    - $.build.abilities
+    - $.build[?(@.computers >= 0 && @.piloting >= 0)]
+
+  name: $.build.name
+
+  # Hit points, AC, speed and the class's proficiencies are left to the sheet,
+  # which works them out from the ancestry, class and Constitution. The saves
+  # and skills Hephaistos records are imported, because training picked at
+  # later levels is not something the sheet can derive. The export's `specials`
+  # are class features, which the sheet's class pick grants.
+  fields:
+    hero_name: $.build.name
+    level: $.build.level
+    xp: $.build.xp
+    ancestry: $.build.ancestry
+    heritage: $.build.heritage
+    background: $.build.background
+    klass: $.build.class
+    deity:
+      from: $.build.deity
+      values: { "Not set": "" }
+    size: $.build.sizeName
+
+    # Hephaistos stores ability scores; the sheet stores modifiers. The scores
+    # already sum the boosts, so `abilities.breakdown` is not read.
+    strength: { from: $.build.abilities.str, transform: modifier }
+    dexterity: { from: $.build.abilities.dex, transform: modifier }
+    constitution: { from: $.build.abilities.con, transform: modifier }
+    intelligence: { from: $.build.abilities.int, transform: modifier }
+    wisdom: { from: $.build.abilities.wis, transform: modifier }
+    charisma: { from: $.build.abilities.cha, transform: modifier }
+    key_ability:
+      from: $.build.keyability
+      values:
+        str: strength
+        dex: dexterity
+        con: constitution
+        int: intelligence
+        wis: wisdom
+        cha: charisma
+
+    # Proficiency ranks are the same numbers on both sides: 0, 2, 4, 6, 8.
+    perception_prof: $.build.proficiencies.perception
+    fortitude_prof: $.build.proficiencies.fortitude
+    reflex_prof: $.build.proficiencies.reflex
+    will_prof: $.build.proficiencies.will
+    class_dc_prof: $.build.proficiencies.classDC
+
+    # `proficiencies` mixes skills with saves and weapon groups; only names
+    # that are one of the sheet's skills survive, which is how Computers and
+    # Piloting get in without any extra mapping.
+    skills_trained:
+      from: $.build.proficiencies[?(@ == 2)]
+      keys: true
+      transform: titlecase
+    skills_expert:
+      from: $.build.proficiencies[?(@ == 4)]
+      keys: true
+      transform: titlecase
+    skills_master:
+      from: $.build.proficiencies[?(@ == 6)]
+      keys: true
+      transform: titlecase
+    skills_legendary:
+      from: $.build.proficiencies[?(@ == 8)]
+      keys: true
+      transform: titlecase
+    lore_1_name: $.build.lores[0][0]
+    lore_1_prof: $.build.lores[0][1]
+    lore_2_name: $.build.lores[1][0]
+    lore_2_prof: $.build.lores[1][1]
+
+    languages:
+      from: $.build.languages
+      join: ", "
+
+    # Each feat is [name, choice, type, level, ...]. The heritage is listed
+    # among them, but it has a field of its own.
+    feats: $.build.feats[?(@[2] != 'Heritage')][0]
+    spells:
+      - $.build.spellCasters[*].spells[*].list[*]
+      - $.build.focus..focusCantrips[*]
+      - $.build.focus..focusSpells[*]
+
+    spell_tradition:
+      from: $.build.spellCasters[0].magicTradition
+      transform: titlecase
+    spell_prof: $.build.spellCasters[0].proficiency
+    focus_max: $.build.focusPoints
+
+    # Damage is the weapon's die and type; the grade the export carries has no
+    # column on the sheet's strikes, and range, ammo, capacity, expend and
+    # traits have no source in the export. The player fills those.
+    strikes:
+      from: $.build.weapons[*]
+      columns:
+        name: "@.display"
+        bonus: { from: "@.attack", transform: signed }
+        damage: { template: "{@.die} {@.damageType}" }
+    equipment:
+      - from: $.build.armor[*]
+        columns:
+          name: "@.display"
+          qty: "@.qty"
+      - from: $.build.equipment[*]
+        columns:
+          name: "@[0]"
+          qty: "@[1]"
+
+    # Credits are left for the player. The one export read holds only 0s in
+    # `money`, so it cannot show which key Hephaistos uses for credits; a
+    # guessed key could import the wrong number without warning. The four coin
+    # fields map nothing: the starfinder-2e sheet has none. When an export
+    # holding credits shows the key, map `credits` from it.

@@ -1,0 +1,132 @@
+{
+  "success": true,
+  "build": {
+    "name": "Bryn Ferro",
+    "class": "Ranger",
+    "level": 4,
+    "xp": 1250,
+    "ancestry": "Human",
+    "heritage": "Versatile Human",
+    "background": "Guard",
+    "deity": "Not set",
+    "sizeName": "Medium",
+    "keyability": "dex",
+    "languages": [
+      "Common",
+      "Elven"
+    ],
+    "abilities": {
+      "str": 14,
+      "dex": 16,
+      "con": 12,
+      "int": 10,
+      "wis": 13,
+      "cha": 8,
+      "breakdown": {
+        "ancestryBoosts": [
+          "dex"
+        ],
+        "backgroundBoosts": [
+          "str"
+        ],
+        "classBoosts": [
+          "dex"
+        ],
+        "mapLevelledBoosts": {
+          "4": [
+            "wis"
+          ]
+        }
+      }
+    },
+    "proficiencies": {
+      "classDC": 2,
+      "perception": 4,
+      "fortitude": 4,
+      "reflex": 4,
+      "will": 2,
+      "athletics": 4,
+      "stealth": 4,
+      "survival": 6,
+      "medicine": 2,
+      "acrobatics": 0,
+      "arcana": 0,
+      "martial": 4,
+      "simple": 4,
+      "advanced": 0,
+      "unarmored": 4
+    },
+    "lores": [
+      [
+        "Herbalism",
+        2
+      ]
+    ],
+    "feats": [
+      [
+        "Versatile Human",
+        null,
+        "Heritage",
+        1,
+        "Heritage Feat",
+        "standardChoice",
+        null
+      ],
+      [
+        "Tumble Through",
+        null,
+        "Skill Feat",
+        1,
+        "Skill Feat 1",
+        "standardChoice",
+        null
+      ],
+      [
+        "Point-Blank Shot",
+        null,
+        "Class Feat",
+        2,
+        "Ranger Feat 2",
+        "standardChoice",
+        null
+      ]
+    ],
+    "weapons": [
+      {
+        "name": "Longbow",
+        "display": "Longbow",
+        "qty": 1,
+        "die": "d8",
+        "damageType": "P",
+        "attack": 10
+      }
+    ],
+    "armor": [
+      {
+        "name": "Studded Leather",
+        "display": "Studded Leather",
+        "qty": 1,
+        "prof": "light"
+      }
+    ],
+    "equipment": [
+      [
+        "Rope",
+        1
+      ],
+      [
+        "Torch",
+        5
+      ]
+    ],
+    "money": {
+      "cp": 4,
+      "sp": 12,
+      "gp": 8,
+      "pp": 0
+    },
+    "spellCasters": [],
+    "focusPoints": 0,
+    "focus": {}
+  }
+}

@@ -1,0 +1,101 @@
+{
+  "success": true,
+  "build": {
+    "name": "Meridia Voss",
+    "class": "Operative",
+    "level": 6,
+    "xp": 1800,
+    "ancestry": "Lashunta",
+    "heritage": "Guarded Lashunta",
+    "background": "Outlaw Investigator",
+    "deity": "Not set",
+    "sizeName": "Medium",
+    "keyability": "dex",
+    "languages": ["Common", "Akitonian", "Ilvomi"],
+    "abilities": {
+      "str": 8,
+      "dex": 18,
+      "con": 12,
+      "int": 14,
+      "wis": 10,
+      "cha": 12,
+      "breakdown": {
+        "ancestryBoosts": ["dex"],
+        "backgroundBoosts": ["int"],
+        "classBoosts": ["dex"],
+        "mapLevelledBoosts": {
+          "5": ["dex"]
+        }
+      }
+    },
+    "proficiencies": {
+      "perception": 4,
+      "fortitude": 2,
+      "reflex": 4,
+      "will": 2,
+      "classDC": 4,
+      "computers": 2,
+      "piloting": 4,
+      "stealth": 2,
+      "society": 4,
+      "athletics": 6,
+      "survival": 8,
+      "acrobatics": 0,
+      "martial": 4,
+      "heavy": 2,
+      "unarmored": 4
+    },
+    "lores": [
+      ["Black Market", 2],
+      ["Xenobestiary", 6]
+    ],
+    "feats": [
+      ["Keen Eyes", null, "Heritage", 1],
+      ["Covering Fire", null, "Class Feat", 2],
+      ["Debt of the Patron", null, "Awarded Feat", 3]
+    ],
+    "specials": ["Ready Strike"],
+    "weapons": [
+      {
+        "display": "Arc Welder",
+        "attack": 11,
+        "die": "2d6",
+        "damageType": "S",
+        "grade": "Mark II"
+      }
+    ],
+    "armor": [
+      {
+        "display": "Rigid Skin",
+        "qty": 1
+      }
+    ],
+    "equipment": [
+      ["Medkit", 2]
+    ],
+    "spellCasters": [],
+    "focus": {},
+    "focusPoints": 0,
+    "money": {
+      "cp": 40,
+      "sp": 12,
+      "gp": 350,
+      "pp": 1
+    },
+    "attributes": {
+      "classhp": 10,
+      "ancestryhp": 6,
+      "bonushp": 0,
+      "bonushpPerLevel": 1,
+      "speed": 25,
+      "speedBonus": 0
+    },
+    "acTotal": {
+      "acTotal": 22,
+      "acAbilityBonus": 3,
+      "acItemBonus": 4,
+      "acProfBonus": 2,
+      "shieldBonus": 0
+    }
+  }
+}

@@ -569,7 +569,7 @@
   "traits": "Auditory, General, Linguistic, Skill, Visual",
   "rarity": "Common",
   "prerequisites": "master in Performance",
-  "description": "When you roll initiative, if you're Livestreaming, you can ask chat for some help. You recall-knowledge skill=performance about a creature you and your livestream audience can see, using a Performance check in place of the usual skill. For this action, you can't use any special abilities, reactions, or free actions that trigger when you Recall Knowledge."
+  "description": "When you roll initiative, if you're Livestreaming, you can ask chat for some help. You recall-knowledge about a creature you and your livestream audience can see, using a Performance check in place of the usual skill. For this action, you can't use any special abilities, reactions, or free actions that trigger when you Recall Knowledge."
  },
  {
   "_id": "climbing-clamps",
@@ -624,7 +624,7 @@
   "traits": "General, Skill",
   "rarity": "Common",
   "prerequisites": "legendary in Acrobatics; Aerobatics Mastery",
-  "description": "When you successfully maneuver-in-flight dc=reflex, compare the results of your Acrobatics check against the Reflex DC of one creature you were adjacent to at any point during your movement. On a success, the creature is Off-Guard to the next Strike you make before the end of your turn."
+  "description": "When you successfully maneuver-in-flight, compare the results of your Acrobatics check against the Reflex DC of one creature you were adjacent to at any point during your movement. On a success, the creature is Off-Guard to the next Strike you make before the end of your turn."
  },
  {
   "_id": "convertible-chassis",
@@ -1669,7 +1669,7 @@
   "traits": "Archetype, Skill",
   "rarity": "Common",
   "prerequisites": "Vehicle Pilot Dedication; master in Piloting",
-  "description": "Whenever you use an action with the traversal trait, if you're piloting a hoverboard, you can substitute a Drive action in place of the Stride action. In addition, while piloting a , you can Leap, using your hoverboard's speed in place of your own, and you can roll a Piloting check in place of an Athletics check when you high-jump skill=piloting or long-jump skill=piloting. If you critically fail and would fall Prone, you're also thrown off your hoverboard."
+  "description": "Whenever you use an action with the traversal trait, if you're piloting a hoverboard, you can substitute a Drive action in place of the Stride action. In addition, while piloting a , you can Leap, using your hoverboard's speed in place of your own, and you can roll a Piloting check in place of an Athletics check when you high-jump or long-jump. If you critically fail and would fall Prone, you're also thrown off your hoverboard."
  },
  {
   "_id": "hoverbot",
@@ -2010,7 +2010,7 @@
   "traits": "General, Skill",
   "rarity": "Common",
   "prerequisites": "trained in Acrobatics",
-  "description": "Trigger You end your movement adjacent to an enemy.\n\nRequirements You're Flying using a tech item, such as a Jetpack or Jump Jets.\n\nSoaring head-first into your foe, you shove skill=acrobatics them, rolling an Acrobatics check in place of the usual Athletics check. On a success or critical success, you can Fly after your target rather than Stride, even if you don't have a fly Speed."
+  "description": "Trigger You end your movement adjacent to an enemy.\n\nRequirements You're Flying using a tech item, such as a Jetpack or Jump Jets.\n\nSoaring head-first into your foe, you shove them, rolling an Acrobatics check in place of the usual Athletics check. On a success or critical success, you can Fly after your target rather than Stride, even if you don't have a fly Speed."
  },
  {
   "_id": "log-spell-execution",
@@ -3132,7 +3132,7 @@
   "traits": "Cyborg",
   "rarity": "Common",
   "prerequisites": "",
-  "description": "You become trained in Deception. If you're already trained in Deception (from your background or class, for example), you instead become trained in a skill of your choice. In addition, creatures perceive you as an unaugmented member of your ancestry and don't realize you're a cyborg or you have the tech trait. A creature that succeeds at a Perception check to seek dc=deception against your Deception DC notices the tech, but unless they get a critical success or are specifically looking for a cyborg, they are likely to assume you simply have augmentations."
+  "description": "You become trained in Deception. If you're already trained in Deception (from your background or class, for example), you instead become trained in a skill of your choice. In addition, creatures perceive you as an unaugmented member of your ancestry and don't realize you're a cyborg or you have the tech trait. A creature that succeeds at a Perception check to seek against your Deception DC notices the tech, but unless they get a critical success or are specifically looking for a cyborg, they are likely to assume you simply have augmentations."
  },
  {
   "_id": "sudden-assistance",

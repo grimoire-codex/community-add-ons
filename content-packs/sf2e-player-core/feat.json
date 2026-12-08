@@ -1581,7 +1581,7 @@
   "traits": "General, Skill",
   "rarity": "Common",
   "prerequisites": "trained in Computers",
-  "description": "Requirements You are holding or wearing a hacking toolkit and have a free hand.\n\nWhether it's a sudden comm unit ping or a warning alarm on an equipment display, you can Create a Diversion by using Computers instead of Deception on an adjacent target carrying, wearing, or wielding a tech item.\n\ncreate-a-diversion variant=distracting-words skill=computers\n\ncreate-a-diversion variant=gesture skill=computers\n\ncreate-a-diversion variant=trick skill=computers"
+  "description": "Requirements You are holding or wearing a hacking toolkit and have a free hand.\n\nWhether it's a sudden comm unit ping or a warning alarm on an equipment display, you can Create a Diversion by using Computers instead of Deception on an adjacent target carrying, wearing, or wielding a tech item.\n\ncreate-a-diversion\n\ncreate-a-diversion\n\ncreate-a-diversion"
  },
  {
   "_id": "dirty-retort",

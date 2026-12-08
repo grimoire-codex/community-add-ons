@@ -139,6 +139,13 @@ def _template(match: re.Match) -> str:
     return f"{params.get('distance', '')}-foot {params.get('type', '')}".strip("- ")
 
 
+def _act(match: re.Match) -> str:
+    if match.group(2):
+        return match.group(2)
+    # The macro's `key=value` parameters are Foundry's own syntax, not prose.
+    return " ".join(part for part in match.group(1).split("[")[0].split() if "=" not in part)
+
+
 def text(markup: str | None) -> str:
     """Foundry description HTML as plain paragraphs."""
     s = markup or ""
@@ -147,8 +154,7 @@ def text(markup: str | None) -> str:
     s = re.sub(r"@Check\[([^\]]+)\](?:\{([^}]*)\})?", _check, s)
     s = re.sub(r"@Template\[([^\]]+)\](?:\{([^}]*)\})?", _template, s)
     s = re.sub(r"@\w+\[[^\]]*\](?:\{([^}]*)\})?", lambda m: m.group(1) or "", s)
-    s = re.sub(r"\[\[/\w+ ([^\]]*?)(?: #[^\]]*)?\]\](?:\{([^}]*)\})?",
-               lambda m: m.group(2) or m.group(1).split("[")[0].strip(), s)
+    s = re.sub(r"\[\[/\w+ ([^\]]*?)(?: #[^\]]*)?\]\](?:\{([^}]*)\})?", _act, s)
     s = re.sub(r'<span class="action-glyph">([^<]*)</span>',
                lambda m: ACTIONS.get(m.group(1).strip().upper(), m.group(1)), s)
     s = re.sub(r"<hr\s*/?>", "\n\n", s)

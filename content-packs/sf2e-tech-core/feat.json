@@ -173,7 +173,7 @@
   "traits": "Mechanic",
   "rarity": "Common",
   "prerequisites": "Transmutative Casing",
-  "description": "You've expanded the materials your transmutative casing can mimic. When you apply the transmutative casing mod, add the following to the list of precious materials you can select from: adamantine (standard-grade), aucturnite, and noqual."
+  "description": "You've expanded the materials your transmutative casing can mimic. When you apply the transmutative casing mod, add the following to the list of precious materials you can select from: adamantine (standard-grade), and noqual."
  },
  {
   "_id": "aerial-hologram",
@@ -492,7 +492,7 @@
   "traits": "Concentrate, Verthani, Visual",
   "rarity": "Common",
   "prerequisites": "Shift Skin",
-  "description": "Frequency once per hour\n\nYou adjust the pigments of your skin, making it difficult to discern details about your body and even determine what parts of your body are where. You become Concealed until the beginning of your next turn. As the nature of this effect still leaves your location obvious, you can't use this concealment to hide or sneak. When this effect ends, your skin becomes a mottled mess, so it doesn't blend in with your surroundings."
+  "description": "Frequency once per hour\n\nYou adjust the pigments of your skin, making it difficult to discern details about your body and even determine what parts of your body are where. You become Concealed until the beginning of your next turn. As the nature of this effect still leaves your location obvious, you can't use this concealment to Hide or Sneak. When this effect ends, your skin becomes a mottled mess, so it doesn't blend in with your surroundings."
  },
  {
   "_id": "booming-bootloader",
@@ -569,7 +569,7 @@
   "traits": "Auditory, General, Linguistic, Skill, Visual",
   "rarity": "Common",
   "prerequisites": "master in Performance",
-  "description": "When you roll initiative, if you're Livestreaming, you can ask chat for some help. You recall-knowledge about a creature you and your livestream audience can see, using a Performance check in place of the usual skill. For this action, you can't use any special abilities, reactions, or free actions that trigger when you Recall Knowledge."
+  "description": "When you roll initiative, if you're Livestreaming, you can ask chat for some help. You Recall Knowledge about a creature you and your livestream audience can see, using a Performance check in place of the usual skill. For this action, you can't use any special abilities, reactions, or free actions that trigger when you Recall Knowledge."
  },
  {
   "_id": "climbing-clamps",
@@ -624,7 +624,7 @@
   "traits": "General, Skill",
   "rarity": "Common",
   "prerequisites": "legendary in Acrobatics; Aerobatics Mastery",
-  "description": "When you successfully maneuver-in-flight, compare the results of your Acrobatics check against the Reflex DC of one creature you were adjacent to at any point during your movement. On a success, the creature is Off-Guard to the next Strike you make before the end of your turn."
+  "description": "When you successfully Maneuver in Flight, compare the results of your Acrobatics check against the Reflex DC of one creature you were adjacent to at any point during your movement. On a success, the creature is Off-Guard to the next Strike you make before the end of your turn."
  },
  {
   "_id": "convertible-chassis",
@@ -668,7 +668,7 @@
   "traits": "Archetype, Concentrate",
   "rarity": "Common",
   "prerequisites": "Cloud Array",
-  "description": "Requirements Your Cloud Array is active.\n\nYou command your nanites to sweep across the battlefield, damaging your enemies. You extend the duration of the cloud created by your Cloud Array until the end of your next turn, then you can move each square of the cloud up to 10 feet. The squares must each be contiguous to at least one other square of the cloud when the movement is complete. Until the start of your next turn, enemies that start their turn in the cloud take floor(@actor.level/4))d6 acid damage with a basic Basic save against the higher of your class DC or spell DC. At 16th level and every four levels thereafter, increase the acid damage by 1d6."
+  "description": "Requirements Your Cloud Array is active.\n\nYou command your nanites to sweep across the battlefield, damaging your enemies. You extend the duration of the cloud created by your Cloud Array until the end of your next turn, then you can move each square of the cloud up to 10 feet. The squares must each be contiguous to at least one other square of the cloud when the movement is complete. Until the start of your next turn, enemies that start their turn in the cloud take (a quarter of your level, rounded down)d6 acid damage with a basic Basic save against the higher of your class DC or spell DC. At 16th level and every four levels thereafter, increase the acid damage by 1d6."
  },
  {
   "_id": "crash-ready",
@@ -734,7 +734,7 @@
   "traits": "General, Skill",
   "rarity": "Common",
   "prerequisites": "trained in Intimidation",
-  "description": "Whether you are a hacktivist or reformed troll, you know to irritate people anonymously in digital spaces, pushing their buttons even when it means resorting to cruel personal attacks. You can use Intimidation to coerce without the usual penalty from being anonymous on the infosphere."
+  "description": "Whether you are a hacktivist or reformed troll, you know to irritate people anonymously in digital spaces, pushing their buttons even when it means resorting to cruel personal attacks. You can use Intimidation to Coerce without the usual penalty from being anonymous on the infosphere."
  },
  {
   "_id": "data-retrieval",
@@ -1075,7 +1075,7 @@
   "traits": "Sro",
   "rarity": "Common",
   "prerequisites": "",
-  "description": "You've installed a powerful electromagnet in your frame that you can use to move and manipulate items from afar. You can move 1 unattended object of 1 Bulk or less that has the tech trait or is made from metal within 30 feet to anywhere within 30 feet as a single action with the concentrate trait.\n\nIn addition, if you attempt to disarm an item with the tech trait or that's made of metal, you don't need to have a hand free, and you can attempt to Disarm at a range of 30 feet.\n\nSpecial If you have the combatant SRO or worker SRO heritage, the range at which you can move such objects and Disarm such objects increases to 60 feet."
+  "description": "You've installed a powerful electromagnet in your frame that you can use to move and manipulate items from afar. You can move 1 unattended object of 1 Bulk or less that has the tech trait or is made from metal within 30 feet to anywhere within 30 feet as a single action with the concentrate trait.\n\nIn addition, if you attempt to Disarm an item with the tech trait or that's made of metal, you don't need to have a hand free, and you can attempt to Disarm at a range of 30 feet.\n\nSpecial If you have the combatant SRO or worker SRO heritage, the range at which you can move such objects and Disarm such objects increases to 60 feet."
  },
  {
   "_id": "electromagnetic-pulse",
@@ -1196,7 +1196,7 @@
   "traits": "Cyborg",
   "rarity": "Common",
   "prerequisites": "",
-  "description": "You gain imprecise scent with a range of 30 feet. This means you can use your sense of smell to determine a creature's location. The GM will usually double the range if you're downwind from the creature or halve the range if you're upwind.\n\nIn addition, you gain a +2 circumstance bonus to Perception checks to seek a creature or object within the range of your scent."
+  "description": "You gain imprecise scent with a range of 30 feet. This means you can use your sense of smell to determine a creature's location. The GM will usually double the range if you're downwind from the creature or halve the range if you're upwind.\n\nIn addition, you gain a +2 circumstance bonus to Perception checks to Seek a creature or object within the range of your scent."
  },
  {
   "_id": "enhanced-vision",
@@ -1207,7 +1207,7 @@
   "traits": "Verthani",
   "rarity": "Common",
   "prerequisites": "",
-  "description": "You have excellent vision thanks to your large, bulbous eyes. You gain a +2 circumstance bonus when using the seek action to find hidden or undetected creatures within 30 feet of you. When you target an opponent that's Concealed from you or hidden from you, reduce the DC of the flat check to 3 for a concealed target or 9 for a hidden target."
+  "description": "You have excellent vision thanks to your large, bulbous eyes. You gain a +2 circumstance bonus when using the Seek action to find hidden or undetected creatures within 30 feet of you. When you target an opponent that's Concealed from you or hidden from you, reduce the DC of the flat check to 3 for a concealed target or 9 for a hidden target."
  },
  {
   "_id": "evolved-acclimation",
@@ -1416,7 +1416,7 @@
   "traits": "Cyborg, Flourish",
   "rarity": "Common",
   "prerequisites": "",
-  "description": "Frequency once per hour\n\nYou reroute power to your limbs to launch yourself through the air like a rocket. You leap to an unoccupied space of your choice within 60 feet. When you land, all adjacent spaces become difficult terrain as your impact shatters the ground, and you can make a melee Strike against a creature of your choice within reach. On a hit, the target is additionally knocked Prone by the force of your blow."
+  "description": "Frequency once per hour\n\nYou reroute power to your limbs to launch yourself through the air like a rocket. You Leap to an unoccupied space of your choice within 60 feet. When you land, all adjacent spaces become difficult terrain as your impact shatters the ground, and you can make a melee Strike against a creature of your choice within reach. On a hit, the target is additionally knocked Prone by the force of your blow."
  },
  {
   "_id": "foolproof-debilitations",
@@ -1669,7 +1669,7 @@
   "traits": "Archetype, Skill",
   "rarity": "Common",
   "prerequisites": "Vehicle Pilot Dedication; master in Piloting",
-  "description": "Whenever you use an action with the traversal trait, if you're piloting a hoverboard, you can substitute a Drive action in place of the Stride action. In addition, while piloting a , you can Leap, using your hoverboard's speed in place of your own, and you can roll a Piloting check in place of an Athletics check when you high-jump or long-jump. If you critically fail and would fall Prone, you're also thrown off your hoverboard."
+  "description": "Whenever you use an action with the traversal trait, if you're piloting a hoverboard, you can substitute a Drive action in place of the Stride action. In addition, while piloting a , you can Leap, using your hoverboard's speed in place of your own, and you can roll a Piloting check in place of an Athletics check when you High Jump or Long Jump. If you critically fail and would fall Prone, you're also thrown off your hoverboard."
  },
  {
   "_id": "hoverbot",
@@ -1746,7 +1746,7 @@
   "traits": "Archetype",
   "rarity": "Common",
   "prerequisites": "Junk Ammo",
-  "description": "When you create junk ammo as part of your daily preparations, choose two precious materials from the following list: abysium, adamantine, aucturnite, cold iron, siccatite, or silver. The ammunition created with this feat counts as both materials for the purposes of applying immunities, weaknesses, and resistances."
+  "description": "When you create junk ammo as part of your daily preparations, choose two precious materials from the following list: abysium, adamantine, cold iron, siccatite, or silver. The ammunition created with this feat counts as both materials for the purposes of applying immunities, weaknesses, and resistances."
  },
  {
   "_id": "incognito-spell",
@@ -1856,7 +1856,7 @@
   "traits": "Concentrate, Verthani",
   "rarity": "Common",
   "prerequisites": "Shift Skin",
-  "description": "You match your skin's color and patterns to your surroundings, vastly improving your ability to pass unseen and gaining perpetual camouflage. For 10 minutes, you can hide or sneak without cover or being Concealed."
+  "description": "You match your skin's color and patterns to your surroundings, vastly improving your ability to pass unseen and gaining perpetual camouflage. For 10 minutes, you can Hide or Sneak without cover or being Concealed."
  },
  {
   "_id": "jailbreak-the-system",
@@ -1900,7 +1900,7 @@
   "traits": "Archetype",
   "rarity": "Common",
   "prerequisites": "Junkomancer Dedication",
-  "description": "The barricade occupies a 5-foot square and provides lesser cover for you and one ally, though you can take-cover to increase this benefit to standard cover. The barricade has Hardness 15 and 54 HP. When destroyed, the junk barricade creates an area of clutter that is difficult terrain."
+  "description": "The barricade occupies a 5-foot square and provides lesser cover for you and one ally, though you can Take Cover to increase this benefit to standard cover. The barricade has Hardness 15 and 54 HP. When destroyed, the junk barricade creates an area of clutter that is difficult terrain."
  },
  {
   "_id": "junk-cobbler",
@@ -1936,17 +1936,6 @@
   "description": "You gain the Jury-Rigged Turbocharge magic hack."
  },
  {
-  "_id": "keeper-of-traditions",
-  "name": "Keeper of Traditions",
-  "level": 5,
-  "category": "Ancestry",
-  "actions": "",
-  "traits": "Verthani",
-  "rarity": "Common",
-  "prerequisites": "",
-  "description": ""
- },
- {
   "_id": "kinetic-resonator",
   "name": "Kinetic Resonator",
   "level": 10,
@@ -1966,7 +1955,7 @@
   "traits": "Fortune, Verthani",
   "rarity": "Common",
   "prerequisites": "",
-  "description": "Frequency once per hour\n\nYou come up with a unique and ingenious way to accomplish a task, taking longer to achieve your goal with better results. Perform a skill action that takes a single action to perform and requires a skill check to accomplish or measure its success, such as an Acrobatics check to balance, a Medicine check to treat-poison, or a Stealth check to hide. Roll this skill check twice, and use the better result."
+  "description": "Frequency once per hour\n\nYou come up with a unique and ingenious way to accomplish a task, taking longer to achieve your goal with better results. Perform a skill action that takes a single action to perform and requires a skill check to accomplish or measure its success, such as an Acrobatics check to Balance, a Medicine check to Treat Poison, or a Stealth check to Hide. Roll this skill check twice, and use the better result."
  },
  {
   "_id": "leverage-specs",
@@ -2010,7 +1999,7 @@
   "traits": "General, Skill",
   "rarity": "Common",
   "prerequisites": "trained in Acrobatics",
-  "description": "Trigger You end your movement adjacent to an enemy.\n\nRequirements You're Flying using a tech item, such as a Jetpack or Jump Jets.\n\nSoaring head-first into your foe, you shove them, rolling an Acrobatics check in place of the usual Athletics check. On a success or critical success, you can Fly after your target rather than Stride, even if you don't have a fly Speed."
+  "description": "Trigger You end your movement adjacent to an enemy.\n\nRequirements You're Flying using a tech item, such as a Jetpack or Jump Jets.\n\nSoaring head-first into your foe, you Shove them, rolling an Acrobatics check in place of the usual Athletics check. On a success or critical success, you can Fly after your target rather than Stride, even if you don't have a fly Speed."
  },
  {
   "_id": "log-spell-execution",
@@ -2274,7 +2263,7 @@
   "traits": "Archetype, Concentrate",
   "rarity": "Common",
   "prerequisites": "Nanocyte Dedication",
-  "description": "Frequency once per 10 minutes\n\nYou unleash your nanites in a wave of metal. Enemies in a 15-foot cone take floor(@actor.level/2))d6 bludgeoning damage and must attempt a Fortitude save against the higher of your class DC or spell DC. Increase the bludgeoning damage by 1d6 at 8th level and every two levels thereafter.\n\nCritical Success The creature is unaffected.\n\nSuccess The creature takes half damage and is knocked back 5 feet away from you.\n\nFailure The creature takes full damage and is knocked back 10 feet away from you.\n\nCritical Failure The creature takes double damage and is knocked back 15 feet away from you."
+  "description": "Frequency once per 10 minutes\n\nYou unleash your nanites in a wave of metal. Enemies in a 15-foot cone take (half your level, rounded down)d6 bludgeoning damage and must attempt a Fortitude save against the higher of your class DC or spell DC. Increase the bludgeoning damage by 1d6 at 8th level and every two levels thereafter.\n\nCritical Success The creature is unaffected.\n\nSuccess The creature takes half damage and is knocked back 5 feet away from you.\n\nFailure The creature takes full damage and is knocked back 10 feet away from you.\n\nCritical Failure The creature takes double damage and is knocked back 15 feet away from you."
  },
  {
   "_id": "nanocyte-dedication",
@@ -2725,7 +2714,7 @@
   "traits": "Archetype, Concentrate",
   "rarity": "Common",
   "prerequisites": "Nanocyte Dedication",
-  "description": "Frequency once per 10 minutes\n\nYour nanites knit together wounds. You or another creature within 10 feet of you gains fast healing equal to half your level for 1 minute, then becomes temporarily immune to Repair Array for 24 hours. If the creature takes electricity damage, the fast healing ends immediately.\n\nEffect: Repair Array"
+  "description": "Frequency once per 10 minutes\n\nYour nanites knit together wounds. You or another creature within 10 feet of you gains fast healing equal to half your level for 1 minute, then becomes temporarily immune to Repair Array for 24 hours. If the creature takes electricity damage, the fast healing ends immediately."
  },
  {
   "_id": "repair-expert",
@@ -2739,17 +2728,6 @@
   "description": "You restore items to pristine condition. When you succeed at a Crafting check to Repair an item, you restore additional Hit Points to that item equal to your Intelligence modifier. Additionally, you can use Crafting to Treat Wounds on constructs, substituting a Repair Toolkit for a Medkit. You can use Battle Medicine and Continual Recovery with Crafting instead of Medicine while treating constructs, but you must still meet the feats' prerequisites to qualify for these feats."
  },
  {
-  "_id": "reprogram-appearance",
-  "name": "Reprogram Appearance",
-  "level": 1,
-  "category": "Ancestry",
-  "actions": "",
-  "traits": "Exploration, Living Hologram",
-  "rarity": "Common",
-  "prerequisites": "You aren’t an aeonheart living hologram.",
-  "description": "You reprogram the appearance of your hardlight body over the course of 10 minutes. As part of this activity, you can change your size to one of the following of your choice: Small, Medium, or Large. You maintain this size and appearance until you next Reprogram Appearance."
- },
- {
   "_id": "restoration-protocol",
   "name": "Restoration Protocol",
   "level": 12,
@@ -2758,7 +2736,7 @@
   "traits": "Archetype, Concentrate",
   "rarity": "Common",
   "prerequisites": "Nanocyte Dedication",
-  "description": "Frequency once per day\n\nTrigger You or a creature within 10 feet would be reduced to 0 Hit Points but not immediately killed.\n\nTo well-programmed nanites, a body is simply another array to assemble. The triggering creature and its equipment are engulfed in a thick nanite mist and vanish, reappearing in a free space within 30 feet. The target remains at 1 Hit Point, gains a number of temporary Hit Points equal to your level for 1 minute, then becomes Wounded 1 or increases the value of its wounded condition by 1.\n\nEffect: Restoration Protocol"
+  "description": "Frequency once per day\n\nTrigger You or a creature within 10 feet would be reduced to 0 Hit Points but not immediately killed.\n\nTo well-programmed nanites, a body is simply another array to assemble. The triggering creature and its equipment are engulfed in a thick nanite mist and vanish, reappearing in a free space within 30 feet. The target remains at 1 Hit Point, gains a number of temporary Hit Points equal to your level for 1 minute, then becomes Wounded 1 or increases the value of its wounded condition by 1."
  },
  {
   "_id": "roadkill",
@@ -2890,7 +2868,7 @@
   "traits": "Mechanic",
   "rarity": "Common",
   "prerequisites": "turret exocortex",
-  "description": "Requirements Your turret is Deployed and within 150 feet.\n\nYou overload your turret's systems, causing it to self-destruct in a volatile explosion. Your turret deals floor(@actor.level/4)+1)d6 piercing plus floor(@actor.level/4)+1)d6 fire damage to all creatures in a 15-foot emanation. Creatures in the area can attempt a basic Basic save against your class DC. Your turret is reduced to 0 Hit Points and automatically recalled to your custom rig.\n\nAt 8th level and every 4 levels thereafter, both the piercing damage and the fire damage increase by 1d6."
+  "description": "Requirements Your turret is Deployed and within 150 feet.\n\nYou overload your turret's systems, causing it to self-destruct in a volatile explosion. Your turret deals ((a quarter of your level, rounded down) + 1)d6 piercing plus ((a quarter of your level, rounded down) + 1)d6 fire damage to all creatures in a 15-foot emanation. Creatures in the area can attempt a basic Basic save against your class DC. Your turret is reduced to 0 Hit Points and automatically recalled to your custom rig.\n\nAt 8th level and every 4 levels thereafter, both the piercing damage and the fire damage increase by 1d6."
  },
  {
   "_id": "sensor-mask",
@@ -2901,7 +2879,7 @@
   "traits": "Concentrate, Cyborg",
   "rarity": "Common",
   "prerequisites": "",
-  "description": "Frequency once per day\n\nYou activate a sensor mask program installed in your body that distorts digital recordings of you. Select one of the following effects.\n\n- You become the target of a 3rd-rank Illusory Disguise spell, except the illusory disguise is only visible to tech creatures, tech hazards, and tech visual sensors and recording devices (such as security cameras).\n\n- You become Concealed to tech creatures, tech hazards, and tech visual sensors and recording devices (such as security cameras) for 10 minutes. You can't use this concealment to hide or sneak."
+  "description": "Frequency once per day\n\nYou activate a sensor mask program installed in your body that distorts digital recordings of you. Select one of the following effects.\n\n- You become the target of a 3rd-rank Illusory Disguise spell, except the illusory disguise is only visible to tech creatures, tech hazards, and tech visual sensors and recording devices (such as security cameras).\n\n- You become Concealed to tech creatures, tech hazards, and tech visual sensors and recording devices (such as security cameras) for 10 minutes. You can't use this concealment to Hide or Sneak."
  },
  {
   "_id": "shake-em-off",
@@ -3132,7 +3110,7 @@
   "traits": "Cyborg",
   "rarity": "Common",
   "prerequisites": "",
-  "description": "You become trained in Deception. If you're already trained in Deception (from your background or class, for example), you instead become trained in a skill of your choice. In addition, creatures perceive you as an unaugmented member of your ancestry and don't realize you're a cyborg or you have the tech trait. A creature that succeeds at a Perception check to seek against your Deception DC notices the tech, but unless they get a critical success or are specifically looking for a cyborg, they are likely to assume you simply have augmentations."
+  "description": "You become trained in Deception. If you're already trained in Deception (from your background or class, for example), you instead become trained in a skill of your choice. In addition, creatures perceive you as an unaugmented member of your ancestry and don't realize you're a cyborg or you have the tech trait. A creature that succeeds at a Perception check to Seek against your Deception DC notices the tech, but unless they get a critical success or are specifically looking for a cyborg, they are likely to assume you simply have augmentations."
  },
  {
   "_id": "sudden-assistance",
@@ -3275,7 +3253,7 @@
   "traits": "Auditory, Concentrate, Emotion, General, Linguistic, Mental, Skill",
   "rarity": "Common",
   "prerequisites": "master in Society",
-  "description": "Choose a target within 30 feet, and attempt a Society check against its Will DC.\n\nCritical Success The distracted target takes a –3 status penalty to Will saves and Diplomacy checks for 1 minute. The target can end this effect early by checking a comm unit or other computer as a single action that has the manipulate trait or with the assistance of another creature checking a device.\n\nSuccess As critical success, but the penalty is –2.\n\nCritical Failure The target doesn't care about your accusation or knows it's a lie, ruining your reputation and giving you a –2 circumstance penalty to your Deception, Diplomacy, and Society checks for 1 minute.\n\nEffect: That's Not What I Heard"
+  "description": "Choose a target within 30 feet, and attempt a Society check against its Will DC.\n\nCritical Success The distracted target takes a –3 status penalty to Will saves and Diplomacy checks for 1 minute. The target can end this effect early by checking a comm unit or other computer as a single action that has the manipulate trait or with the assistance of another creature checking a device.\n\nSuccess As critical success, but the penalty is –2.\n\nCritical Failure The target doesn't care about your accusation or knows it's a lie, ruining your reputation and giving you a –2 circumstance penalty to your Deception, Diplomacy, and Society checks for 1 minute."
  },
  {
   "_id": "thermoelectric-phase-change",
@@ -3363,7 +3341,7 @@
   "traits": "Concentrate, Manipulate, Spellshape, Technomancer",
   "rarity": "Common",
   "prerequisites": "ServoShell programming language",
-  "description": "Frequency once per 10 minutes\n\nRequirements You have an overclocked tech minion.\n\nYou channel energy from your overclocked tech minion into your spell database. If your next action is to Cast a Spell, you siphon surplus magical energy to cause your overclocked minion to Stride and erupt in a burst of flames and lightning after the spell resolves. It deals floor((@actor.level -4)/2))d4 fire plus floor((@actor.level -4)/2))d4 electricity damage in a 10-foot emanation (basic Basic save against your spell DC) and is destroyed. At 12th level and every two levels thereafter, increase the fire and electricity damage you deal by 1d4."
+  "description": "Frequency once per 10 minutes\n\nRequirements You have an overclocked tech minion.\n\nYou channel energy from your overclocked tech minion into your spell database. If your next action is to Cast a Spell, you siphon surplus magical energy to cause your overclocked minion to Stride and erupt in a burst of flames and lightning after the spell resolves. It deals (half (your level - 4), rounded down)d4 fire plus (half (your level - 4), rounded down)d4 electricity damage in a 10-foot emanation (basic Basic save against your spell DC) and is destroyed. At 12th level and every two levels thereafter, increase the fire and electricity damage you deal by 1d4."
  },
  {
   "_id": "turbocharge-lattice",
@@ -3418,7 +3396,7 @@
   "traits": "Sro",
   "rarity": "Common",
   "prerequisites": "",
-  "description": "You become trained in Deception. In addition, you gain a +1 circumstance bonus to Deception checks to create-a-diversion and Lie. If you would automatically become trained in Deception (from your background or class, for example), you instead become trained in a skill of your choice."
+  "description": "You become trained in Deception. In addition, you gain a +1 circumstance bonus to Deception checks to Create a Diversion and Lie. If you would automatically become trained in Deception (from your background or class, for example), you instead become trained in a skill of your choice."
  },
  {
   "_id": "urbanite",
@@ -3451,7 +3429,7 @@
   "traits": "General, Skill",
   "rarity": "Common",
   "prerequisites": "expert in Piloting",
-  "description": "When you attempt to Run Over creatures with a vehicle you're Piloting, you can attempt to demoralize one creature in your path. If you're a master in Piloting, you can Demoralize up to two creatures in your path, or up to three creatures if you're legendary in Piloting."
+  "description": "When you attempt to Run Over creatures with a vehicle you're Piloting, you can attempt to Demoralize one creature in your path. If you're a master in Piloting, you can Demoralize up to two creatures in your path, or up to three creatures if you're legendary in Piloting."
  },
  {
   "_id": "verthani-lore",
@@ -3518,16 +3496,5 @@
   "rarity": "Common",
   "prerequisites": "",
   "description": "You become trained in Computers. If you would automatically become trained in Computers (from your background or class, for example), you instead become trained in a skill of your choice. You gain the Phreaker skill feat."
- },
- {
-  "_id": "zoom-in-zoom-out",
-  "name": "Zoom In, Zoom Out",
-  "level": 9,
-  "category": "Ancestry",
-  "actions": "[one action]",
-  "traits": "Concentrate, Living Hologram",
-  "rarity": "Common",
-  "prerequisites": "Reprogram Appearance",
-  "description": "Frequency once per round\n\nYou swiftly change size, becoming Small, Medium, or Large. If you became smaller, you can Create a Distraction or hide as part of this action. If you became larger, you can demoralize as part of this action. You remain this size until you next Reprogram Appearance or Zoom In, Zoom Out."
  }
 ]

@@ -53,7 +53,7 @@
   "ancestry": "Shirren",
   "rarity": "Common",
   "traits": "",
-  "description": "You gain these benefits against any creature affected by a spell or effect that controls it. Additionally, you gain the Rebellious Defiance action."
+  "description": "If you roll a success on a Will saving throw against an effect that was created by a creature with the kucharn trait, you get a critical success instead. You gain these benefits against any creature affected by a spell or effect that controls it. Additionally, you gain the Rebellious Defiance action."
  },
  {
   "_id": "dreamer-barathu",
@@ -117,7 +117,7 @@
   "ancestry": "Ysoki",
   "rarity": "Common",
   "traits": "",
-  "description": "You gain imprecise scent with a range of 30 feet. This means you can use your sense of smell to determine a creature's location. The GM will usually double the range if you're downwind from the creature or halve the range if you're upwind.\n\nIn addition, you gain a +2 circumstance bonus to Perception checks to seek a creature or object within the range of your scent."
+  "description": "You gain imprecise scent with a range of 30 feet. This means you can use your sense of smell to determine a creature's location. The GM will usually double the range if you're downwind from the creature or halve the range if you're upwind.\n\nIn addition, you gain a +2 circumstance bonus to Perception checks to Seek a creature or object within the range of your scent."
  },
  {
   "_id": "manufacturer-barathu",
@@ -166,14 +166,6 @@
   "rarity": "Common",
   "traits": "",
   "description": "They grant a +3 item bonus to AC, have a Dex cap of +1, a check penalty of –2, and a Strength threshold of +3, and have the comfort and exposed traits. This item bonus increases to +4 at 5th level. You can wear a flight suit, but you can't wear other armor. You can etch armor runes onto your scales, but you can't install armor upgrades."
- },
- {
-  "_id": "prismeni",
-  "name": "Prismeni",
-  "ancestry": "Versatile",
-  "rarity": "Common",
-  "traits": "Prismeni",
-  "description": "You gain the prismeni trait, in addition to the traits from your ancestry. You gain low-light vision, or you gain darkvision if your ancestry already has low-light vision. You can choose from prismeni feats and feats from your ancestry whenever you gain an ancestry feat."
  },
  {
   "_id": "renewed-android",
@@ -245,7 +237,7 @@
   "ancestry": "Kasatha",
   "rarity": "Common",
   "traits": "",
-  "description": "You choose to travel abroad, leaving your birthplace to embark on a journey through the wider cosmos. During your daily preparations, you can study a particular ancestry, faction, philosophy, or religion to learn one of their edicts or anathemas and gain a broader understanding of that culture's customs and traditions. This proficiency lasts until you prepare again. Since this training is temporary, you can't use it as a prerequisite for a permanent character option like a feat or a skill increase."
+  "description": "You choose to travel abroad, leaving your birthplace to embark on a journey through the wider cosmos. During your daily preparations, you can study a particular ancestry, faction, philosophy, or religion to learn one of their edicts or anathemas and gain a broader understanding of that culture's customs and traditions. While you follow that edict or anathema, you become trained in the associated lore. This proficiency lasts until you prepare again. Since this training is temporary, you can't use it as a prerequisite for a permanent character option like a feat or a skill increase."
  },
  {
   "_id": "tempering",

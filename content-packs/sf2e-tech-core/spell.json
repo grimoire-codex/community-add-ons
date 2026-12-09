@@ -57,7 +57,7 @@
   "targets": "the triggering creature",
   "defense": "Will",
   "duration": "",
-  "description": "Trigger An ally is targeted by an attack from a tech creature or a creature wielding a weapon with the tech trait.\n\nAn angelic messenger swarms the attacking creature with nonsensical data derived from prayers emanating from their tech devices. The target must attempt a Will saving throw. Regardless of the result, the target becomes immune to angelic signal for 10 minutes.\n\nCritical Success The target is unaffected.\n\nSuccess The target takes a –1 status penalty to all attack and damage rolls with tech weapons until the end of the turn.\n\nFailure The target takes a –2 status penalty to all attack and damage rolls with tech weapons until the end of the turn.\n\nCritical Failure The target takes a –3 status penalty to all attack and damage rolls with tech weapons until the end of the turn.\n\nSpell Effect: Angelic Signal"
+  "description": "Trigger An ally is targeted by an attack from a tech creature or a creature wielding a weapon with the tech trait.\n\nAn angelic messenger swarms the attacking creature with nonsensical data derived from prayers emanating from their tech devices. The target must attempt a Will saving throw. Regardless of the result, the target becomes immune to angelic signal for 10 minutes.\n\nCritical Success The target is unaffected.\n\nSuccess The target takes a –1 status penalty to all attack and damage rolls with tech weapons until the end of the turn.\n\nFailure The target takes a –2 status penalty to all attack and damage rolls with tech weapons until the end of the turn.\n\nCritical Failure The target takes a –3 status penalty to all attack and damage rolls with tech weapons until the end of the turn."
  },
  {
   "_id": "animate-armor",
@@ -132,7 +132,7 @@
   "targets": "1 powered melee weapon",
   "defense": "",
   "duration": "1 minute",
-  "description": "You use some of your magic to empower a weapon, creating an idealized version of the armament. When you cast this spell, choose one of the following traits: agile, backswing, forceful, reach, or sweep. The target weapon gains the chosen trait.\n\nSpell Effect: Bolster Weapon\n\nHeightened (5th) You can target up to five weapons, choosing a trait for each weapon."
+  "description": "You use some of your magic to empower a weapon, creating an idealized version of the armament. When you cast this spell, choose one of the following traits: agile, backswing, forceful, reach, or sweep. The target weapon gains the chosen trait.\n\nHeightened (5th) You can target up to five weapons, choosing a trait for each weapon."
  },
  {
   "_id": "bombarding-emojis",
@@ -207,7 +207,7 @@
   "targets": "",
   "defense": "",
   "duration": "1 round",
-  "description": "You use magical tech to create a ring that's 1 inch thick, 10 feet wide, and 10 feet high. You must create the ring in an unbroken open space so its edges don't pass through any creatures or objects, or the spell is lost. The ring contains a ripple in space-time that amplifies those that pass through it. Creatures or vehicles that move through the ring gain a +30-foot status bonus to their Speeds until the end of the turn.\n\nSpell Effect: Build Booster Ring"
+  "description": "You use magical tech to create a ring that's 1 inch thick, 10 feet wide, and 10 feet high. You must create the ring in an unbroken open space so its edges don't pass through any creatures or objects, or the spell is lost. The ring contains a ripple in space-time that amplifies those that pass through it. Creatures or vehicles that move through the ring gain a +30-foot status bonus to their Speeds until the end of the turn."
  },
  {
   "_id": "build-bulkhead-stronghold",
@@ -237,7 +237,7 @@
   "targets": "",
   "defense": "",
   "duration": "1 minute",
-  "description": "You deploy a station in an adjacent empty space that floats in the air, fueling combatants and keeping them ready to fight on. The station is Small, visibly the source of the healing, has AC 10 and 30 Hit Points, and is immune to critical hits and precision damage. The station also has the tech trait. Anytime you or an ally ends a turn adjacent to the healing station, the adjacent character heals for 5 Hit Points and gains a +1 status bonus to saving throws for 1 round.\n\nSpell Effect: Build Healing Station\n\nHeightened (+3) The station's Hit Points increase by 30, and the healing increases by 5."
+  "description": "You deploy a station in an adjacent empty space that floats in the air, fueling combatants and keeping them ready to fight on. The station is Small, visibly the source of the healing, has AC 10 and 30 Hit Points, and is immune to critical hits and precision damage. The station also has the tech trait. Anytime you or an ally ends a turn adjacent to the healing station, the adjacent character heals for 5 Hit Points and gains a +1 status bonus to saving throws for 1 round.\n\nHeightened (+3) The station's Hit Points increase by 30, and the healing increases by 5."
  },
  {
   "_id": "build-sentries",
@@ -267,7 +267,7 @@
   "targets": "",
   "defense": "",
   "duration": "1 minute",
-  "description": "You bind together magic and science to create a shield generator in an empty adjacent space. The generator is Small, visibly the source of the shields, has AC 10 and 40 Hit Points, and is immune to critical hits and precision damage. The generator also has the tech trait. This generator provides a small, shimmering light that covers you and all allies within 60 feet, granting a +1 status bonus to AC, as well as resistance 4 to acid, cold, electricity, fire, force, and sonic damage. If the generator is destroyed, the spell ends.\n\nSpell Effect: Build Shield Generator\n\nHeightened (+1) The generator's Hit Points increase by 10, and the resistance granted by the generator increases by 1."
+  "description": "You bind together magic and science to create a shield generator in an empty adjacent space. The generator is Small, visibly the source of the shields, has AC 10 and 40 Hit Points, and is immune to critical hits and precision damage. The generator also has the tech trait. This generator provides a small, shimmering light that covers you and all allies within 60 feet, granting a +1 status bonus to AC, as well as resistance 4 to acid, cold, electricity, fire, force, and sonic damage. If the generator is destroyed, the spell ends.\n\nHeightened (+1) The generator's Hit Points increase by 10, and the resistance granted by the generator increases by 1."
  },
  {
   "_id": "burstmoji",
@@ -282,7 +282,7 @@
   "targets": "",
   "defense": "basic Reflex",
   "duration": "",
-  "description": "You create an emoji of an explosion that erupts into a mass of flames. Creatures in the area take 6d6 fire damage (basic Reflex save), and the area becomes difficult and hazardous terrain for the duration. Creatures that start their turn in the area or move through a square in the area take @item.rank + (@item.rank - 3) fire damage.\n\nHeightened (+1) The initial fire damage increases by 2d6, and the hazardous terrain fire damage increases by 2."
+  "description": "You create an emoji of an explosion that erupts into a mass of flames. Creatures in the area take 6d6 fire damage (basic Reflex save), and the area becomes difficult and hazardous terrain for the duration. Creatures that start their turn in the area or move through a square in the area take the spell's rank + (the spell's rank - 3) fire damage.\n\nHeightened (+1) The initial fire damage increases by 2d6, and the hazardous terrain fire damage increases by 2."
  },
  {
   "_id": "cable-management",
@@ -297,7 +297,7 @@
   "targets": "",
   "defense": "Reflex",
   "duration": "1 minute",
-  "description": "A massive tangle of interconnected computer cables springs forth from every direction at once. Spaces in the area become difficult terrain for the duration. Each time a creature begins a move action inside the tangle or enters the tangle during a move action, it must succeed at a Reflex save or take a –10-foot status penalty to its Speeds until it leaves the area. On a critical failure, the creature is also Immobilized for 1 round. In addition, the cables are so thickly tangled that they provide standard cover to creatures in the area.\n\nSpell Effect: Cable Management"
+  "description": "A massive tangle of interconnected computer cables springs forth from every direction at once. Spaces in the area become difficult terrain for the duration. Each time a creature begins a move action inside the tangle or enters the tangle during a move action, it must succeed at a Reflex save or take a –10-foot status penalty to its Speeds until it leaves the area. On a critical failure, the creature is also Immobilized for 1 round. In addition, the cables are so thickly tangled that they provide standard cover to creatures in the area."
  },
  {
   "_id": "censormoji",
@@ -342,7 +342,7 @@
   "targets": "1 creature",
   "defense": "",
   "duration": "1 minute",
-  "description": "An emoji of a bandage covers the target, granting it fast healing 2 for the duration or until it removes the bandage, whichever comes first. The target or an ally (if the target is willing) can Interact to remove the bandage and apply it to another adjacent creature, transferring the spell's benefits to the new creature. This does not reset the spell's duration.\n\nSpell Effect: Comfortmoji\n\nHeightened (+1) The fast healing increases by 2."
+  "description": "An emoji of a bandage covers the target, granting it fast healing 2 for the duration or until it removes the bandage, whichever comes first. The target or an ally (if the target is willing) can Interact to remove the bandage and apply it to another adjacent creature, transferring the spell's benefits to the new creature. This does not reset the spell's duration.\n\nHeightened (+1) The fast healing increases by 2."
  },
  {
   "_id": "conjure-junkrod",
@@ -402,7 +402,7 @@
   "targets": "",
   "defense": "",
   "duration": "sustained up to 1 minute",
-  "description": "You summon forth an intangible field of thousands of tiny control rods to absorb ambient radiation. These rods hover in the air all around you but are too small to affect sight lines or otherwise interfere with targeting. All allies within the area gain resistance 5 to damage from radiation effects and a +1 status bonus to Fortitude saves against poison and radiation effects.\n\nSpell Effect: Cosmic Radiation Rods\n\nHeightened (+3) The status bonus increases by 1, and the resistance increases by 5."
+  "description": "You summon forth an intangible field of thousands of tiny control rods to absorb ambient radiation. These rods hover in the air all around you but are too small to affect sight lines or otherwise interfere with targeting. All allies within the area gain resistance 5 to damage from radiation effects and a +1 status bonus to Fortitude saves against poison and radiation effects.\n\nHeightened (+3) The status bonus increases by 1, and the resistance increases by 5."
  },
  {
   "_id": "crymoji",
@@ -432,7 +432,7 @@
   "targets": "",
   "defense": "",
   "duration": "sustained up to 1 minute",
-  "description": "You create a dancer emoji that inspires all that follow in its footsteps. When you Cast the Spell and the first time you Sustain it on each subsequent turn, the dancer emoji Flies or Strides up to 20 feet, leaving a trail of glowing dance floor in each space it travels through that lingers for the duration. Allies who enter the trail or start their turn there gain a +5-foot status bonus to their Speeds until the end of the turn. An ally who starts to Fly or Stride on the trail and doesn't leave it for the entire movement also gains a +1 circumstance bonus to their AC until the start of their next turn, mimicking the dancer's graceful movements.\n\nSpell Effect: Dancemoji (Speed Bonus)\n\nSpell Effect: Dancemoji (AC Bonus)"
+  "description": "You create a dancer emoji that inspires all that follow in its footsteps. When you Cast the Spell and the first time you Sustain it on each subsequent turn, the dancer emoji Flies or Strides up to 20 feet, leaving a trail of glowing dance floor in each space it travels through that lingers for the duration. Allies who enter the trail or start their turn there gain a +5-foot status bonus to their Speeds until the end of the turn. An ally who starts to Fly or Stride on the trail and doesn't leave it for the entire movement also gains a +1 circumstance bonus to their AC until the start of their next turn, mimicking the dancer's graceful movements."
  },
  {
   "_id": "detect-technology",
@@ -462,7 +462,7 @@
   "targets": "",
   "defense": "",
   "duration": "1 minute",
-  "description": "You fill the space around you with divine flames that protect allies within it and burn away those who mean you harm, especially from unholy and technological threats. You and allies in the area are Concealed. As the nature of this effect still leaves the target's location obvious, the target can't use this concealment to hide or sneak.\n\nEnemies beginning their turn in the area take 10 fire damage, become Glitching 1 if they have the tech trait, and become Off-Guard for 1 round if they have the unholy trait."
+  "description": "You fill the space around you with divine flames that protect allies within it and burn away those who mean you harm, especially from unholy and technological threats. You and allies in the area are Concealed. As the nature of this effect still leaves the target's location obvious, the target can't use this concealment to Hide or Sneak.\n\nEnemies beginning their turn in the area take 10 fire damage, become Glitching 1 if they have the tech trait, and become Off-Guard for 1 round if they have the unholy trait."
  },
  {
   "_id": "divine-machine",
@@ -477,7 +477,7 @@
   "targets": "1 ally with the tech trait",
   "defense": "",
   "duration": "1 minute",
-  "description": "You surround your target with shimmering divine magic that coalesces into technological armor, building them a large, resilient shell. For the duration of the spell, the target stands taller, functions more reliably, and gains supernatural protection from harm. The target grows to Large size unless it's already Large or larger. Its equipment grows with it but returns to its usual size if removed. Its reach increases by 5 feet (or by 10 feet if it started out Tiny). The target also gains a +2 status bonus to AC and saving throws and 20 temporary Hit Points for the duration. The spell ends immediately when the target has no temporary Hit Points.\n\nSpell Effect: Divine Machine\n\nHeightened (+1) The temporary Hit Points granted by this spell increase by 5."
+  "description": "You surround your target with shimmering divine magic that coalesces into technological armor, building them a large, resilient shell. For the duration of the spell, the target stands taller, functions more reliably, and gains supernatural protection from harm. The target grows to Large size unless it's already Large or larger. Its equipment grows with it but returns to its usual size if removed. Its reach increases by 5 feet (or by 10 feet if it started out Tiny). The target also gains a +2 status bonus to AC and saving throws and 20 temporary Hit Points for the duration. The spell ends immediately when the target has no temporary Hit Points.\n\nHeightened (+1) The temporary Hit Points granted by this spell increase by 5."
  },
  {
   "_id": "emoji-armament",
@@ -507,7 +507,7 @@
   "targets": "",
   "defense": "Fortitude",
   "duration": "1 minute or until dismissed",
-  "description": "You create a shield emoji that protects you from harm and explodes in a burst of blinding light when it's broken into magical code. You gain a +1 status bonus to AC and the Emoji Burst reaction.\n\nSpell Effect: Emoji Shield"
+  "description": "You create a shield emoji that protects you from harm and explodes in a burst of blinding light when it's broken into magical code. You gain a +1 status bonus to AC and the Emoji Burst reaction."
  },
  {
   "_id": "emoji-spam",
@@ -522,7 +522,7 @@
   "targets": "1 creature",
   "defense": "Will",
   "duration": "",
-  "description": "You overwhelm a creature's senses with a barrage of different emojis, each eliciting a different sensation, memory, or otherwise deeply rooted connection that causes their brain to overload with information. The creature takes 6d6 mental damage and must attempt a Will save.\n\nCritical Success The creature is unaffected.\n\nSuccess The creature takes half damage and is Dazzled until the start of your next turn.\n\nFailure The creature takes full damage plus an additional @item.level - 3)d6 persistent mental damage. While taking this persistent damage, the creature is dazzled and can only speak in emojis. While speaking in only emojis, the creature can't cast spells or use auditory and sonic effects, except those that have \"emoji\" or \"moji\" in their name or the subtle trait. The creature can still communicate by speaking, but doing so loses the auditory trait and gains the visual trait.\n\nCritical Failure As failure, but the creature takes double damage, and the creature is Blinded while taking the persistent damage. When it loses the persistent damage, it becomes dazzled until the end of its next turn.\n\nHeightened (+1) The mental damage increases by 2d6, and the persistent mental damage increases by 1d6."
+  "description": "You overwhelm a creature's senses with a barrage of different emojis, each eliciting a different sensation, memory, or otherwise deeply rooted connection that causes their brain to overload with information. The creature takes 6d6 mental damage and must attempt a Will save.\n\nCritical Success The creature is unaffected.\n\nSuccess The creature takes half damage and is Dazzled until the start of your next turn.\n\nFailure The creature takes full damage plus an additional (the spell's rank - 3)d6 persistent mental damage. While taking this persistent damage, the creature is dazzled and can only speak in emojis. While speaking in only emojis, the creature can't cast spells or use auditory and sonic effects, except those that have \"emoji\" or \"moji\" in their name or the subtle trait. The creature can still communicate by speaking, but doing so loses the auditory trait and gains the visual trait.\n\nCritical Failure As failure, but the creature takes double damage, and the creature is Blinded while taking the persistent damage. When it loses the persistent damage, it becomes dazzled until the end of its next turn.\n\nHeightened (+1) The mental damage increases by 2d6, and the persistent mental damage increases by 1d6."
  },
  {
   "_id": "emoji-spray",
@@ -537,7 +537,7 @@
   "targets": "",
   "defense": "",
   "duration": "",
-  "description": "You unleash a cone of thematic emojis. Choose a type of emoji you spray, which determines the effects of the spell. Each creature in the area experiences the chosen effect.\n\n- Eye Emojis Bright eyes cling to the creature, which must attempt a Fortitude save. Emoji spray gains the light and visual traits.\n\nCritical Success The creature is unaffected.\n\nSuccess The creature is distracted by the light, becoming Off-Guard until the start of your next turn.\n\nFailure As success, but the creature can't benefit from the Concealed condition and takes a –2 circumstance penalty to Stealth checks to hide for as long as it's off-guard.\n\n- Food Emojis Food gets into the creature's circuits. The creature must succeed at a Reflex save or the creature and one tech item of your choice that it's holding becomes Glitching 1 (Glitching 2 on a critical failure).\n\n- Grawlix Emojis Symbols representing profanity barrage the creature, dealing 2d4 mental damage (basic Will save); on a failure, it also becomes Stupefied 1 (Stupefied 3 on a critical failure). Emoji spray gains the mental trait.\n\n- Weapon Emojis Swords and daggers pierce the creature, dealing 1d6 persistent bleed damage (basic Reflex save) as the weapons tear into it.\n\nHeightened (+1) The mental damage increases by 2d4, and the persistent bleed damage increases by 1d6."
+  "description": "You unleash a cone of thematic emojis. Choose a type of emoji you spray, which determines the effects of the spell. Each creature in the area experiences the chosen effect.\n\n- Eye Emojis Bright eyes cling to the creature, which must attempt a Fortitude save. Emoji spray gains the light and visual traits.\n\nCritical Success The creature is unaffected.\n\nSuccess The creature is distracted by the light, becoming Off-Guard until the start of your next turn.\n\nFailure As success, but the creature can't benefit from the Concealed condition and takes a –2 circumstance penalty to Stealth checks to Hide for as long as it's off-guard.\n\n- Food Emojis Food gets into the creature's circuits. The creature must succeed at a Reflex save or the creature and one tech item of your choice that it's holding becomes Glitching 1 (Glitching 2 on a critical failure).\n\n- Grawlix Emojis Symbols representing profanity barrage the creature, dealing 2d4 mental damage (basic Will save); on a failure, it also becomes Stupefied 1 (Stupefied 3 on a critical failure). Emoji spray gains the mental trait.\n\n- Weapon Emojis Swords and daggers pierce the creature, dealing 1d6 persistent bleed damage (basic Reflex save) as the weapons tear into it.\n\nHeightened (+1) The mental damage increases by 2d4, and the persistent bleed damage increases by 1d6."
  },
  {
   "_id": "emoji-tsunami",
@@ -657,7 +657,7 @@
   "targets": "",
   "defense": "",
   "duration": "1 minute",
-  "description": "You create a convincing holographic copy of yourself. This hologram looks exactly like you, but it's incorporeal and mimics your movements. When you Sustain the spell, you can Command the hologram to act differently. Characters can discern the nature of the hologram with a Perception check, or by interacting with it in any way, such as attempting to Strike it. You can look through the hologram's eyes by closing your own as part of a seek action. The spell immediately ends if you lose line of effect to your hologram.\n\nHeightened (9th) The maximum duration you can Sustain the spell increases to 10 minutes."
+  "description": "You create a convincing holographic copy of yourself. This hologram looks exactly like you, but it's incorporeal and mimics your movements. When you Sustain the spell, you can Command the hologram to act differently. Characters can discern the nature of the hologram with a Perception check, or by interacting with it in any way, such as attempting to Strike it. You can look through the hologram's eyes by closing your own as part of a Seek action. The spell immediately ends if you lose line of effect to your hologram.\n\nHeightened (9th) The maximum duration you can Sustain the spell increases to 10 minutes."
  },
  {
   "_id": "hot-swap",
@@ -702,7 +702,7 @@
   "targets": "",
   "defense": "",
   "duration": "",
-  "description": "You enhance your next round of ammunition with the might of the elements, empowering the next round in the chamber. When you cast this spell, choose an elemental trait and corresponding type of damage: electricity or sonic for air, bludgeoning or piercing for earth, acid or slashing for metal, fire for fire, bludgeoning or cold for water, or piercing or poison for wood. The next Strike you make with the wielded weapon before the end of your next turn gains the chosen elemental trait, damage trait, and deals an additional 1d6 damage of the chosen type of damage.\n\nSpell Effect: Infuse Ammo\n\nHeightened (6th) The additional damage increases to 2d6."
+  "description": "You enhance your next round of ammunition with the might of the elements, empowering the next round in the chamber. When you cast this spell, choose an elemental trait and corresponding type of damage: electricity or sonic for air, bludgeoning or piercing for earth, acid or slashing for metal, fire for fire, bludgeoning or cold for water, or piercing or poison for wood. The next Strike you make with the wielded weapon before the end of your next turn gains the chosen elemental trait, damage trait, and deals an additional 1d6 damage of the chosen type of damage.\n\nHeightened (6th) The additional damage increases to 2d6."
  },
  {
   "_id": "instant-messaging",
@@ -762,7 +762,7 @@
   "targets": "",
   "defense": "",
   "duration": "10 minutes",
-  "description": "You coalesce junk together to make an improvised explosive device. You create a commercial grade grenade in your hand, the hand of an adjacent ally, or on the ground in adjacent square. Choose the type of grenade when you Cast the Spell, using the following list: electromag grenade, flash grenade, frag grenade, glitterbomb, incendiary grenade, or smoke grenade. The Reflex save for this grenade uses your spell DC instead of your class DC.\n\nSpell Effect: Junk Grenade\n\nHeightened (2nd) You can create a tactical grenade.\n\nHeightened (4th) You can create an advanced grenade.\n\nHeightened (5th) You can create a superior grenade.\n\nHeightened (6th) You can create an elite grenade.\n\nHeightened (8th) You can create an ultimate grenade.\n\nHeightened (9th) You can create a paragon grenade."
+  "description": "You coalesce junk together to make an improvised explosive device. You create a commercial grade grenade in your hand, the hand of an adjacent ally, or on the ground in adjacent square. Choose the type of grenade when you Cast the Spell, using the following list: electromag grenade, flash grenade, frag grenade, glitterbomb, incendiary grenade, or smoke grenade. The Reflex save for this grenade uses your spell DC instead of your class DC.\n\nHeightened (2nd) You can create a tactical grenade.\n\nHeightened (4th) You can create an advanced grenade.\n\nHeightened (5th) You can create a superior grenade.\n\nHeightened (6th) You can create an elite grenade.\n\nHeightened (8th) You can create an ultimate grenade.\n\nHeightened (9th) You can create a paragon grenade."
  },
  {
   "_id": "junk-restraints",
@@ -777,7 +777,7 @@
   "targets": "1 creature",
   "defense": "Reflex",
   "duration": "",
-  "description": "Pieces of junk clamp around the target's limbs, locking them in place like a series of makeshift manacles. The target must attempt a Reflex saving throw.\n\nCritical Success The creature is unaffected.\n\nSuccess The creature is Suppressed for 1 round.\n\nFailure The creature is Clumsy 1 and suppressed for 1 hour.\n\nCritical Failure As failure, but the creature is also Restrained and drops all items it's holding in its space. The restraints' force-open and escape DCs are equal to your spell DC. A creature can attack the restraints in an attempt to break its grip. The restraints have AC equal to your spell DC, Hardness 5, and 20 Hit Points. Destroying, Forcing Open, or Escaping from the restraints ends the spell.\n\nHeightened (3rd) The junk has Hardness 8 and 66 Hit Points.\n\nHeightened (5th) The junk has Hardness 8 and 88 Hit Points.\n\nHeightened (8th) The junk has Hardness 10 and 100 Hit Points."
+  "description": "Pieces of junk clamp around the target's limbs, locking them in place like a series of makeshift manacles. The target must attempt a Reflex saving throw.\n\nCritical Success The creature is unaffected.\n\nSuccess The creature is Suppressed for 1 round.\n\nFailure The creature is Clumsy 1 and suppressed for 1 hour.\n\nCritical Failure As failure, but the creature is also Restrained and drops all items it's holding in its space. The restraints' Force Open and Escape DCs are equal to your spell DC. A creature can attack the restraints in an attempt to break its grip. The restraints have AC equal to your spell DC, Hardness 5, and 20 Hit Points. Destroying, Forcing Open, or Escaping from the restraints ends the spell.\n\nHeightened (3rd) The junk has Hardness 8 and 66 Hit Points.\n\nHeightened (5th) The junk has Hardness 8 and 88 Hit Points.\n\nHeightened (8th) The junk has Hardness 10 and 100 Hit Points."
  },
  {
   "_id": "junk-weapon",
@@ -1017,7 +1017,7 @@
   "targets": "",
   "defense": "basic Will",
   "duration": "1 minute",
-  "description": "A magical robotic headpiece builds out from you, transforming your brain into a central processing unit and bolstering your mind. You gain the tech trait for the duration of the spell. You gain a +1 status bonus to Perception checks and Will saves. You can Sustain this spell once per turn to fire a mental beam from the helmet that deals 2d10 mental damage to creatures in a 30-foot line with a basic Will save.\n\nSpell Effect: Positronic Helmet\n\nHeightened (+1) The damage increases by 1d10."
+  "description": "A magical robotic headpiece builds out from you, transforming your brain into a central processing unit and bolstering your mind. You gain the tech trait for the duration of the spell. You gain a +1 status bonus to Perception checks and Will saves. You can Sustain this spell once per turn to fire a mental beam from the helmet that deals 2d10 mental damage to creatures in a 30-foot line with a basic Will save.\n\nHeightened (+1) The damage increases by 1d10."
  },
  {
   "_id": "prayermoji",
@@ -1032,7 +1032,7 @@
   "targets": "",
   "defense": "",
   "duration": "sustained up to 1 minute",
-  "description": "You project an emoji of your deity's religious symbol around yourself. When you Cast the Spell and the first time you Sustain it on each subsequent turn, choose one of the following benefits depending on the emoji used.\n\n- Prayer of Grace You gain a +20-foot status bonus to your Speeds until the start of your next turn.\n\n- Prayer of Healing You regain 4 Hit Points at the start of your next turn.\n\n- Prayer of Protection You gain a +1 status bonus to AC and saving throws until the start of your next turn.\n\n- Prayer of Retribution Until the start of your next turn, creatures that hit you with melee Strikes take 4 spirit damage.\n\nSpell Effect: Prayermoji\n\nHeightened (+1) The Hit Points regained increase by 1, and the spirit damage increases by 1."
+  "description": "You project an emoji of your deity's religious symbol around yourself. When you Cast the Spell and the first time you Sustain it on each subsequent turn, choose one of the following benefits depending on the emoji used.\n\n- Prayer of Grace You gain a +20-foot status bonus to your Speeds until the start of your next turn.\n\n- Prayer of Healing You regain 4 Hit Points at the start of your next turn.\n\n- Prayer of Protection You gain a +1 status bonus to AC and saving throws until the start of your next turn.\n\n- Prayer of Retribution Until the start of your next turn, creatures that hit you with melee Strikes take 4 spirit damage.\n\nHeightened (+1) The Hit Points regained increase by 1, and the spirit damage increases by 1."
  },
  {
   "_id": "read-memory",
@@ -1062,7 +1062,7 @@
   "targets": "",
   "defense": "",
   "duration": "1 minute",
-  "description": "The plates of your armor harden and become more reflective, enhanced with defensive magic. When you Cast this Spell, choose electricity, fire, piercing, or slashing damage. For the duration, you gain resistance 10 to that damage type and gain the Reflect Damage reaction.\n\nSpell Effect: Reflective Paneling\n\nHeightened (8th) You can choose two damage types, and the resistance increases to 15. You can only Reflect Damage of one type at a time.\n\nHeightened (10th) As 8th, except the spell protects you against all four damage types, and the resistance increases to 20."
+  "description": "The plates of your armor harden and become more reflective, enhanced with defensive magic. When you Cast this Spell, choose electricity, fire, piercing, or slashing damage. For the duration, you gain resistance 10 to that damage type and gain the Reflect Damage reaction.\n\nHeightened (8th) You can choose two damage types, and the resistance increases to 15. You can only Reflect Damage of one type at a time.\n\nHeightened (10th) As 8th, except the spell protects you against all four damage types, and the resistance increases to 20."
  },
  {
   "_id": "repair-protocols",
@@ -1092,7 +1092,7 @@
   "targets": "1 creature",
   "defense": "",
   "duration": "1 minute",
-  "description": "You conjure a cloud of nanites that repair the target on a molecular level. The target gains fast healing 1.\n\nSpell Effect: Reparative Nanites\n\nHeightened (+1) The fast healing increases by 1."
+  "description": "You conjure a cloud of nanites that repair the target on a molecular level. The target gains fast healing 1.\n\nHeightened (+1) The fast healing increases by 1."
  },
  {
   "_id": "rewire-flesh",
@@ -1122,7 +1122,7 @@
   "targets": "",
   "defense": "basic Reflex",
   "duration": "sustained up to 1 minute",
-  "description": "With a flash of magic, two of your limbs grow wires and plating before snapping together into a robotic structure, ending in an oversized and empowered robot fist. While you maintain these robot fists, the damage die for your fist increases to 1d6 instead of 1d4. You don't take the normal –2 circumstance penalty when making a lethal attack with your fist or any other unarmed attacks\n\nUp to twice when you Sustain this spell, you can launch one of your robot fists as a rocket, dealing 2d6 fire damage to all creatures in a 10-foot burst up to 60 feet away (basic Reflex save). Once you've launched both your robot fists, the spell ends.\n\nSpell Effect: Robo-Fist\n\nHeightened (+1) The fire damage increases by 1d6."
+  "description": "With a flash of magic, two of your limbs grow wires and plating before snapping together into a robotic structure, ending in an oversized and empowered robot fist. While you maintain these robot fists, the damage die for your fist increases to 1d6 instead of 1d4. You don't take the normal –2 circumstance penalty when making a lethal attack with your fist or any other unarmed attacks\n\nUp to twice when you Sustain this spell, you can launch one of your robot fists as a rocket, dealing 2d6 fire damage to all creatures in a 10-foot burst up to 60 feet away (basic Reflex save). Once you've launched both your robot fists, the spell ends.\n\nHeightened (+1) The fire damage increases by 1d6."
  },
  {
   "_id": "scrap-shell",
@@ -1197,7 +1197,7 @@
   "targets": "",
   "defense": "",
   "duration": "1 minute",
-  "description": "You create a sphere of spiritual electricity. Each ally that begins their turn in the area is Quickened and can use this additional action only to Interact or Step. Allies quickened in this way immediately regain all charges on batteries in their possession and deal an additional 3d4 electricity damage when they Strike with a tech weapon.\n\nSpell Effect: Spark of the Spirit"
+  "description": "You create a sphere of spiritual electricity. Each ally that begins their turn in the area is Quickened and can use this additional action only to Interact or Step. Allies quickened in this way immediately regain all charges on batteries in their possession and deal an additional 3d4 electricity damage when they Strike with a tech weapon."
  },
  {
   "_id": "speedrun-spell",
@@ -1407,7 +1407,7 @@
   "targets": "1 creature with the tech trait",
   "defense": "",
   "duration": "10 minutes",
-  "description": "You upgrade the weapons and armor of the target. The target gains a +1 status bonus to AC, and the target's Strikes deal an additional 2d4 damage of the same type as the base weapon.\n\nSpell Effect: Upgrade Construct\n\nHeightened (+3) The status bonus to AC increases by 1, and the additional damage increases by 1d4."
+  "description": "You upgrade the weapons and armor of the target. The target gains a +1 status bonus to AC, and the target's Strikes deal an additional 2d4 damage of the same type as the base weapon.\n\nHeightened (+3) The status bonus to AC increases by 1, and the additional damage increases by 1d4."
  },
  {
   "_id": "wall-of-coiling-lightning",

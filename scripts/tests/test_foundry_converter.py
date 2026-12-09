@@ -1,0 +1,323 @@
+"""Tests for the Foundry converter, `scripts/foundry-pf2e/import_pf2e.py`.
+
+These cover the text the converter writes into the Pathfinder and Starfinder
+content packs: what happens to a sentence that names the setting, how Foundry's
+action ids and formulas read, and what makes a build stop.
+"""
+import importlib.util
+import json
+import re
+import shutil
+from pathlib import Path
+
+import pytest
+
+REPO = Path(__file__).resolve().parents[2]
+
+
+def load_module(name: str, relative: str):
+    spec = importlib.util.spec_from_file_location(name, REPO / relative)
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
+conv = load_module("import_pf2e", "scripts/foundry-pf2e/import_pf2e.py")
+
+
+@pytest.fixture(scope="module")
+def sf2e():
+    return conv.Reserved(conv.SYSTEMS["sf2e"]["terms"])
+
+
+# --- which terms apply ------------------------------------------------------------
+
+
+def test_starfinder_also_reserves_pathfinders_planes_and_afterlife(sf2e):
+    for term in ("Boneyard", "Heaven", "Nirvana", "Outer Rifts", "Astral Plane", "Plane of Fire"):
+        assert sf2e.search(f"a trip to the {term}"), term
+
+
+def test_starfinder_reserves_aucturn_and_what_is_named_after_it(sf2e):
+    assert sf2e.search("the planet Aucturn")
+    assert sf2e.search("adamantine, aucturnite, and noqual")
+
+
+def test_hell_is_reserved_but_not_the_bullet_hell_feat(sf2e):
+    assert sf2e.search("sent to Hell")
+    assert not sf2e.search("Bullet Hell")
+
+
+def test_pathfinder_terms_do_not_include_starfinders():
+    pf = conv.Reserved(conv.SYSTEMS["pf2e"]["terms"])
+    assert not pf.search("the Drift")
+    assert pf.search("the Boneyard")
+
+
+# --- a sentence that states a rule keeps it ----------------------------------------
+
+
+@pytest.mark.parametrize("before, after", [
+    # an example in brackets
+    ("Creatures anathema to your deity (such as undead for Pharasma or Sarenrae) take a -1 status penalty.",
+     "Creatures anathema to your deity take a -1 status penalty."),
+    # a trailing "such as"
+    ("You gain the Additional Lore skill feat for one Lore skill of your choice, "
+     "such as Oras Lore or Green Faith Lore.",
+     "You gain the Additional Lore skill feat for one Lore skill of your choice."),
+    # one of two conditions
+    ("If Pharasma has decided that the creature's time has come (at the GM's discretion), or if the "
+     "creature doesn't wish to return to life, this spell automatically fails.",
+     "If the creature doesn't wish to return to life, this spell automatically fails."),
+    ("If Pharasma has decided that the target's time has come or the target doesn't wish to return, "
+     "this ritual automatically fails.",
+     "If the target doesn't wish to return, this ritual automatically fails."),
+    # a clause tacked on after the rule
+    ("You gain the Additional Lore feat, and you learn Morandomandranan, the original language "
+     "that was suppressed by the Veskarium.",
+     "You gain the Additional Lore feat, and you learn Morandomandranan."),
+    # the last item
+    ("You're trained in the Piloting skill and the Drift Lore skill.",
+     "You're trained in the Piloting skill."),
+    ("If you roll a success against an effect from a creature with the kucharn trait or a creature "
+     "that you know is allied with the Swarm, you get a critical success instead.",
+     "If you roll a success against an effect from a creature with the kucharn trait, "
+     "you get a critical success instead."),
+    # an item in the middle of a list
+    ("Add the following precious materials: adamantine (standard-grade), aucturnite, and noqual.",
+     "Add the following precious materials: adamantine (standard-grade), and noqual."),
+    # a participle
+    ("The time spent in the Boneyard leaves the target Clumsy 2 for 1 week.",
+     "The time leaves the target Clumsy 2 for 1 week."),
+    ("Their time in the Boneyard has left them temporarily debilitated.",
+     "Their time has left them temporarily debilitated."),
+    # the first of two clauses
+    ("You gain Azlanti as a bonus language, and you can select ancestry feats from the human ancestry.",
+     "You can select ancestry feats from the human ancestry."),
+])
+def test_only_the_phrase_naming_the_setting_goes(sf2e, before, after):
+    assert sf2e.scrub(before) == after
+
+
+def test_a_rule_that_cannot_be_cleaned_leaves_the_entry_out(sf2e):
+    for sentence in ("While you're in the Drift, you gain the cosmic trait.",
+                     "You gain a +1 circumstance bonus on Society checks to Recall Knowledge about Verces.",
+                     "You gain Entropy Strike and Skyfire Wings as 3rd-rank occult innate spells."):
+        with pytest.raises(conv.RuleLost) as lost:
+            sf2e.scrub("A first sentence.\n" + sentence)
+        assert lost.value.sentence == sentence
+
+
+def test_colour_naming_the_setting_is_dropped(sf2e):
+    body = "You gain a +1 status bonus to Will saves.\n\nYour ancestors fled the Swarm long ago."
+    assert sf2e.scrub(body) == "You gain a +1 status bonus to Will saves."
+
+
+def test_an_example_naming_the_setting_is_dropped_not_a_lost_rule(sf2e):
+    body = ("You gain a +1 bonus. For example, if you were making an Abadarcorp travel suit, "
+            "the GM might give you half your bonus.")
+    assert sf2e.scrub(body) == "You gain a +1 bonus."
+
+
+def test_a_phrase_that_scopes_a_rule_is_not_removed_to_widen_it(sf2e):
+    # Dropping "about Verces" would turn a narrow bonus into a general one.
+    with pytest.raises(conv.RuleLost):
+        sf2e.scrub("You gain a +1 circumstance bonus on checks about Verces and verthanis.")
+
+
+# --- a build stops, or leaves an entry out ------------------------------------------
+
+
+def foundry_feat(name: str, description: str) -> dict:
+    return {"name": name, "system": {
+        "publication": {"title": "Starfinder Player Core", "license": "ORC"},
+        "description": {"value": description}, "level": {"value": 1}, "category": "general",
+        "traits": {"value": [], "rarity": "common"}, "prerequisites": {"value": []},
+        "actionType": {"value": "passive"}, "actions": {"value": None}}}
+
+
+def foundry_tree(tmp_path: Path, *feats: dict) -> Path:
+    directory = tmp_path / "packs" / "sf2e" / "feats"
+    directory.mkdir(parents=True)
+    for feat in feats:
+        (directory / (feat["name"].lower().replace(" ", "-") + ".json")).write_text(json.dumps(feat))
+    return tmp_path
+
+
+def sf2e_config() -> dict:
+    return {**conv.SYSTEMS["sf2e"], "reserved": conv.Reserved(conv.SYSTEMS["sf2e"]["terms"])}
+
+
+def test_a_kept_entry_with_an_empty_description_fails_the_build(tmp_path, capsys):
+    source = foundry_tree(tmp_path, foundry_feat("Empty Feat", "<p>The Drift is home to you.</p>"))
+    with pytest.raises(SystemExit):
+        conv.build(str(source), "sf2e", "Starfinder Player Core", sf2e_config(), {})
+    error = capsys.readouterr().err
+    assert "Empty Feat" in error and "empty" in error
+
+
+def test_an_entry_that_loses_its_rule_is_left_out_and_listed(tmp_path):
+    source = foundry_tree(
+        tmp_path,
+        foundry_feat("Walker", "<p>While you're in the Drift, you gain the cosmic trait.</p>"),
+        foundry_feat("Plain Feat", "<p>You gain a +1 status bonus to Will saves.</p>"))
+    out, omitted = conv.build(str(source), "sf2e", "Starfinder Player Core", sf2e_config(), {})
+    assert [f["name"] for f in out["feat"]] == ["Plain Feat"]
+    assert omitted == [("Walker", "feat", "rule names Drift")]
+
+
+def test_a_feat_that_requires_one_left_out_for_its_rule_goes_with_it(tmp_path):
+    follower = foundry_feat("Follow Up", "<p>You gain a +1 status bonus to Will saves.</p>")
+    follower["system"]["prerequisites"] = {"value": [{"value": "Walker"}]}
+    source = foundry_tree(
+        tmp_path,
+        foundry_feat("Walker", "<p>While you're in the Drift, you gain the cosmic trait.</p>"),
+        follower)
+    out, omitted = conv.build(str(source), "sf2e", "Starfinder Player Core", sf2e_config(), {})
+    assert out["feat"] == []
+    assert {name for name, _, _ in omitted} == {"Walker", "Follow Up"}
+
+
+def test_two_builds_take_their_denylist_from_their_own_config(tmp_path):
+    # Nothing is read from a module-level copy: the same text filters differently
+    # under each game's config.
+    source = foundry_tree(tmp_path, foundry_feat("Plain Feat", "<p>You gain a +1 bonus. The Drift is vast.</p>"))
+    sf, pf = sf2e_config(), {**conv.SYSTEMS["pf2e"], "reserved": conv.Reserved(conv.SYSTEMS["pf2e"]["terms"])}
+    sf_out, _ = conv.build(str(source), "sf2e", "Starfinder Player Core", sf, {})
+    pf_out, _ = conv.build(str(source), "sf2e", "Starfinder Player Core", pf, {})
+    assert sf_out["feat"][0]["description"] == "You gain a +1 bonus."
+    assert pf_out["feat"][0]["description"] == "You gain a +1 bonus. The Drift is vast."
+
+
+# --- Foundry's own syntax ------------------------------------------------------------
+
+
+@pytest.mark.parametrize("slug, name", [
+    ("make-an-impression", "Make an Impression"),
+    ("create-a-diversion", "Create a Diversion"),
+    ("maneuver-in-flight", "Maneuver in Flight"),
+    ("treat-wounds", "Treat Wounds"),
+    ("subsist", "Subsist"),
+])
+def test_an_action_id_reads_as_the_actions_name(slug, name):
+    assert conv.action_name(slug) == name
+    assert conv.text(f"You can [[/act {slug}]].") == f"You can {name}."
+
+
+def test_an_action_macro_keeps_its_label_and_drops_its_parameters():
+    assert conv.text("[[/act treat-wounds]]{Treat Wounds}") == "Treat Wounds"
+    assert conv.text("[[/act subsist variant=1 statistic=survival]]") == "Subsist"
+
+
+def test_a_roll_macro_is_not_made_into_a_name():
+    assert conv.text("Roll [[/r 1d20 #check]].") == "Roll 1d20."
+
+
+@pytest.mark.parametrize("formula, words", [
+    ("(@item.rank+1)d8", "(the spell's rank + 1)d8"),
+    ("floor(@actor.level/2)d8", "(half your level, rounded down)d8"),
+    ("ceil(@item.level/2)d6", "(half the spell's rank, rounded up)d6"),
+    ("(@actor.level)d8", "(your level)d8"),
+    ("3*@item.rank", "3 x the spell's rank"),
+    ("max(@actor.level, 10)", "the higher of your level and 10"),
+    ("ceil(@actor.level/2)", "(half your level, rounded up)"),
+])
+def test_a_foundry_formula_is_said_in_words(formula, words):
+    assert conv._formula(formula, "spell") == words
+
+
+def test_damage_with_a_formula_leaves_no_foundry_syntax():
+    out = conv.text("takes @Damage[(floor(@actor.level/4)+1)d6[piercing]] damage, "
+                    "and @Damage[(2d6+4)[fire]] and @Damage[@item.rank[bleed]]", "spell")
+    assert not re.search(r"@|floor", out)
+    assert "2d6+4 fire" in out
+    assert "the spell's rank bleed" in out
+
+
+def test_an_effect_item_link_is_not_text():
+    assert conv.text("Cast it. @UUID[Compendium.pf2e.spell-effects.Item.Spell Effect: Bless]") == "Cast it."
+    assert conv.text("Go. @UUID[Compendium.sf2e.feat-effects.Item.Effect: Take Cover]") == "Go."
+    # but an ordinary item link keeps its name
+    assert conv.text("@UUID[Compendium.pf2e.equipment-srd.Item.Healing Potion]") == "Healing Potion"
+    # and a link with a label of its own is the label's words
+    assert conv.text("is then @UUID[Compendium.pf2e.feat-effects.Item.Effect: Immunity]{immune} to it") == "is then immune to it"
+
+
+# --- the converted packs --------------------------------------------------------------
+
+PACKS = ("pf2e-player-core", "sf2e-player-core", "sf2e-tech-core")
+
+
+def pack_entries(pack: str):
+    for path in sorted((REPO / "content-packs" / pack).glob("*.json")):
+        if path.name != "_meta.json":
+            for entry in json.loads(path.read_text()):
+                yield path.stem, entry
+
+
+@pytest.mark.parametrize("pack", PACKS)
+def test_no_converted_text_carries_foundry_syntax(pack):
+    for kind, entry in pack_entries(pack):
+        description = entry.get("description") or ""
+        assert not re.search(r"@(?:actor|item)\.|\b(?:floor|ceil)\(|Effect: ", description), (kind, entry["name"])
+        for slug_ in ("make-an-impression", "gather-information", "treat-wounds", "recall-knowledge",
+                      "take-cover", "tumble-through", "high-jump", "long-jump", "identify-magic"):
+            assert slug_ not in description, (kind, entry["name"], slug_)
+
+
+@pytest.mark.parametrize("pack", PACKS)
+def test_every_entry_carries_a_description(pack):
+    for kind, entry in pack_entries(pack):
+        if "description" in entry:
+            assert entry["description"].strip(), (kind, entry["name"])
+
+
+@pytest.mark.parametrize("pack", ["sf2e-player-core", "sf2e-tech-core"])
+def test_the_starfinder_packs_name_no_reserved_term(pack, sf2e):
+    for kind, entry in pack_entries(pack):
+        for field, value in entry.items():
+            if isinstance(value, str):
+                assert not sf2e.search(value), (kind, entry["name"], field)
+
+
+def test_the_two_starfinder_packs_do_not_reuse_each_others_ids():
+    ids = [{e["_id"] for _, e in pack_entries(p)} for p in ("sf2e-player-core", "sf2e-tech-core")]
+    assert not ids[0] & ids[1]
+
+
+# --- build_index.py: an id may repeat across packs and types ---------------------------
+
+
+def test_the_same_id_in_two_packs_or_two_types_is_valid(tmp_path, monkeypatch):
+    build_index = load_module("build_index", "scripts/build_index.py")
+    packs = tmp_path / "content-packs"
+    meta = json.loads((REPO / "content-packs" / "sf2e-tech-core" / "_meta.json").read_text())
+    for pack_id in ("one", "two"):
+        directory = packs / pack_id
+        directory.mkdir(parents=True)
+        (directory / "_meta.json").write_text(json.dumps({**meta, "pack_id": pack_id,
+                                                          "schema_id": "elsewhere", "content_types": {
+                                                              "spell": {}, "feat": {}}}))
+        (directory / "spell.json").write_text(json.dumps([{"_id": "fireball", "name": "Fireball"}]))
+        (directory / "feat.json").write_text(json.dumps([{"_id": "fireball", "name": "Fireball"}]))
+    shutil.copytree(REPO / "schema", tmp_path / "schema")
+    monkeypatch.setattr(build_index, "ROOT", tmp_path)
+    monkeypatch.setattr(build_index, "PACK_DIR", packs)
+    monkeypatch.setattr(build_index, "SHEET_DIR", tmp_path / "character-sheets")
+    _, errors = build_index.build_content_packs()
+    assert not [e for e in errors if "also in" in e], errors
+
+
+def test_an_id_repeated_inside_one_file_is_still_an_error(tmp_path, monkeypatch):
+    build_index = load_module("build_index", "scripts/build_index.py")
+    packs = tmp_path / "content-packs" / "one"
+    packs.mkdir(parents=True)
+    meta = json.loads((REPO / "content-packs" / "sf2e-tech-core" / "_meta.json").read_text())
+    (packs / "_meta.json").write_text(json.dumps({**meta, "pack_id": "one", "schema_id": "elsewhere"}))
+    (packs / "spell.json").write_text(json.dumps([{"_id": "a", "name": "A"}, {"_id": "a", "name": "B"}]))
+    shutil.copytree(REPO / "schema", tmp_path / "schema")
+    monkeypatch.setattr(build_index, "ROOT", tmp_path)
+    monkeypatch.setattr(build_index, "PACK_DIR", tmp_path / "content-packs")
+    monkeypatch.setattr(build_index, "SHEET_DIR", tmp_path / "character-sheets")
+    _, errors = build_index.build_content_packs()
+    assert any("twice" in e for e in errors), errors

@@ -1,13 +1,5 @@
 [
  {
-  "_id": "aeonheart-living-hologram",
-  "name": "Aeonheart Living Hologram",
-  "ancestry": "Living Hologram",
-  "rarity": "Common",
-  "traits": "",
-  "description": "Whenever you invest an aeon stone, you gain its resonant power."
- },
- {
   "_id": "aetherkin-verthani",
   "name": "Aetherkin Verthani",
   "ancestry": "Verthani",
@@ -53,7 +45,7 @@
   "ancestry": "Verthani",
   "rarity": "Common",
   "traits": "",
-  "description": "You've dedicated much of your life to gaining a deeper understanding of a god or philosophy. The religious symbol of this deity or philosophy is permanently marked onto your flesh, either as a birthmark, intentional pattern choice, or a devotional branding.\n\nThis religious symbol sheds bright light in a 20-foot radius around you (and dim light to the next 20 feet). You can extinguish or rekindle this light as a single action that has the concentrate trait."
+  "description": "You've dedicated much of your life to gaining a deeper understanding of a god or philosophy. You gain the Additional Lore skill feat for one Lore skill tied to a deity, faith, or philosophy of your choice. The religious symbol of this deity or philosophy is permanently marked onto your flesh, either as a birthmark, intentional pattern choice, or a devotional branding.\n\nThis religious symbol sheds bright light in a 20-foot radius around you (and dim light to the next 20 feet). You can extinguish or rekindle this light as a single action that has the concentrate trait."
  },
  {
   "_id": "educator-living-hologram",
@@ -69,7 +61,7 @@
   "ancestry": "Living Hologram",
   "rarity": "Common",
   "traits": "",
-  "description": "You become trained in Diplomacy. If you would automatically become trained in Diplomacy (from your background or class, for example), you instead become trained in a skill of your choice. When you attempt a Diplomacy check to make-an-impression, you can choose to have the action lose the auditory and linguistic traits and gain the visual trait."
+  "description": "You become trained in Diplomacy. If you would automatically become trained in Diplomacy (from your background or class, for example), you instead become trained in a skill of your choice. When you attempt a Diplomacy check to Make an Impression, you can choose to have the action lose the auditory and linguistic traits and gain the visual trait."
  },
  {
   "_id": "hover-ad-living-hologram",
@@ -101,7 +93,7 @@
   "ancestry": "Verthani",
   "rarity": "Common",
   "traits": "",
-  "description": "You don't gain the skin artistry ability or Skin Shift action.\n\nIn addition, your open and honest manner makes it easy for you to influence others. You gain a +1 circumstance bonus on Diplomacy checks to make-an-impression and Request whenever you're feeling a positive emotion (such as happiness or curiosity) and on Intimidation checks to coerce and demoralize whenever you're feeling a negative emotion (such as anger or frustration)."
+  "description": "You don't gain the skin artistry ability or Skin Shift action.\n\nIn addition, your open and honest manner makes it easy for you to influence others. You gain a +1 circumstance bonus on Diplomacy checks to Make an Impression and Request whenever you're feeling a positive emotion (such as happiness or curiosity) and on Intimidation checks to Coerce and Demoralize whenever you're feeling a negative emotion (such as anger or frustration)."
  },
  {
   "_id": "repair-sro",

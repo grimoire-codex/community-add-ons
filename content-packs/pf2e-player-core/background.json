@@ -459,7 +459,7 @@
   "feat": "Assurance",
   "feat_id": "assurance",
   "rarity": "Common",
-  "description": "Choose two attribute boosts. One must be to an attribute specified in your deity's Divine Attribute, and the other is a free attribute boost.\n\nYou're trained in the deity's listed Divine Skill and gain the Assurance feat with that skill."
+  "description": "Choose two attribute boosts. One must be to an attribute specified in your deity's Divine Attribute, and the other is a free attribute boost.\n\nYou're trained in the deity's listed Divine Skill and gain the Assurance feat with that skill. You gain a Lore skill related to your deity."
  },
  {
   "_id": "sailor",
@@ -518,7 +518,7 @@
   "feat": "Pickpocket",
   "feat_id": "pickpocket",
   "rarity": "Common",
-  "description": "Choose two attribute boosts. One must be to Dexterity or Constitution, and one is a free attribute boost.\n\nYou gain the Pickpocket skill feat."
+  "description": "Choose two attribute boosts. One must be to Dexterity or Constitution, and one is a free attribute boost.\n\nYou're trained in the Thievery skill and a Lore skill for the city you lived in as a street urchin. You gain the Pickpocket skill feat."
  },
  {
   "_id": "teacher",

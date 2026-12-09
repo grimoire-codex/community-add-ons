@@ -52,7 +52,7 @@
   "traits": "Concentrate, Emotion, Manipulate, Mental, Mystic, Spellshape",
   "rarity": "Common",
   "prerequisites": "",
-  "description": "If the next action you use is to Cast a Spell that deals damage, whether or not it successfully deals damage, you and one bonded ally gain resistance to that spell's type of damage equal to the spell's rank (minimum 1) until the end of your next turn. If the spell deals more than one type of damage, choose one and gain resistance to that type.\n\nEffect: Adaptive Defense"
+  "description": "If the next action you use is to Cast a Spell that deals damage, whether or not it successfully deals damage, you and one bonded ally gain resistance to that spell's type of damage equal to the spell's rank (minimum 1) until the end of your next turn. If the spell deals more than one type of damage, choose one and gain resistance to that type."
  },
  {
   "_id": "adaptive-talent",
@@ -228,7 +228,7 @@
   "traits": "Soldier, Suppressed",
   "rarity": "Common",
   "prerequisites": "suppressing fire",
-  "description": "Your suppressing attacks pin foes in place, preventing them from moving at more than a crawling pace. When you Suppress a target with one of your attacks, increase the speed penalty to a –20-foot status penalty for the duration of the suppressed condition. If the effect that imparted the suppressed condition was a critical hit, or the target critically fails its save and becomes suppressed, then the target also becomes Stunned 1.\n\nEffect: Anchoring Impacts"
+  "description": "Your suppressing attacks pin foes in place, preventing them from moving at more than a crawling pace. When you Suppress a target with one of your attacks, increase the speed penalty to a –20-foot status penalty for the duration of the suppressed condition. If the effect that imparted the suppressed condition was a critical hit, or the target critically fails its save and becomes suppressed, then the target also becomes Stunned 1."
  },
  {
   "_id": "anchoring-strike",
@@ -547,7 +547,7 @@
   "traits": "Attuned, Disharmony, Solarian",
   "rarity": "Common",
   "prerequisites": "",
-  "description": "Frequency once per hour\n\nRequirements You're photon-attuned.\n\nYou manifest a fragment of the cosmic forces from the Universe's first moments, unleashing a blast of scouring cosmic fire that reverts all things to their basic components and overcomes even magical defenses. This deals 10))d6 fire damage to all creatures in a 30-foot emanation. You and any number of adjacent allies are unaffected by this Big Bang. Affected creatures can attempt a Reflex save against your class DC.\n\nCritical Success The creature is unaffected.\n\nSuccess The creature takes half damage.\n\nFailure The creature takes full damage and 2d6 persistent fire damage.\n\nCritical Failure The creature takes double damage and 4d6 persistent fire damage, and you can attempt to counteract a spell on the creature, using half your level, rounded up, as the counteract rank.\n\nLevel (+1) Increase the damage by 1d6."
+  "description": "Frequency once per hour\n\nRequirements You're photon-attuned.\n\nYou manifest a fragment of the cosmic forces from the Universe's first moments, unleashing a blast of scouring cosmic fire that reverts all things to their basic components and overcomes even magical defenses. This deals (the higher of (your level - 4) and 10)d6 fire damage to all creatures in a 30-foot emanation. You and any number of adjacent allies are unaffected by this Big Bang. Affected creatures can attempt a Reflex save against your class DC.\n\nCritical Success The creature is unaffected.\n\nSuccess The creature takes half damage.\n\nFailure The creature takes full damage and 2d6 persistent fire damage.\n\nCritical Failure The creature takes double damage and 4d6 persistent fire damage, and you can attempt to counteract a spell on the creature, using half your level, rounded up, as the counteract rank.\n\nLevel (+1) Increase the damage by 1d6."
  },
  {
   "_id": "big-mouth",
@@ -580,7 +580,7 @@
   "traits": "Attuned, Solarian",
   "rarity": "Common",
   "prerequisites": "",
-  "description": "Frequency once per 10 minutes\n\nRequirements You're graviton-attuned.\n\nYou concentrate on the gravitational forces around you, pulling matter toward you in emulation of a black hole. Select any number of creatures within 30 feet. Each affected creature takes floor(@actor.level / 2)d8 bludgeoning damage and must attempt a Fortitude save against your class DC.\n\nCritical Success The creature is unaffected.\n\nSuccess The creature takes half damage and is pulled 5 feet toward you.\n\nFailure The creature takes full damage, is pulled 15 feet toward you, and is Off-Guard against the next melee attack that you attempt against it before the end of your current turn.\n\nCritical Failure The creature takes double damage, is pulled 30 feet toward you, and is knocked Prone.\n\nLevel (+2) Increase the damage by 1d8."
+  "description": "Frequency once per 10 minutes\n\nRequirements You're graviton-attuned.\n\nYou concentrate on the gravitational forces around you, pulling matter toward you in emulation of a black hole. Select any number of creatures within 30 feet. Each affected creature takes (half your level, rounded down)d8 bludgeoning damage and must attempt a Fortitude save against your class DC.\n\nCritical Success The creature is unaffected.\n\nSuccess The creature takes half damage and is pulled 5 feet toward you.\n\nFailure The creature takes full damage, is pulled 15 feet toward you, and is Off-Guard against the next melee attack that you attempt against it before the end of your current turn.\n\nCritical Failure The creature takes double damage, is pulled 30 feet toward you, and is knocked Prone.\n\nLevel (+2) Increase the damage by 1d8."
  },
  {
   "_id": "blend-in",
@@ -635,7 +635,7 @@
   "traits": "Mystic",
   "rarity": "Common",
   "prerequisites": "",
-  "description": "Trigger A bonded ally within 20 feet is about to roll a saving throw.\n\nYou channel a surge of energy through your bond, shielding your ally's body and mind. Your ally gains a +1 status bonus to the triggering saving throw. If they roll a success on the saving throw against a vitality or void effect, they get a critical success instead.\n\nEffect: Bond Boost"
+  "description": "Trigger A bonded ally within 20 feet is about to roll a saving throw.\n\nYou channel a surge of energy through your bond, shielding your ally's body and mind. Your ally gains a +1 status bonus to the triggering saving throw. If they roll a success on the saving throw against a vitality or void effect, they get a critical success instead."
  },
  {
   "_id": "bond-spell",
@@ -646,7 +646,7 @@
   "traits": "Mystic, Spellshape",
   "rarity": "Common",
   "prerequisites": "",
-  "description": "Trigger An ally within 30 feet Casts a Spell.\n\nYou pulse energy through your bond as your ally casts a spell, empowering their spell in one of the following ways.\n\n- If their spell deals damage or heals Hit Points and doesn't have a duration, you grant that spell a status bonus to damage or healing equal to its rank.\n\nEffect: Bond Spell\n\n- If their spell doesn't have a spellshape effect applied to it, apply the effects of any one spellshape feat you know to the spell. The spellshape feat must be one that can be applied to the triggering spell, and you must be able to use it (for instance, if the spellshape feat is usable only a limited number of times per day)."
+  "description": "Trigger An ally within 30 feet Casts a Spell.\n\nYou pulse energy through your bond as your ally casts a spell, empowering their spell in one of the following ways.\n\n- If their spell deals damage or heals Hit Points and doesn't have a duration, you grant that spell a status bonus to damage or healing equal to its rank.\n\n- If their spell doesn't have a spellshape effect applied to it, apply the effects of any one spellshape feat you know to the spell. The spellshape feat must be one that can be applied to the triggering spell, and you must be able to use it (for instance, if the spellshape feat is usable only a limited number of times per day)."
  },
  {
   "_id": "borai-lore",
@@ -1130,7 +1130,7 @@
   "traits": "Envoy, Mental",
   "rarity": "Common",
   "prerequisites": "trained in Deception or Diplomacy",
-  "description": "Attempt a Deception or Diplomacy check against the Will DC of a single creature within 30 feet. The target is then temporarily immune to your Confounding Disquisition for 1 day.\n\nCritical Success The target is Stunned 1 and is Stupefied 1 for 1 round.\n\nSuccess The target is stupefied 1 for 1 round.\n\nFailure The target takes a –1 status penalty to Perception checks and Will saves for 1 round.\n\nEffect: Confounding Disquisition (Failure)\n\nCritical Failure The target is unaffected."
+  "description": "Attempt a Deception or Diplomacy check against the Will DC of a single creature within 30 feet. The target is then temporarily immune to your Confounding Disquisition for 1 day.\n\nCritical Success The target is Stunned 1 and is Stupefied 1 for 1 round.\n\nSuccess The target is stupefied 1 for 1 round.\n\nFailure The target takes a –1 status penalty to Perception checks and Will saves for 1 round.\n\nCritical Failure The target is unaffected."
  },
  {
   "_id": "consistent-communalism",
@@ -1287,17 +1287,6 @@
   "description": "When you deal fire damage or persistent fire damage due to being photon-attuned, you can instead choose to deal vitality damage or persistent vitality damage, which damages creatures with void healing, such as undead.\n\nWhile graviton-attuned, Strikes with your solar weapon cause the target to count all squares within 10 feet as difficult terrain, rather than just adjacent squares."
  },
  {
-  "_id": "cosmic-traveler",
-  "name": "Cosmic Traveler",
-  "level": 9,
-  "category": "Ancestry",
-  "actions": "",
-  "traits": "Prismeni",
-  "rarity": "Common",
-  "prerequisites": "",
-  "description": ""
- },
- {
   "_id": "covering-fire",
   "name": "Covering Fire",
   "level": 6,
@@ -1306,7 +1295,7 @@
   "traits": "Soldier",
   "rarity": "Common",
   "prerequisites": "",
-  "description": "Make a ranged Strike against a target and select one ally within range of the same attack. If your Strike hits your target, you deal no damage, but the targeted creature becomes Suppressed and takes a –2 circumstance penalty on attacks made against your ally until the end of your next turn.\n\nEffect: Covering Fire\n\nYou can use Covering Fire as a 2-action activity to Area Fire or Auto-Fire instead of making a ranged Strike, affecting targets that fail their save."
+  "description": "Make a ranged Strike against a target and select one ally within range of the same attack. If your Strike hits your target, you deal no damage, but the targeted creature becomes Suppressed and takes a –2 circumstance penalty on attacks made against your ally until the end of your next turn.\n\nYou can use Covering Fire as a 2-action activity to Area Fire or Auto-Fire instead of making a ranged Strike, affecting targets that fail their save."
  },
  {
   "_id": "covering-flare",
@@ -1581,7 +1570,7 @@
   "traits": "General, Skill",
   "rarity": "Common",
   "prerequisites": "trained in Computers",
-  "description": "Requirements You are holding or wearing a hacking toolkit and have a free hand.\n\nWhether it's a sudden comm unit ping or a warning alarm on an equipment display, you can Create a Diversion by using Computers instead of Deception on an adjacent target carrying, wearing, or wielding a tech item.\n\ncreate-a-diversion\n\ncreate-a-diversion\n\ncreate-a-diversion"
+  "description": "Requirements You are holding or wearing a hacking toolkit and have a free hand.\n\nWhether it's a sudden comm unit ping or a warning alarm on an equipment display, you can Create a Diversion by using Computers instead of Deception on an adjacent target carrying, wearing, or wielding a tech item.\n\nCreate a Diversion\n\nCreate a Diversion\n\nCreate a Diversion"
  },
  {
   "_id": "dirty-retort",
@@ -1604,17 +1593,6 @@
   "rarity": "Common",
   "prerequisites": "",
   "description": "Requirements You're wielding a gun.\n\nYou attempt to disarm your foe with a well-aimed shot. You Aim and then make a ranged Strike against your mark. If the Strike hits, attempt to Disarm the target using the same ranged attack roll against the target's Reflex DC, instead of attempting an Athletics check. A Disarming Shot counts as two attacks for your multiple attack penalty, but the penalty doesn't increase until after you've used Disarming Shot."
- },
- {
-  "_id": "disciple-of-the-cycle",
-  "name": "Disciple of the Cycle",
-  "level": 13,
-  "category": "Ancestry",
-  "actions": "",
-  "traits": "Kasatha",
-  "rarity": "Common",
-  "prerequisites": "",
-  "description": "While it pales in comparison to the powers of a true solarian, you are a devoted disciple of the Cycle and can temporarily manifest control over the powers of the cosmos. You can cast each of these occult innate spells once per day."
  },
  {
   "_id": "distant-feint",
@@ -1724,7 +1702,7 @@
   "traits": "Operative",
   "rarity": "Common",
   "prerequisites": "",
-  "description": "Your sharpshooter skills improve. You can have two marks at a time instead of one. When you Aim, you can select two marks, rather than one.\n\nEffect: Dual Aim"
+  "description": "Your sharpshooter skills improve. You can have two marks at a time instead of one. When you Aim, you can select two marks, rather than one."
  },
  {
   "_id": "eager-assistant",
@@ -1779,7 +1757,7 @@
   "traits": "Envoy",
   "rarity": "Common",
   "prerequisites": "Influence",
-  "description": "You've become such a master manipulator that spotting an opening to ply your influence has become second nature. You gain the Assurance skill feat three times for Deception, Diplomacy, and Intimidation. Furthermore, when you succeed at a check with Deception, Diplomacy, or Intimidation, allies within 60 feet who witnessed your success gain a +1 status bonus to the next check they attempt with that skill within 1 minute (or a +2 bonus if your check was a critical success).\n\nEffect: Effortless Influencer"
+  "description": "You've become such a master manipulator that spotting an opening to ply your influence has become second nature. You gain the Assurance skill feat three times for Deception, Diplomacy, and Intimidation. Furthermore, when you succeed at a check with Deception, Diplomacy, or Intimidation, allies within 60 feet who witnessed your success gain a +1 status bonus to the next check they attempt with that skill within 1 minute (or a +2 bonus if your check was a critical success)."
  },
  {
   "_id": "eldritch-bond",
@@ -2032,7 +2010,7 @@
   "traits": "General, Skill",
   "rarity": "Common",
   "prerequisites": "trained in Deception",
-  "description": "You can use cover from crowds to Hide and Sneak, gaining a +2 circumstance bonus to your Stealth checks when in a crowd of at least 10 creatures and a +4 circumstance bonus to your Stealth checks when in a crowd of at least 100 creatures. Hidden creatures don't count as members of a crowd. If you're a master in Deception you only need 5 creatures to get these bonuses.\n\nEffect: Face in the Crowd"
+  "description": "You can use cover from crowds to Hide and Sneak, gaining a +2 circumstance bonus to your Stealth checks when in a crowd of at least 10 creatures and a +4 circumstance bonus to your Stealth checks when in a crowd of at least 100 creatures. Hidden creatures don't count as members of a crowd. If you're a master in Deception you only need 5 creatures to get these bonuses."
  },
  {
   "_id": "fan-the-hammer",
@@ -2230,7 +2208,7 @@
   "traits": "Directive, Envoy, Traversal",
   "rarity": "Common",
   "prerequisites": "",
-  "description": "Until the beginning of your next turn, you and your allies within 100 feet who can sense you gain a +5-foot status bonus to Speed. As your envoy level increases, increase the bonus by an additional 5 feet at 7th level, 12th level, and 17th level.\n\nEffect: Get in There!\n\nLead by Example If you used two actions, Step or Stride. Each of your allies within 100 feet who can sense you can immediately Step or Stride up to half their Speed (rounded down to the nearest 5 feet) as a reaction."
+  "description": "Until the beginning of your next turn, you and your allies within 100 feet who can sense you gain a +5-foot status bonus to Speed. As your envoy level increases, increase the bonus by an additional 5 feet at 7th level, 12th level, and 17th level.\n\nLead by Example If you used two actions, Step or Stride. Each of your allies within 100 feet who can sense you can immediately Step or Stride up to half their Speed (rounded down to the nearest 5 feet) as a reaction."
  },
  {
   "_id": "go-to-ground",
@@ -2252,7 +2230,7 @@
   "traits": "Envoy",
   "rarity": "Common",
   "prerequisites": "",
-  "description": "Frequency once per round\n\nTrigger An ally's Strike hits the target of your Get 'Em!\n\nYou provide a quick follow-up to your ongoing directive, encouraging your ally when they successfully hit your designated target. Your ally gains a status bonus to damage equal to your Charisma modifier.\n\nEffect: Got 'Em"
+  "description": "Frequency once per round\n\nTrigger An ally's Strike hits the target of your Get 'Em!\n\nYou provide a quick follow-up to your ongoing directive, encouraging your ally when they successfully hit your designated target. Your ally gains a status bonus to damage equal to your Charisma modifier."
  },
  {
   "_id": "grandmothers-favorite",
@@ -2264,17 +2242,6 @@
   "rarity": "Common",
   "prerequisites": "",
   "description": "You gain Divine Decree as a 7th-rank divine innate spell once per day. Additionally, once per month, whenever you would die, your body instead transforms into a swarm of dispersing rats. You're returned to life at your maximum Hit Points."
- },
- {
-  "_id": "grandmothers-lore",
-  "name": "Grandmother's Lore",
-  "level": 1,
-  "category": "Ancestry",
-  "actions": "",
-  "traits": "Ratfolk",
-  "rarity": "Common",
-  "prerequisites": "",
-  "description": "Thanks to your extra devotion, you gain the trained proficiency rank in Deception and Thievery. If you would automatically become trained in one of those skills (from your background or class, for example), you instead become trained in a skill of your choice."
  },
  {
   "_id": "grasping-tendrils",
@@ -2406,7 +2373,7 @@
   "traits": "Solarian",
   "rarity": "Common",
   "prerequisites": "",
-  "description": "When you use an action with the disharmony trait, you gain a number of temporary Hit Points equal to half your level until the start of your next turn.\n\nEffect: Harmonic Convergence"
+  "description": "When you use an action with the disharmony trait, you gain a number of temporary Hit Points equal to half your level until the start of your next turn."
  },
  {
   "_id": "harmonic-sensitivity",
@@ -2692,7 +2659,7 @@
   "traits": "Concentrate, Mental, Soldier",
   "rarity": "Common",
   "prerequisites": "trained in Intimidation",
-  "description": "Attempt an Intimidation check and compare it to the Will DC of one enemy creature within 60 feet. This action has the auditory trait or visual trait, depending on how you taunt your enemy.\n\nCritical Success Your taunts sting hard. Until the start of your next turn, any hostile actions that the creature takes must include you as a target or include you in the area; otherwise, the creature takes a –2 circumstance penalty to attack rolls and to its save DC for those hostile actions.\n\nSuccess As critical success, but only the first hostile action that the creature takes is affected.\n\nFailure The creature is unaffected.\n\nEffect: Intimidating Taunt"
+  "description": "Attempt an Intimidation check and compare it to the Will DC of one enemy creature within 60 feet. This action has the auditory trait or visual trait, depending on how you taunt your enemy.\n\nCritical Success Your taunts sting hard. Until the start of your next turn, any hostile actions that the creature takes must include you as a target or include you in the area; otherwise, the creature takes a –2 circumstance penalty to attack rolls and to its save DC for those hostile actions.\n\nSuccess As critical success, but only the first hostile action that the creature takes is affected.\n\nFailure The creature is unaffected."
  },
  {
   "_id": "intuitive-talent",
@@ -3088,7 +3055,7 @@
   "traits": "Cycle, Solarian",
   "rarity": "Common",
   "prerequisites": "",
-  "description": "Attempt a check to Recall Knowledge about a creature. On a success, you gain a +1 circumstance bonus to your next Strike with a solar weapon against the target this round. If your Strike hits, you can choose which attunement benefit you gain for that strike. The subject of your check is temporarily immune to Meditative Analysis for 1 day.\n\nEffect: Meditative Analysis"
+  "description": "Attempt a check to Recall Knowledge about a creature. On a success, you gain a +1 circumstance bonus to your next Strike with a solar weapon against the target this round. If your Strike hits, you can choose which attunement benefit you gain for that strike. The subject of your check is temporarily immune to Meditative Analysis for 1 day."
  },
  {
   "_id": "melodic-adaptation",
@@ -3165,7 +3132,7 @@
   "traits": "Concentrate, Mental, Mystic",
   "rarity": "Common",
   "prerequisites": "",
-  "description": "You force link the target's mind to your bond and share a confusing glimpse of your connection. Attempt a skill check with your connection skill against the Will DC of a foe you can see within 30 feet. The target is them temporarily immune for 1 hour.\n\nCritical Success The target takes a –1 status penalty to attack rolls and a –2 status penalty to Will saves for 1 minute. This effect ends early if it uses a single action with the concentrate trait to shake off the effects of the interference or immediately after you target it with a hostile action.\n\nSuccess As critical success, but the penalty to Will saves is –1.\n\nCritical Failure You become Off-Guard against the next attack the target attempts against you before the end of your next turn.\n\nEffect: Mental Interference"
+  "description": "You force link the target's mind to your bond and share a confusing glimpse of your connection. Attempt a skill check with your connection skill against the Will DC of a foe you can see within 30 feet. The target is them temporarily immune for 1 hour.\n\nCritical Success The target takes a –1 status penalty to attack rolls and a –2 status penalty to Will saves for 1 minute. This effect ends early if it uses a single action with the concentrate trait to shake off the effects of the interference or immediately after you target it with a hostile action.\n\nSuccess As critical success, but the penalty to Will saves is –1.\n\nCritical Failure You become Off-Guard against the next attack the target attempts against you before the end of your next turn."
  },
  {
   "_id": "metabolic-manipulation",
@@ -3396,7 +3363,7 @@
   "traits": "Emotion, Envoy, Mental",
   "rarity": "Common",
   "prerequisites": "trained in Deception",
-  "description": "Trigger A creature targets you with a melee attack.\n\nYou wave your arms to shield your face from harm and cower, acting meek and pitiful. Attempt a Deception check against the triggering creature's Will DC. The triggering creature is then immune to Not in the Face for 1 hour.\n\nCritical Success Your attacker has second thoughts about harming you and is thoroughly thrown off. It takes a –2 status penalty to attack and damage rolls against you until the start of its next turn.\n\nSuccess Your attacker is thrown off. It takes a –1 status penalty to attack rolls against you until the start of its next turn.\n\nFailure Your attacker is temporarily thrown off. It takes a –1 status penalty to the triggering attack roll.\n\nCritical Failure Your attacker is unaffected.\n\nEffect: Not in the Face"
+  "description": "Trigger A creature targets you with a melee attack.\n\nYou wave your arms to shield your face from harm and cower, acting meek and pitiful. Attempt a Deception check against the triggering creature's Will DC. The triggering creature is then immune to Not in the Face for 1 hour.\n\nCritical Success Your attacker has second thoughts about harming you and is thoroughly thrown off. It takes a –2 status penalty to attack and damage rolls against you until the start of its next turn.\n\nSuccess Your attacker is thrown off. It takes a –1 status penalty to attack rolls against you until the start of its next turn.\n\nFailure Your attacker is temporarily thrown off. It takes a –1 status penalty to the triggering attack roll.\n\nCritical Failure Your attacker is unaffected."
  },
  {
   "_id": "offensive-defense",
@@ -3704,7 +3671,7 @@
   "traits": "Auditory, General, Linguistic, Mental, Skill",
   "rarity": "Common",
   "prerequisites": "trained in Society",
-  "description": "Trigger You perceive a creature attempting a check using Deception, Diplomacy, or Intimidation against another creature's Will DC.\n\nYou intercede in a conversation to subtly damage another's reputation and make their argument less compelling. The creature targeted by the triggering check gains a +2 circumstance bonus to its Will DC for that check.\n\nEffect: Plant Rumor"
+  "description": "Trigger You perceive a creature attempting a check using Deception, Diplomacy, or Intimidation against another creature's Will DC.\n\nYou intercede in a conversation to subtly damage another's reputation and make their argument less compelling. The creature targeted by the triggering check gains a +2 circumstance bonus to its Will DC for that check."
  },
  {
   "_id": "plasma-ejection",
@@ -3715,7 +3682,7 @@
   "traits": "Attuned, Cycle, Flourish, Solarian",
   "rarity": "Common",
   "prerequisites": "",
-  "description": "Each creature in the area takes (1 + floor(@actor.level / 2))d6 fire damage with a basic Basic save against your class DC. A creature that critically fails its save additionally takes 1d8 persistent electricity damage.\n\nGraviton-Attuned A creature that fails its save is knocked Prone.\n\nPhoton-Attuned Increase the fire damage to d8s.\n\nLevel (+2) The damage increases by 1d6 (or 1d8 if you're photon-attuned)."
+  "description": "Each creature in the area takes (1 + (half your level, rounded down))d6 fire damage with a basic Basic save against your class DC. A creature that critically fails its save additionally takes 1d8 persistent electricity damage.\n\nGraviton-Attuned A creature that fails its save is knocked Prone.\n\nPhoton-Attuned Increase the fire damage to d8s.\n\nLevel (+2) The damage increases by 1d6 (or 1d8 if you're photon-attuned)."
  },
  {
   "_id": "plated-deflection",
@@ -4034,7 +4001,7 @@
   "traits": "General, Skill",
   "rarity": "Common",
   "prerequisites": "trained in Intimidation",
-  "description": "You can coerce a creature after 1 round of conversation instead of 1 minute. You still can't Coerce a creature in the midst of combat, or without engaging in a conversation."
+  "description": "You can Coerce a creature after 1 round of conversation instead of 1 minute. You still can't Coerce a creature in the midst of combat, or without engaging in a conversation."
  },
  {
   "_id": "quick-install",
@@ -4386,7 +4353,7 @@
   "traits": "Directive, Envoy",
   "rarity": "Common",
   "prerequisites": "",
-  "description": "You alert your allies to look for enemies and Hidden things in a stressful situation, coordinating their efforts so they can do so more efficiently. Until the beginning of your next turn, you and your allies gain a +2 circumstance bonus to Perception checks to Seek. As your envoy level increases, increase the bonus to +3 at 7th level, +4 at 12th level, and +5 at 17th level.\n\nEffect: Search High and Low!\n\nLead by Example If you used two actions, Seek. Each of your allies within 100 feet who can sense you can also immediately Seek as a reaction."
+  "description": "You alert your allies to look for enemies and Hidden things in a stressful situation, coordinating their efforts so they can do so more efficiently. Until the beginning of your next turn, you and your allies gain a +2 circumstance bonus to Perception checks to Seek. As your envoy level increases, increase the bonus to +3 at 7th level, +4 at 12th level, and +5 at 17th level.\n\nLead by Example If you used two actions, Seek. Each of your allies within 100 feet who can sense you can also immediately Seek as a reaction."
  },
  {
   "_id": "seasoned",
@@ -4496,7 +4463,7 @@
   "traits": "Attuned, Disharmony, Flourish, Solarian",
   "rarity": "Common",
   "prerequisites": "",
-  "description": "You pour all your effort into making a single attack with your solar weapon that's so powerful it shatters the weapon. Strike with your solar weapon. The Strike deals one additional weapon damage die. Your solar weapon shatters and must be manifested to continue using it.\n\nGraviton-Attuned On a hit, the target takes a –10-foot status penalty to Speed until the start of your next turn.\n\nEffect: Shattering Impact\n\nPhoton-Attuned On a hit, you additionally deal persistent fire damage equal to half your level, rounded up."
+  "description": "You pour all your effort into making a single attack with your solar weapon that's so powerful it shatters the weapon. Strike with your solar weapon. The Strike deals one additional weapon damage die. Your solar weapon shatters and must be manifested to continue using it.\n\nGraviton-Attuned On a hit, the target takes a –10-foot status penalty to Speed until the start of your next turn.\n\nPhoton-Attuned On a hit, you additionally deal persistent fire damage equal to half your level, rounded up."
  },
  {
   "_id": "shell-shower",
@@ -4573,7 +4540,7 @@
   "traits": "Attuned, Darkness, Death, Disharmony, Solarian",
   "rarity": "Common",
   "prerequisites": "",
-  "description": "Frequency once per hour\n\nRequirements You're graviton-attuned.\n\nYou call upon a shred of the unstoppable cosmic force that eventually destroys all things. You concentrate and manifest the pinpoint center of a black hole within 60 feet. This occupies a single 5-foot space. Creatures within the singularity's space take 10))d8 void damage with a basic Basic save against your class DC. Any creature dropped to 0 Hit Points by this effect is torn asunder and pulled into the singularity, leaving no remains. Until the end of your next turn, light can't pass through the singularity's space and all adjacent squares, shrouding it in darkness that even creatures with darkvision or greater darkvision can't see through. Any creature that starts its turn in the darkness must succeed at a basic Basic save against your class DC or become Slowed 1 for that turn.\n\nLevel (+2) Increase the damage by 2d8."
+  "description": "Frequency once per hour\n\nRequirements You're graviton-attuned.\n\nYou call upon a shred of the unstoppable cosmic force that eventually destroys all things. You concentrate and manifest the pinpoint center of a black hole within 60 feet. This occupies a single 5-foot space. Creatures within the singularity's space take (the higher of ((2 x (half your level, rounded down)) - 4) and 10)d8 void damage with a basic Basic save against your class DC. Any creature dropped to 0 Hit Points by this effect is torn asunder and pulled into the singularity, leaving no remains. Until the end of your next turn, light can't pass through the singularity's space and all adjacent squares, shrouding it in darkness that even creatures with darkvision or greater darkvision can't see through. Any creature that starts its turn in the darkness must succeed at a basic Basic save against your class DC or become Slowed 1 for that turn.\n\nLevel (+2) Increase the damage by 2d8."
  },
  {
   "_id": "situational-awareness",
@@ -4595,7 +4562,7 @@
   "traits": "Concentrate, Envoy, Exploration",
   "rarity": "Common",
   "prerequisites": "",
-  "description": "Frequency once per hour\n\nYou spend 1 minute observing a specific individual, 10 minutes researching a specific individual on the infosphere, or 1 hour networking and gathering information. This subject is your asset. If you assess your asset via observation, you don't need to know their identity, but if you assess your asset via research or networking, you must know their identity, which requires at least two relevant pieces of information about them. Examples of relevant information could include their name, their place of origin, their current residence, the name of their parent or significant other, their employer, or their organizational affiliation. The GM determines what constitutes relevant information for this purpose, based on the asset you've selected.\n\nYou gain a +1 circumstance bonus to Deception, Diplomacy, Intimidation, and Perception checks against or in relation to your asset, and a +1 circumstance bonus to attempts to Recall Knowledge about your asset.\n\nYou gain the benefits of the 2-action Get 'Em! when using 1-action Get 'Em! on an asset.\n\nYou can maintain a number of assets equal to your Charisma modifier. If you Size Up other assets after that, your new asset replaces a previous one.\n\nEffect: Size Up"
+  "description": "Frequency once per hour\n\nYou spend 1 minute observing a specific individual, 10 minutes researching a specific individual on the infosphere, or 1 hour networking and gathering information. This subject is your asset. If you assess your asset via observation, you don't need to know their identity, but if you assess your asset via research or networking, you must know their identity, which requires at least two relevant pieces of information about them. Examples of relevant information could include their name, their place of origin, their current residence, the name of their parent or significant other, their employer, or their organizational affiliation. The GM determines what constitutes relevant information for this purpose, based on the asset you've selected.\n\nYou gain a +1 circumstance bonus to Deception, Diplomacy, Intimidation, and Perception checks against or in relation to your asset, and a +1 circumstance bonus to attempts to Recall Knowledge about your asset.\n\nYou gain the benefits of the 2-action Get 'Em! when using 1-action Get 'Em! on an asset.\n\nYou can maintain a number of assets equal to your Charisma modifier. If you Size Up other assets after that, your new asset replaces a previous one."
  },
  {
   "_id": "skirmish-strike",
@@ -4617,7 +4584,7 @@
   "traits": "Skittermander",
   "rarity": "Common",
   "prerequisites": "",
-  "description": "You gain the trained proficiency rank in Diplomacy and Society. If you would automatically become trained in one of those skills (from your background or class, for example), you instead become trained in a skill of your choice."
+  "description": "You gain the trained proficiency rank in Diplomacy and Society. If you would automatically become trained in one of those skills (from your background or class, for example), you instead become trained in a skill of your choice.\n\nYou also gain the Additional Lore general feat for Skittermander Lore, and you learn Morandomandranan."
  },
  {
   "_id": "skulking-strike",
@@ -4716,7 +4683,7 @@
   "traits": "Manifestation, Solarian",
   "rarity": "Common",
   "prerequisites": "",
-  "description": "This energy shield has the attuned and solarian traits and doesn't require a hand to use. You can Raise a Shield, giving you a +1 circumstance bonus to AC until the start of your next turn. You gain the Shield Block general feat.\n\nEffect: Solar Shield\n\nWhile the shield is raised, you can use the Shield Block reaction with your shield. The shield has Hit Points equal to 5 plus twice your level and Hardness equal to half your level, rounded up. Your shield can't be broken, but if it's destroyed, you can't manifest a new shield for 10 minutes. If your shield vanishes due to you losing attunement, when you Attune to reform it, the shield returns with however many Hit Points it previously had. The shield regains all its lost Hit Points during your daily preparations and whenever you rest for at least 10 minutes, even if it's been destroyed.\n\nGraviton-Attuned If your shield is destroyed, it releases a shock wave. Adjacent enemies must succeed at a Fortitude save against your class DC or be Suppressed for 1 round (2 rounds on a critical failure).\n\nPhoton-Attuned If your shield is destroyed, it releases a flash of light. Adjacent enemies must succeed at a Fortitude save against your class DC or be Dazzled for 1 round (Blinded for 1 round on a critical failure)."
+  "description": "This energy shield has the attuned and solarian traits and doesn't require a hand to use. You can Raise a Shield, giving you a +1 circumstance bonus to AC until the start of your next turn. You gain the Shield Block general feat.\n\nWhile the shield is raised, you can use the Shield Block reaction with your shield. The shield has Hit Points equal to 5 plus twice your level and Hardness equal to half your level, rounded up. Your shield can't be broken, but if it's destroyed, you can't manifest a new shield for 10 minutes. If your shield vanishes due to you losing attunement, when you Attune to reform it, the shield returns with however many Hit Points it previously had. The shield regains all its lost Hit Points during your daily preparations and whenever you rest for at least 10 minutes, even if it's been destroyed.\n\nGraviton-Attuned If your shield is destroyed, it releases a shock wave. Adjacent enemies must succeed at a Fortitude save against your class DC or be Suppressed for 1 round (2 rounds on a critical failure).\n\nPhoton-Attuned If your shield is destroyed, it releases a flash of light. Adjacent enemies must succeed at a Fortitude save against your class DC or be Dazzled for 1 round (Blinded for 1 round on a critical failure)."
  },
  {
   "_id": "solar-weapon-customization",
@@ -4873,17 +4840,6 @@
   "description": "Select one of the specialties listed below; you gain a +1 circumstance bonus to Crafting checks to Craft items of that type. If you are a master in Crafting, this bonus increases to +2. If it's unclear whether the specialty applies, the GM decides. Some specialties might apply only partially.\n\nSpecialty | Applicable Items |\n\nArmorsmithing | Armor, shields and upgrades |\n\nArtistry | Fine art, including jewelry and solarian crystals |\n\nAutomotives | Vehicles, including spaceships |\n\nChemicals | Alcohol, ammunition, explosives, and fuel |\n\nComputer | Comm units, datapads, and virtual items |\n\nEngineering | Tech gadgets and accessories |\n\nGunsmithing | Firearms and firearm upgrades |\n\nLife Science | Biotechnology and some pharmaceuticals |\n\nRobotics | Drones, mechs, and robots |\n\nTextiles | Clothing, leather, and polymer armor |"
  },
  {
-  "_id": "spectra-ascendant",
-  "name": "Spectra Ascendant",
-  "level": 17,
-  "category": "Ancestry",
-  "actions": "",
-  "traits": "Prismeni",
-  "rarity": "Common",
-  "prerequisites": "Cosmic Traveler",
-  "description": "You gain darkvision, the cosmic trait, and a fly Speed equal to your land Speed. Additionally, you gain the Cosmic Blast action."
- },
- {
   "_id": "spectra-transmission",
   "name": "Spectra Transmission",
   "level": 5,
@@ -5024,7 +4980,7 @@
   "traits": "Attuned, Solarian",
   "rarity": "Common",
   "prerequisites": "",
-  "description": "Frequency once per 10 minutes\n\nRequirements You're photon-attuned.\n\nYou unleash your pent-up energy, causing it to erupt like the stellar events that birth and end stars. You can choose to affect creatures in a 15-foot or 30-foot emanation. Each affected creature takes @actor.level)d8 fire damage and must attempt a Reflex save against your class DC. If you choose the 30-foot option, you instead deal @actor.level)d6 fire damage.\n\nCritical Success The creature is unaffected.\n\nSuccess The creature takes half damage and is Dazzled for 1 round.\n\nFailure The creature takes full damage and is Blinded for 1 round.\n\nCritical Failure The creature takes double damage and is blinded for 1 minute.\n\nLevel (+1) Increase the damage by 1d8 (or 1d6 for the 30-foot option)."
+  "description": "Frequency once per 10 minutes\n\nRequirements You're photon-attuned.\n\nYou unleash your pent-up energy, causing it to erupt like the stellar events that birth and end stars. You can choose to affect creatures in a 15-foot or 30-foot emanation. Each affected creature takes (your level)d8 fire damage and must attempt a Reflex save against your class DC. If you choose the 30-foot option, you instead deal (your level)d6 fire damage.\n\nCritical Success The creature is unaffected.\n\nSuccess The creature takes half damage and is Dazzled for 1 round.\n\nFailure The creature takes full damage and is Blinded for 1 round.\n\nCritical Failure The creature takes double damage and is blinded for 1 minute.\n\nLevel (+1) Increase the damage by 1d8 (or 1d6 for the 30-foot option)."
  },
  {
   "_id": "supersonic-speed",
@@ -5145,7 +5101,7 @@
   "traits": "Directive, Envoy",
   "rarity": "Common",
   "prerequisites": "",
-  "description": "Until the beginning of your next turn, you and your allies can add the nonlethal trait to your attacks with weapons (without taking the normal penalty), and to your spells that deal damage and don't have the death or void trait.\n\nLead by Example If you used two actions, Strike a target with a nonlethal attack. On a success, you gain a status bonus to damage equal to your Charisma modifier. On a critical success, an ally within 30 feet can Strike the target as a reaction using a nonlethal attack.\n\nEffect: Take 'Em Alive"
+  "description": "Until the beginning of your next turn, you and your allies can add the nonlethal trait to your attacks with weapons (without taking the normal penalty), and to your spells that deal damage and don't have the death or void trait.\n\nLead by Example If you used two actions, Strike a target with a nonlethal attack. On a success, you gain a status bonus to damage equal to your Charisma modifier. On a critical success, an ally within 30 feet can Strike the target as a reaction using a nonlethal attack."
  },
  {
   "_id": "take-the-wheel",
@@ -5376,7 +5332,7 @@
   "traits": "Manifestation, Solarian",
   "rarity": "Common",
   "prerequisites": "",
-  "description": "When you take this feat or Re-Forge Solar Weapon, choose its traits separately from your first weapon. You can select a different damage type, traits, and weapon group for this second solar weapon. Add the agile and twin traits to the list of weapon traits you can apply to your solar weapons.\n\nEffect: Solar Weapon (Twin Weapons)"
+  "description": "When you take this feat or Re-Forge Solar Weapon, choose its traits separately from your first weapon. You can select a different damage type, traits, and weapon group for this second solar weapon. Add the agile and twin traits to the list of weapon traits you can apply to your solar weapons."
  },
  {
   "_id": "twisted-dark-zone",
@@ -5475,7 +5431,7 @@
   "traits": "Borai",
   "rarity": "Common",
   "prerequisites": "",
-  "description": "You gain the trained proficiency rank in Religion. If you're already trained in Religion, you instead become trained in another skill of your choice. You gain the Additional Lore feat for a Lore subcategory about a specific plane tied to your afterlife (such as Heaven, Hell, Nirvana, or Outer Rifts Lore)."
+  "description": "You gain the trained proficiency rank in Religion. If you're already trained in Religion, you instead become trained in another skill of your choice. You gain the Additional Lore feat for a Lore subcategory about a specific plane tied to your afterlife."
  },
  {
   "_id": "unstable-flare",
@@ -5497,7 +5453,7 @@
   "traits": "Envoy",
   "rarity": "Common",
   "prerequisites": "",
-  "description": "When you use a directive that grants temporary Hit Points, increase the temporary Hit Points by your level. When you use a directive that doesn't grant temporary Hit Points, you can grant one ally affected by that directive temporary Hit Points equal to half your level. These temporary Hit Points last for 1 minute.\n\nEffect: Unstoppable Directives"
+  "description": "When you use a directive that grants temporary Hit Points, increase the temporary Hit Points by your level. When you use a directive that doesn't grant temporary Hit Points, you can grant one ally affected by that directive temporary Hit Points equal to half your level. These temporary Hit Points last for 1 minute."
  },
  {
   "_id": "urban-survivalist",
@@ -5618,7 +5574,7 @@
   "traits": "Concentrate, Envoy",
   "rarity": "Common",
   "prerequisites": "",
-  "description": "Trigger A creature targets an ally within 60 feet with an attack, and you can see both the attacker and your ally.\n\nYou signal a warning to your ally, granting them a +2 circumstance bonus to AC against the triggering attack.\n\nEffect: Watch Out"
+  "description": "Trigger A creature targets an ally within 60 feet with an attack, and you can see both the attacker and your ally.\n\nYou signal a warning to your ally, granting them a +2 circumstance bonus to AC against the triggering attack."
  },
  {
   "_id": "weakening-shot",

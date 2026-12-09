@@ -4,9 +4,10 @@
 # - proper nouns and the terms derived from them, locations, organizations -
 # rather than specific terms, so the terms below are seeded from setting terms
 # found in the Foundry data at commit 6b1bc5fd06080261a9ace4ab31307a9173a65f33,
-# then extended with what upstream review of the packs found still getting
-# through, and what a sweep of both packs' output found besides.
-# No sentence naming one of these is carried into the packs, and no entry is.
+# and by searching both packs' output for place, faction and deity names.
+# Starfinder also reads pf2e.txt, since the games share planes and an afterlife.
+# No entry naming one of these is carried into the packs, and no sentence is
+# unless its rule survives without the term.
 # One term per line; # lines and blanks are ignored.
 Drift\w*
 Swarm
@@ -22,7 +23,8 @@ Akiton\w*
 Lao Shu Po
 Pharasma
 Gap
-# the planets the ancestry languages are named after
+# the planets the ancestry languages and materials are named after
+[Aa]ucturn\w*
 Verces
 Vercite
 Castrovel\w*
@@ -41,6 +43,5 @@ Brutaris
 Starfinder
 # a deity's epithet, and the name of the cosmic force a Mystic channels
 Song of the Spheres
-# the follow-up review's find: tashtari, a species of the setting, named in
-# one Technomancer feat's title alone
+# a species of the setting, named in one Technomancer feat's title alone
 Tashtari\w*

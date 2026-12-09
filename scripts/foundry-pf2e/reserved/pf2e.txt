@@ -53,9 +53,12 @@ Nirvana
 Elysium
 Axis
 Heaven
-Hell
+# not Starfinder's Bullet Hell feat, which names a hail of fire and not the plane
+(?<!Bullet )Hell
 Abyss
 Shadow Plane
+Astral Plane
+Outer Rifts
 Plane of \w+
 Great Beyond
 # organisations and villains

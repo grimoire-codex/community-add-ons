@@ -135,7 +135,7 @@
   "feat": "Religious Talisman",
   "feat_id": "religious-talisman",
   "rarity": "Common",
-  "description": "Choose two attribute boosts. One must be an attribute specified in your deity's Divine Attribute entry, and one is a free attribute boost.\n\nYou gain the Religious Talisman skill feat even if you do not meet the feat's prerequisites."
+  "description": "Choose two attribute boosts. One must be an attribute specified in your deity's Divine Attribute entry, and one is a free attribute boost.\n\nYou're trained in the deity's listed divine skill and a Lore skill related to your deity. You gain the Religious Talisman skill feat even if you do not meet the feat's prerequisites."
  },
  {
   "_id": "doctor",
@@ -301,7 +301,7 @@
   "feat": "Assurance",
   "feat_id": "",
   "rarity": "Common",
-  "description": "Choose two attribute boosts. One must be an attribute specified in your deity's divine attribute entry, and the other is a free attribute boost.\n\nYou're trained in the deity's listed divine skill and gain the Assurance feat with that skill."
+  "description": "Choose two attribute boosts. One must be an attribute specified in your deity's divine attribute entry, and the other is a free attribute boost.\n\nYou're trained in the deity's listed divine skill and gain the Assurance feat with that skill. You are also trained in a Lore skill related to your deity."
  },
  {
   "_id": "recluse",
@@ -385,7 +385,7 @@
   "feat": "Express Driver",
   "feat_id": "express-driver",
   "rarity": "Common",
-  "description": "Choose two attribute boosts. One must be to Dexterity or Constitution, and one is a free attribute boost.\n\nYou gain the Express Driver skill feat."
+  "description": "Choose two attribute boosts. One must be to Dexterity or Constitution, and one is a free attribute boost.\n\nYou're trained in the Piloting skill. You gain the Express Driver skill feat."
  },
  {
   "_id": "street-rat",

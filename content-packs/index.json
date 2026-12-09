@@ -1,7 +1,7 @@
 {
   "$schema": "../schema/content-pack-index.schema.json",
   "version": 1,
-  "generated": "2026-12-08T05:33:54+00:00",
+  "generated": "2026-12-09T18:54:55+00:00",
   "packs": [
     {
       "pack_id": "dnd-5e-srd",
@@ -369,8 +369,8 @@
         {
           "name": "background.json",
           "path": "content-packs/pf2e-player-core/background.json",
-          "sha256": "68bc65cd077cb725476980092c698b133a7d844b8af2b5fe3b66e59246a038f6",
-          "bytes": 20358
+          "sha256": "26cc8f9e043101d78bbcc7224e9327a6dd896b65c00bceda8ef61d39161c255a",
+          "bytes": 20503
         },
         {
           "name": "class.json",
@@ -381,8 +381,8 @@
         {
           "name": "feat.json",
           "path": "content-packs/pf2e-player-core/feat.json",
-          "sha256": "b0a67602588c85f9621ae4cf4a47e30785702cef9de9d180160169ee93b8252a",
-          "bytes": 477769
+          "sha256": "8c0b8d3cab4da9b65f977af030d2ca0f2d81151deeeaec85eae7cea25c6446f2",
+          "bytes": 476581
         },
         {
           "name": "feature.json",
@@ -393,14 +393,14 @@
         {
           "name": "heritage.json",
           "path": "content-packs/pf2e-player-core/heritage.json",
-          "sha256": "ea755377aa1b4c7fd6d77076e3cd37224547fd4bf97eee9d38aaf5f72bd6afc5",
-          "bytes": 19000
+          "sha256": "a02e30bc2a18f04c51e67e47341ce847d75ae1931c25ba2205294744d83fe5a8",
+          "bytes": 19149
         },
         {
           "name": "spell.json",
           "path": "content-packs/pf2e-player-core/spell.json",
-          "sha256": "d9a595308a393001d0ec4278b03a409fb4c9c54092d57ac16ebb64e31b5164aa",
-          "bytes": 479987
+          "sha256": "0010cb514a0bb56c0ac389bbd0daf3899f2f2a68fc368aceee46017cf59e2794",
+          "bytes": 476997
         }
       ],
       "entry_count": 1606,
@@ -440,8 +440,8 @@
         {
           "name": "background.json",
           "path": "content-packs/sf2e-player-core/background.json",
-          "sha256": "c8c4eb9febe3b25f4ac396f92205a00de439752ad337b914a5eeb3020e2406de",
-          "bytes": 16084
+          "sha256": "dcf55b4112f3b2d65282b3c6dcc943ca2140504bc45509eb925a4a5919ecd9a5",
+          "bytes": 16272
         },
         {
           "name": "class.json",
@@ -452,29 +452,29 @@
         {
           "name": "feat.json",
           "path": "content-packs/sf2e-player-core/feat.json",
-          "sha256": "a193b1d52e2e68c6f542b442c67202cb07ac933845451c2a9c43175f887fb8b0",
-          "bytes": 292439
+          "sha256": "a55ef36e3ed13441129e546441d2b6fe5e611f5fd202449ba0679ad33d5a4c4c",
+          "bytes": 290411
         },
         {
           "name": "feature.json",
           "path": "content-packs/sf2e-player-core/feature.json",
-          "sha256": "0733761809c4fe498221fc4f27f58eafb7cd05abcc967ffa54a1ca0318aa9b9e",
-          "bytes": 76722
+          "sha256": "a6047d2fbe8f30c8aec39ff1b7259031dc282b0e29f5597985d0c64f61a2403e",
+          "bytes": 76652
         },
         {
           "name": "heritage.json",
           "path": "content-packs/sf2e-player-core/heritage.json",
-          "sha256": "7c8edab916cac85640c4ea5e6e3c2a876567372acbfeeab63e3ddb0b834154f8",
-          "bytes": 14789
+          "sha256": "1648ab61657eea450a7c6c5029897ebbcbfc58aea02d1874d1057af68551d846",
+          "bytes": 14613
         },
         {
           "name": "spell.json",
           "path": "content-packs/sf2e-player-core/spell.json",
-          "sha256": "a88e3746d85311ad83734f901fcac689ab34dc6723c8c7d3d8acb00aa49774ce",
-          "bytes": 170769
+          "sha256": "6fb9ac6bb258eb757fea2cfb074bb1a9a8fb72f1e57367dc5de424da189b84d3",
+          "bytes": 170308
         }
       ],
-      "entry_count": 888,
+      "entry_count": 883,
       "content_types": [
         "ancestry",
         "background",
@@ -523,29 +523,29 @@
         {
           "name": "feat.json",
           "path": "content-packs/sf2e-tech-core/feat.json",
-          "sha256": "035a1c86b920b4c366cf37b98fc4ff384ae2219f00beadbed3d599d4c860179a",
-          "bytes": 184229
+          "sha256": "1c74d0fd5036fd2cad211ea2ecbe33beb15cb12bb9f6e4f1b2d42eb22761e11f",
+          "bytes": 182848
         },
         {
           "name": "feature.json",
           "path": "content-packs/sf2e-tech-core/feature.json",
-          "sha256": "08e014a1b19c23b5422f63977e55327a3b0144ac5cf5e2c4e2ec807cf8cff26d",
-          "bytes": 37868
+          "sha256": "c219eac0ce32901d07cd83389b0b86ab8df6d5f65794ca7507cf4ce0f006c84c",
+          "bytes": 37877
         },
         {
           "name": "heritage.json",
           "path": "content-packs/sf2e-tech-core/heritage.json",
-          "sha256": "eb6c6d271bc14c0305cf9e9a6865f0fccc1b654e33f97cfea5ab17174a744fba",
-          "bytes": 7222
+          "sha256": "86add4c25cbd3e14d4a1a9e05d61d3af99f9fad05002337e5ffd82a2f04ffa14",
+          "bytes": 7097
         },
         {
           "name": "spell.json",
           "path": "content-packs/sf2e-tech-core/spell.json",
-          "sha256": "f0eed7a487fcb7fbf4afdb119ef8e9dc68bc85efd9c9abbd6634ba3a6c501d74",
-          "bytes": 88082
+          "sha256": "e2dab3badc8ff4e652a20d8712921f8e707a3799c3336a977e34908ea0310248",
+          "bytes": 87384
         }
       ],
-      "entry_count": 498,
+      "entry_count": 494,
       "content_types": [
         "ancestry",
         "background",

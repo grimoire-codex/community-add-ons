@@ -10,11 +10,11 @@ each other's companions, never duplicates.
 | File | Entries | What it holds |
 | --- | --- | --- |
 | `ancestry.json` | 3 | Hit points, size, speed, boosts and flaw, languages, senses - Living Hologram, SRO and Verthani |
-| `heritage.json` | 19 | Heritages, with the ancestry each belongs to ("Versatile" for those that belong to none) |
+| `heritage.json` | 18 | Heritages, with the ancestry each belongs to ("Versatile" for those that belong to none) |
 | `background.json` | 15 | Boosts, trained skills, lore and skill feat |
 | `class.json` | 2 | HP a level, key attribute, starting proficiencies, trained and additional skills, spellcasting, level 1 features - Mechanic and Technomancer |
 | `feature.json` | 41 | Class features by level, and ancestry features |
-| `feat.json` | 321 | Ancestry, class, general and skill feats, with actions, traits and prerequisites |
+| `feat.json` | 318 | Ancestry, class, general and skill feats, with actions, traits and prerequisites |
 | `spell.json` | 97 | Spells and cantrips (rank 0), with traditions, casting, range, area, defense and heightening |
 
 ## Where it comes from
@@ -36,15 +36,16 @@ python3 scripts/build_index.py
 ```
 
 That one run writes **both** Starfinder packs, [`sf2e-player-core`](../sf2e-player-core/)
-and [`sf2e-tech-core`](../sf2e-tech-core/), from one shared id namespace, so an id can
-never appear in both; `scripts/build_index.py` checks that and fails the build if one
-ever does. Without `--system sf2e` the same converter rebuilds
+and [`sf2e-tech-core`](../sf2e-tech-core/), from one shared id namespace, so the two
+never reuse each other's ids. Without `--system sf2e` the same converter rebuilds
 [`pf2e-player-core`](../pf2e-player-core/).
 
 Foundry's descriptions are HTML with its own inline macros. The importer turns
 them into plain paragraphs: `@Damage[6d6[fire]]` becomes "6d6 fire",
-`@Check[reflex|dc:20|basic]` becomes "DC 20 basic Reflex", and links to Foundry's
-own rules pages are dropped.
+`@Check[reflex|dc:20|basic]` becomes "DC 20 basic Reflex", an action macro becomes the
+action's name (`[[/act make-an-impression]]` reads "Make an Impression"), a roll formula
+is said in words (`floor(@actor.level/2)` reads "half your level, rounded down"), and
+links to Foundry's own rules pages and effect items are dropped.
 
 ## Rules text only
 
@@ -58,10 +59,14 @@ deities, the Drift - as Reserved Material. So the pack carries rules text only:
   some colour sharing a sentence with a rule survives.
 - Any sentence, list item, table row or section naming the setting is dropped, and
   any entry named after a reserved term is left out entirely. The terms live in
-  [`scripts/foundry-pf2e/reserved/sf2e.txt`](../../scripts/foundry-pf2e/reserved/sf2e.txt),
-  seeded from the Reserved Material notices of the two books and from setting terms
-  in Foundry's data at the commit above, then extended with what upstream review
-  and a sweep of the packs' output found still getting through.
+  [`scripts/foundry-pf2e/reserved/`](../../scripts/foundry-pf2e/reserved/): Starfinder
+  uses `sf2e.txt` and `pf2e.txt` together, since the two games share planes and an
+  afterlife.
+- A sentence that states a rule keeps its rule. Only the phrase naming the setting
+  goes: an example in brackets, a "such as" tail, one of two conditions, a last item in
+  a list. When the phrase scopes the rule and cannot go without changing it, the whole
+  entry is left out and listed below. A kept entry with an empty description stops the
+  build.
 
 Left out by name (a name matching a reserved term):
 
@@ -73,30 +78,27 @@ Left out by name (a name matching a reserved term):
 | Tashtari Cluster | feat | Tashtari |
 | Summon Drift Prophet | spell | Drift |
 
-The follow-up review added one term to this pack - *Tashtari*, a species of the
-setting, the laser wolves of the bestiary - and left one entry out by it: the
-Technomancer feat *Tashtari Cluster*, whose rules description never mentions the
-species, so the name was all it carried. Four other capitalised candidates were
-looked at and kept: *FORTRUN*, one of the Technomancer's four programming-language
-mechanics - a class option's label, its in-world backstory (designed by AbadarCorp)
-already trimmed or scrubbed by the *Abadar* term; *GG-OS Frame*, one of the
-cyborg's three frame-lineage feats, a model designation naming no setting entity,
-the pack carrying only its rules; and the coined feat names *Naknight Form* - a
-nanite-armour portmanteau - and *Alakablam* - an incantation - with no in-world
-referent in the data. Three entries kept their names but lost the sentences
-naming the setting, and one lost a field: the Verthani ancestry's languages are
-Common, without *Vercite*, the language named after the planet Verces. The
-Aeonheart Living Hologram heritage keeps its resonant-power rule but loses the two
-sentences naming the Azlanti - one of them also carried the rule to pick human
-ancestry feats, which goes with it. The Devotional Verthani heritage keeps its
-religious-symbol rule but loses the sentence offering *Oras Lore* and *Green
-Faith Lore* as examples of the Lore it grants. And Keeper of Traditions loses
-every one of its sentences, each naming Verces or the Pure Ones, so its
-description is empty. The borderline calls upstream review asked about - *Skyfire
-Wings*, the *Song of the Spheres* in the Remix spell, and Brutaris Player - are
-all entries of the other pack and are recorded in its README, along with the
-sweep term *Meyel*, the pahtra ancestral goddess, and the *Akashic Record* and
-*Grandmother's* keeps.
+Left out because a sentence that states its rule names the setting and the rule cannot be kept without it:
+
+| Entry | Kind | Term in the rule |
+| --- | --- | --- |
+| Keeper of Traditions | feat | Verces |
+| Aeonheart Living Hologram | heritage | Azlanti |
+
+Left out by requirement - an entry that requires one left out above goes with it:
+
+| Entry | Kind | Requires |
+| --- | --- | --- |
+| Reprogram Appearance | feat | Aeonheart Living Hologram |
+| Zoom In, Zoom Out | feat | Reprogram Appearance |
+
+Some entries keep their rule and lose only a field or a phrase: the Verthani have no
+*Vercite*, and Devotional Verthani keeps its Additional Lore grant without the
+example Lores.
+
+Kept on purpose: ancestry names (lashunta, verthani and so on), as `pf2e-player-core`
+keeps its own, and the coined names *FORTRUN*, *GG-OS Frame*, *Naknight Form* and
+*Alakablam*, which refer to nothing in the setting.
 
 ## Licence
 

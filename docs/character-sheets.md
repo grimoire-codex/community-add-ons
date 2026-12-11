@@ -724,6 +724,10 @@ server.
 | `list` columns / rows | 20 / 500 |
 | `on_pick` rules per field | 20 |
 | `choose` count | 1-20 |
-| Layout HTML | 256 KiB, 8000 elements, 64 deep |
+| Layout HTML | 1 MiB, 32000 elements, 64 deep |
 | Stylesheet | 128 KiB |
-| Whole sheet document | 512 KiB |
+| Whole sheet document | 2 MiB |
+
+Grimoire 1.12.0 and earlier allow a layout only 256 KiB and 8000 elements, and
+a sheet document only 512 KiB, and refuse to install one over them. A sheet that
+needs the larger caps should set `grimoire_min_version` to 1.13.0.

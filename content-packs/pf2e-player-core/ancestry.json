@@ -87,7 +87,7 @@
   "vision": "Normal",
   "feature_ids": "",
   "feature_names": "",
-  "description": "Hit Points: 8. Size: Medium. Speed: 25 feet.\n\nAttribute boosts: Free, Free. Attribute flaw: .\n\nLanguages: Common.\n\nTraits: Human, Humanoid."
+  "description": "Hit Points: 8. Size: Medium. Speed: 25 feet.\n\nAttribute boosts: Free, Free.\n\nLanguages: Common.\n\nTraits: Human, Humanoid."
  },
  {
   "_id": "leshy",
@@ -117,6 +117,6 @@
   "vision": "Darkvision",
   "feature_ids": "",
   "feature_names": "",
-  "description": "Hit Points: 10. Size: Medium. Speed: 25 feet.\n\nAttribute boosts: Free, Free. Attribute flaw: .\n\nLanguages: Common, Orcish.\n\nAdditional languages equal to your Intelligence modifier (if it's positive), chosen from Goblin, Jotun, Petran, Sakvroth.\n\nDarkvision.\n\nTraits: Humanoid, Orc."
+  "description": "Hit Points: 10. Size: Medium. Speed: 25 feet.\n\nAttribute boosts: Free, Free.\n\nLanguages: Common, Orcish.\n\nAdditional languages equal to your Intelligence modifier (if it's positive), chosen from Goblin, Jotun, Petran, Sakvroth.\n\nDarkvision.\n\nTraits: Humanoid, Orc."
  }
 ]

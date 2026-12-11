@@ -125,6 +125,22 @@ def test_a_phrase_that_scopes_a_rule_is_not_removed_to_widen_it(sf2e):
         sf2e.scrub("You gain a +1 circumstance bonus on checks about Verces and verthanis.")
 
 
+def test_an_entry_left_with_colour_and_no_rule_is_left_out(sf2e):
+    # Neither rule sentence has a rule keyword, so each is dropped as colour;
+    # what is left is colour and a heightened entry, so the rule is gone.
+    body = ("In your mind's eye, you chart a path through the cosmos. If you're in Pact Worlds "
+            "space, you know which direction to travel to reach the Starstone.\n\n"
+            "Heightened (7th) You can instead know the direction to a familiar location.")
+    with pytest.raises(conv.RuleLost) as lost:
+        sf2e.scrub(body)
+    assert lost.value.term == "Pact Worlds"
+
+
+def test_colour_dropped_beside_a_rule_does_not_leave_the_entry_out(sf2e):
+    body = "Your ancestors fled the Swarm. You can Stride twice."
+    assert sf2e.scrub(body) == "You can Stride twice."
+
+
 # --- a build stops, or leaves an entry out ------------------------------------------
 
 
@@ -176,6 +192,19 @@ def test_a_feat_that_requires_one_left_out_for_its_rule_goes_with_it(tmp_path):
     out, omitted = conv.build(str(source), "sf2e", "Starfinder Player Core", sf2e_config(), {})
     assert out["feat"] == []
     assert {name for name, _, _ in omitted} == {"Walker", "Follow Up"}
+
+
+def test_a_prerequisite_that_excludes_a_left_out_entry_does_not_take_a_feat_with_it(tmp_path):
+    # Reprogram Appearance is open to every living hologram but the one left out.
+    open_to_others = foundry_feat("Open To Others", "<p>You gain a +1 status bonus to Will saves.</p>")
+    open_to_others["system"]["prerequisites"] = {"value": [{"value": "You aren’t a Walker."}]}
+    source = foundry_tree(
+        tmp_path,
+        foundry_feat("Walker", "<p>While you're in the Drift, you gain the cosmic trait.</p>"),
+        open_to_others)
+    out, omitted = conv.build(str(source), "sf2e", "Starfinder Player Core", sf2e_config(), {})
+    assert [f["name"] for f in out["feat"]] == ["Open To Others"]
+    assert omitted == [("Walker", "feat", "rule names Drift")]
 
 
 def test_two_builds_take_their_denylist_from_their_own_config(tmp_path):
@@ -243,6 +272,36 @@ def test_an_effect_item_link_is_not_text():
     assert conv.text("is then @UUID[Compendium.pf2e.feat-effects.Item.Effect: Immunity]{immune} to it") == "is then immune to it"
 
 
+@pytest.mark.parametrize("check, words", [
+    ("@Check[reflex|against:soldier|basic|options:area-effect] save", "basic Reflex save"),
+    ("@Check[fortitude|dc:20|basic] save", "DC 20 basic Fortitude save"),
+    ("@Check[type:will|basic:true] save", "basic Will save"),
+    ("@Check[reflex] save", "Reflex save"),
+    # the text says "basic" and so does the check
+    ("a basic @Check[fortitude|against:spell|basic] save", "a basic Fortitude save"),
+])
+def test_a_basic_check_keeps_its_save(check, words):
+    assert conv.text(check) == words
+
+
+def test_a_link_reads_as_its_label_or_its_name():
+    journal = "@UUID[Compendium.pf2e.journals.JournalEntry.k.JournalEntryPage.w#arcane-schools]"
+    # a rules-page link with a label of its own is words in the sentence
+    assert conv.text(f"you choose your {journal}{{arcane school}}, which") == "you choose your arcane school, which"
+    # but one without a label, or alone in its paragraph, points at the book
+    assert conv.text(f"Read it. {journal}") == "Read it."
+    assert conv.text(f"<p>You gain it.</p><p>{journal}{{Druid}}</p>") == "You gain it."
+    # a bare link to a creature reads as its name
+    assert conv.text("piloting a @UUID[Compendium.sf2e.rulebook-bestiaries.Actor.Hoverboard], you") == \
+        "piloting a Hoverboard, you"
+
+
+def test_an_ancestry_without_a_flaw_says_none():
+    system = {"hp": 8, "size": "med", "speed": 25, "boosts": {"0": {"value": []}, "1": {"value": []}},
+              "flaws": {"0": {"value": []}}, "languages": {"value": ["common"]}}
+    assert "flaw" not in conv.ancestry_rules(system, conv.Reserved(conv.SYSTEMS["pf2e"]["terms"]))
+
+
 # --- the converted packs --------------------------------------------------------------
 
 PACKS = ("pf2e-player-core", "sf2e-player-core", "sf2e-tech-core")
@@ -259,7 +318,8 @@ def pack_entries(pack: str):
 def test_no_converted_text_carries_foundry_syntax(pack):
     for kind, entry in pack_entries(pack):
         description = entry.get("description") or ""
-        assert not re.search(r"@(?:actor|item)\.|\b(?:floor|ceil)\(|Effect: ", description), (kind, entry["name"])
+        assert not re.search(r"@(?:actor|item)\.|\b(?:floor|ceil)\(|Effect: |basic Basic|\b(?:a|an|the|your|for) [,.]",
+                             description), (kind, entry["name"])
         for slug_ in ("make-an-impression", "gather-information", "treat-wounds", "recall-knowledge",
                       "take-cover", "tumble-through", "high-jump", "long-jump", "identify-magic"):
             assert slug_ not in description, (kind, entry["name"], slug_)

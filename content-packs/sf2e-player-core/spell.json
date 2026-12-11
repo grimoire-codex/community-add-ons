@@ -1560,21 +1560,6 @@
   "description": "You analyze the natural environment in the area within 1 mile, learning general information about the atmosphere, biomes, and gravity. You forecast the weather for the next hour, including the direction it will come from; learn which atmospheres, biomes, and gravity are in the area, as well as the direction and distance to those elements; and learn if anything in the area presents an environmental hazard, including cold or heat dangers (at what temperature range), radiation (at what severity), smoke effects, and underwater conditions. This is enough to detect large effects that span spaces over 30 feet in diameter only. You gain a general sense of where and how far away these dangers are.\n\nHeightened (+1) The scanned area increases in radius by 1 mile."
  },
  {
-  "_id": "seek-the-stars",
-  "name": "Seek the Stars",
-  "rank": 0,
-  "traditions": "Divine, Occult, Primal",
-  "traits": "Cantrip, Concentrate, Manipulate",
-  "rarity": "Common",
-  "cast": "[two actions]",
-  "range": "",
-  "area": "",
-  "targets": "",
-  "defense": "",
-  "duration": "",
-  "description": "In your mind's eye, you chart a path through the cosmos.\n\nHeightened (7th) You can instead know the direction to a familiar location, such as a world or way station you've visited."
- },
- {
   "_id": "selective-invisibility",
   "name": "Selective Invisibility",
   "rank": 3,
@@ -1812,7 +1797,7 @@
   "targets": "",
   "defense": "",
   "duration": "sustained up to 1 minute",
-  "description": "You summon a creature that has the celestial trait and whose level is 5 or lower to fight for you. The GM might determine your deity restricts the specific types of celestials you can summon in certain cases.\n\nHeightened As listed in the trait."
+  "description": "You summon a creature that has the celestial trait and whose level is 5 or lower to fight for you. The GM might determine your deity restricts the specific types of celestials you can summon in certain cases.\n\nHeightened As listed in the summon trait."
  },
  {
   "_id": "summon-instrument",
@@ -1842,7 +1827,7 @@
   "targets": "",
   "defense": "",
   "duration": "sustained up to 1 minute",
-  "description": "You summon a creature that has the tech trait and whose level is –1 to fight for you.\n\nHeightened As listed in the trait."
+  "description": "You summon a creature that has the tech trait and whose level is –1 to fight for you.\n\nHeightened As listed in the summon trait."
  },
  {
   "_id": "supercharge-weapon",

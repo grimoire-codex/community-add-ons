@@ -3957,7 +3957,7 @@
   "targets": "",
   "defense": "",
   "duration": "1 minute",
-  "description": "The primal power of the world flows through you. You transform into an incarnation of nature, either a green man or a kaiju. Your battle form is Medium for a green man or Gargantuan (30-foot-by-30-foot space) for a kaiju. While in this form, you gain the plant trait (for a green man) or the beast trait (for a kaiju). You can Dismiss the spell. You gain the following statistics and abilities regardless of which battle form you choose:\n\n- AC = 25 + your level. Ignore your armor's check penalty and Speed reduction.\n\n- 30 temporary Hit Points.\n\n- Darkvision.\n\n- One or more attacks specific to the battle form you choose, which are the only attacks you can Strike with. You're trained with them. Your attack modifier is +34, and you use the listed damage. These attacks are Strength based (for the purpose of the Enfeebled condition, for example). If your unarmed attack modifier is higher, you can use it instead.\n\n- Athletics modifier of +36, unless your own is higher.\n\nYou gain specific abilities based on the incarnation you choose:\n\n- Green Man\n\n- Speed 40 feet, climb 40 feet;\n\n- Melee [one action] vines (reach 30 feet, versatile P), Damage 6d8+12 bludgeoning;\n\n- Ranged [one action] thorns (range 100 feet), Damage 6d6+6 piercing;\n\n- Green Caress (aura, primal) 60 feet. Enemies other than plants must succeed at a Fortitude against your spell DC or become Clumsy 1 for 1 round (Clumsy 2 on a critical failure).\n\n- Kaiju\n\n- Speed 50 feet; resistance 5 to physical damage;\n\n- Melee [one action] jaws (reach 30 feet), Damage 6d10+10 piercing;\n\n- Melee [one action] claws (agile, reach 30 feet), Damage 6d8+8 slashing;\n\n- Melee [one action] foot (agile, reach 15 feet), Damage 6d6+10 bludgeoning;\n\n- Unstoppable You are immune to being Immobilized and ignore difficult terrain and greater difficult terrain;\n\n- Trample [three actions] You move up to double your Speed and move through the spaces of Huge or smaller creatures, trampling each creature whose space you enter. A trampled creature takes foot damage with a basic Basic save against your spell DC."
+  "description": "The primal power of the world flows through you. You transform into an incarnation of nature, either a green man or a kaiju. Your battle form is Medium for a green man or Gargantuan (30-foot-by-30-foot space) for a kaiju. While in this form, you gain the plant trait (for a green man) or the beast trait (for a kaiju). You can Dismiss the spell. You gain the following statistics and abilities regardless of which battle form you choose:\n\n- AC = 25 + your level. Ignore your armor's check penalty and Speed reduction.\n\n- 30 temporary Hit Points.\n\n- Darkvision.\n\n- One or more attacks specific to the battle form you choose, which are the only attacks you can Strike with. You're trained with them. Your attack modifier is +34, and you use the listed damage. These attacks are Strength based (for the purpose of the Enfeebled condition, for example). If your unarmed attack modifier is higher, you can use it instead.\n\n- Athletics modifier of +36, unless your own is higher.\n\nYou gain specific abilities based on the incarnation you choose:\n\n- Green Man\n\n- Speed 40 feet, climb 40 feet;\n\n- Melee [one action] vines (reach 30 feet, versatile P), Damage 6d8+12 bludgeoning;\n\n- Ranged [one action] thorns (range 100 feet), Damage 6d6+6 piercing;\n\n- Green Caress (aura, primal) 60 feet. Enemies other than plants must succeed at a Fortitude against your spell DC or become Clumsy 1 for 1 round (Clumsy 2 on a critical failure).\n\n- Kaiju\n\n- Speed 50 feet; resistance 5 to physical damage;\n\n- Melee [one action] jaws (reach 30 feet), Damage 6d10+10 piercing;\n\n- Melee [one action] claws (agile, reach 30 feet), Damage 6d8+8 slashing;\n\n- Melee [one action] foot (agile, reach 15 feet), Damage 6d6+10 bludgeoning;\n\n- Unstoppable You are immune to being Immobilized and ignore difficult terrain and greater difficult terrain;\n\n- Trample [three actions] You move up to double your Speed and move through the spaces of Huge or smaller creatures, trampling each creature whose space you enter. A trampled creature takes foot damage with a basic Reflex save against your spell DC."
  },
  {
   "_id": "natures-bounty",
@@ -4377,7 +4377,7 @@
   "targets": "",
   "defense": "",
   "duration": "sustained up to ",
-  "description": "You summon a . The minion is roughly the shape of a humanoid. You can choose to have it be Invisible or have an ephemeral appearance, but it's obviously a magical effect, not a real creature."
+  "description": "You summon a Phantasmal Minion. The minion is roughly the shape of a humanoid. You can choose to have it be Invisible or have an ephemeral appearance, but it's obviously a magical effect, not a real creature."
  },
  {
   "_id": "phantom-pain",
@@ -5292,7 +5292,7 @@
   "targets": "",
   "defense": "",
   "duration": "",
-  "description": "Area varies\n\nDefense basic Basic or basic Basic (target's choice)\n\nChoose (the spell's rank + 1)d8 acid, (the spell's rank + 1)d8 bludgeoning, (the spell's rank + 1)d8 cold, (the spell's rank + 1)d8 electricity, (the spell's rank + 1)d8 fire, (the spell's rank + 1)d8 force, (the spell's rank + 1)d8 piercing, (the spell's rank + 1)d8 slashing, (the spell's rank + 1)d8 sonic, or (the spell's rank + 1)d8 spirit damage, and choose a 30-foot cone, a 15-foot burst within 120 feet, or a 50-foot line. The blast deals 6d8 damage of the type you chose to each creature in the area.\n\nHeightened (+1) The damage increases by 1d8."
+  "description": "Area varies\n\nDefense basic Reflex or basic Will (target's choice)\n\nChoose (the spell's rank + 1)d8 acid, (the spell's rank + 1)d8 bludgeoning, (the spell's rank + 1)d8 cold, (the spell's rank + 1)d8 electricity, (the spell's rank + 1)d8 fire, (the spell's rank + 1)d8 force, (the spell's rank + 1)d8 piercing, (the spell's rank + 1)d8 slashing, (the spell's rank + 1)d8 sonic, or (the spell's rank + 1)d8 spirit damage, and choose a 30-foot cone, a 15-foot burst within 120 feet, or a 50-foot line. The blast deals 6d8 damage of the type you chose to each creature in the area.\n\nHeightened (+1) The damage increases by 1d8."
  },
  {
   "_id": "shape-stone",
@@ -5907,7 +5907,7 @@
   "targets": "",
   "defense": "",
   "duration": "sustained up to 1 minute",
-  "description": "You summon a creature that has the animal trait and whose level is –1 to fight for you.\n\nHeightened As listed in the trait."
+  "description": "You summon a creature that has the animal trait and whose level is –1 to fight for you.\n\nHeightened As listed in the summon trait."
  },
  {
   "_id": "summon-celestial",
@@ -5922,7 +5922,7 @@
   "targets": "",
   "defense": "",
   "duration": "sustained up to 1 minute",
-  "description": "You summon a creature that has the celestial trait and whose level is 5 or lower to fight for you. The GM might determine your deity restricts the specific types of celestials you can summon in certain cases.\n\nHeightened As listed in the trait."
+  "description": "You summon a creature that has the celestial trait and whose level is 5 or lower to fight for you. The GM might determine your deity restricts the specific types of celestials you can summon in certain cases.\n\nHeightened As listed in the summon trait."
  },
  {
   "_id": "summon-construct",
@@ -5937,7 +5937,7 @@
   "targets": "",
   "defense": "",
   "duration": "sustained up to 1 minute",
-  "description": "You summon a creature that has the construct trait and whose level is –1 to fight for you.\n\nHeightened As listed in the trait."
+  "description": "You summon a creature that has the construct trait and whose level is –1 to fight for you.\n\nHeightened As listed in the summon trait."
  },
  {
   "_id": "summon-dragon",
@@ -5952,7 +5952,7 @@
   "targets": "",
   "defense": "",
   "duration": "sustained up to 1 minute",
-  "description": "You summon a creature that has the dragon trait and whose level is 5 or lower to fight for you. If the dragon has a magical tradition trait (arcane, divine, occult, or primal), you can summon it only if you're using that tradition to cast summon dragon.\n\nHeightened As listed in the trait."
+  "description": "You summon a creature that has the dragon trait and whose level is 5 or lower to fight for you. If the dragon has a magical tradition trait (arcane, divine, occult, or primal), you can summon it only if you're using that tradition to cast summon dragon.\n\nHeightened As listed in the summon trait."
  },
  {
   "_id": "summon-elemental",
@@ -5967,7 +5967,7 @@
   "targets": "",
   "defense": "",
   "duration": "sustained up to 1 minute",
-  "description": "You summon a creature that has the elemental trait and whose level is 1 or lower to fight for you.\n\nHeightened As listed in the trait."
+  "description": "You summon a creature that has the elemental trait and whose level is 1 or lower to fight for you.\n\nHeightened As listed in the summon trait."
  },
  {
   "_id": "summon-entity",
@@ -5982,7 +5982,7 @@
   "targets": "",
   "defense": "",
   "duration": "sustained up to 1 minute",
-  "description": "You summon a creature that has the aberration trait and whose level is 5 or lower to fight for you.\n\nHeightened As listed in the trait."
+  "description": "You summon a creature that has the aberration trait and whose level is 5 or lower to fight for you.\n\nHeightened As listed in the summon trait."
  },
  {
   "_id": "summon-fey",
@@ -5997,7 +5997,7 @@
   "targets": "",
   "defense": "",
   "duration": "sustained up to 1 minute",
-  "description": "You summon a creature that has the fey trait and whose level is –1 to fight for you.\n\nHeightened As listed in the trait."
+  "description": "You summon a creature that has the fey trait and whose level is –1 to fight for you.\n\nHeightened As listed in the summon trait."
  },
  {
   "_id": "summon-fiend",
@@ -6012,7 +6012,7 @@
   "targets": "",
   "defense": "",
   "duration": "sustained up to 1 minute",
-  "description": "You summon a creature that has the fiend trait and whose level is 5 or lower to fight for you. The GM might determine your deity restricts the specific types of fiends you can summon in certain cases. For instance, archdevils typically allow their followers to summon devils, but not other fiends.\n\nHeightened As listed in the trait."
+  "description": "You summon a creature that has the fiend trait and whose level is 5 or lower to fight for you. The GM might determine your deity restricts the specific types of fiends you can summon in certain cases. For instance, archdevils typically allow their followers to summon devils, but not other fiends.\n\nHeightened As listed in the summon trait."
  },
  {
   "_id": "summon-giant",
@@ -6027,7 +6027,7 @@
   "targets": "",
   "defense": "",
   "duration": "sustained up to 1 minute",
-  "description": "You summon a creature that has the giant trait and whose level is 5 or lower to fight for you.\n\nHeightened As listed in the trait."
+  "description": "You summon a creature that has the giant trait and whose level is 5 or lower to fight for you.\n\nHeightened As listed in the summon trait."
  },
  {
   "_id": "summon-instrument",
@@ -6057,7 +6057,7 @@
   "targets": "",
   "defense": "",
   "duration": "sustained up to 1 minute",
-  "description": "You summon a creature that has the monitor trait and whose level is 5 or lower to fight for you. The GM might determine your deity restricts the specific types of monitors you can summon in certain cases.\n\nHeightened As listed in the trait."
+  "description": "You summon a creature that has the monitor trait and whose level is 5 or lower to fight for you. The GM might determine your deity restricts the specific types of monitors you can summon in certain cases.\n\nHeightened As listed in the summon trait."
  },
  {
   "_id": "summon-plant-or-fungus",
@@ -6072,7 +6072,7 @@
   "targets": "",
   "defense": "",
   "duration": "sustained up to 1 minute",
-  "description": "You summon a creature that has the plant or fungus trait and whose level is -1 to fight for you.\n\nHeightened As listed in the trait."
+  "description": "You summon a creature that has the plant or fungus trait and whose level is -1 to fight for you.\n\nHeightened As listed in the summon trait."
  },
  {
   "_id": "summon-undead",
@@ -6087,7 +6087,7 @@
   "targets": "",
   "defense": "",
   "duration": "sustained up to 1 minute",
-  "description": "You summon a creature that has the undead trait and whose level is -1 to fight for you.\n\nHeightened As listed in the trait."
+  "description": "You summon a creature that has the undead trait and whose level is -1 to fight for you.\n\nHeightened As listed in the summon trait."
  },
  {
   "_id": "sunburst",

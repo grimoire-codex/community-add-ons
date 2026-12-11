@@ -41,8 +41,9 @@ Foundry's descriptions are HTML with its own inline macros. The importer turns
 them into plain paragraphs: `@Damage[6d6[fire]]` becomes "6d6 fire",
 `@Check[reflex|dc:20|basic]` becomes "DC 20 basic Reflex", an action macro becomes the
 action's name (`[[/act make-an-impression]]` reads "Make an Impression"), a roll formula
-is said in words (`floor(@actor.level/2)` reads "half your level, rounded down"), and
-links to Foundry's own rules pages and effect items are dropped.
+is said in words (`floor(@actor.level/2)` reads "half your level, rounded down"), a
+link reads as its own label or the item or creature it names, and a bare link to
+Foundry's own rules pages or effect items is dropped.
 
 ## Rules text only
 

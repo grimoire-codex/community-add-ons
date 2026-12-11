@@ -51,7 +51,7 @@
   "level": 1,
   "actions": "",
   "traits": "Wizard",
-  "description": "At 1st level, you choose your , which grants you magical abilities.\n\nYou gain additional spells and spell slots from the curriculum taught at the school you attended. Some wizards follow the school of unified magical theory, which attempts to forge a new school by studying independently and drawing information from a multitude of texts and tutors. Though a wizard with this approach lacks the focus of formal training, they have greater flexibility."
+  "description": "At 1st level, you choose your arcane school, which grants you magical abilities.\n\nYou gain additional spells and spell slots from the curriculum taught at the school you attended. Some wizards follow the school of unified magical theory, which attempts to forge a new school by studying independently and drawing information from a multitude of texts and tutors. Though a wizard with this approach lacks the focus of formal training, they have greater flexibility."
  },
  {
   "_id": "arcane-thesis",

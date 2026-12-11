@@ -11,7 +11,7 @@ Content for the [`starfinder-2e`](../../character-sheets/starfinder-2e/) sheet, 
 | `class.json` | 6 | HP a level, key attribute, starting proficiencies, trained and additional skills, spellcasting, level 1 features - Envoy, Mystic, Operative, Solarian, Soldier and Witchwarper |
 | `feature.json` | 123 | Class features by level, and ancestry features |
 | `feat.json` | 521 | Ancestry, class, general and skill feats, with actions, traits and prerequisites |
-| `spell.json` | 152 | Spells and cantrips (rank 0), with traditions, casting, range, area, defense and heightening |
+| `spell.json` | 151 | Spells and cantrips (rank 0), with traditions, casting, range, area, defense and heightening |
 
 ## Where it comes from
 
@@ -40,8 +40,9 @@ Foundry's descriptions are HTML with its own inline macros. The importer turns
 them into plain paragraphs: `@Damage[6d6[fire]]` becomes "6d6 fire",
 `@Check[reflex|dc:20|basic]` becomes "DC 20 basic Reflex", an action macro becomes the
 action's name (`[[/act make-an-impression]]` reads "Make an Impression"), a roll formula
-is said in words (`floor(@actor.level/2)` reads "half your level, rounded down"), and
-links to Foundry's own rules pages and effect items are dropped.
+is said in words (`floor(@actor.level/2)` reads "half your level, rounded down"), a
+link reads as its own label or the item or creature it names, and a bare link to
+Foundry's own rules pages or effect items is dropped.
 
 ## Rules text only
 
@@ -61,7 +62,8 @@ deities, the Drift - as Reserved Material. So the pack carries rules text only:
 - A sentence that states a rule keeps its rule. Only the phrase naming the setting
   goes: an example in brackets, a "such as" tail, one of two conditions, a last item in
   a list. When the phrase scopes the rule and cannot go without changing it, the whole
-  entry is left out and listed below. A kept entry with an empty description stops the
+  entry is left out and listed below. So is an entry that loses every sentence of its
+  rule, with nothing left but colour. A kept entry with an empty description stops the
   build.
 
 Left out by name (a name matching a reserved term):
@@ -101,6 +103,7 @@ Left out because a sentence that states its rule names the setting and the rule 
 | Grandmother's Lore | feat | Lao Shu Po |
 | Spectra Ascendant | feat | Drift |
 | Prismeni | heritage | Drift |
+| Seek the Stars | spell | Pact Worlds |
 
 Left out by requirement - an entry that requires one left out above goes with it:
 
@@ -120,7 +123,7 @@ Skittermander Lore are among those that lose a phrase and keep what they do.
 Kept on purpose: ancestry names (kasatha, lashunta, vesk, ysoki, shirren and so on),
 as `pf2e-player-core` keeps its own; *infosphere*, used as a common noun; the
 *Akashic Record*, whose sentences are the connection's own rules; and *grandmother*,
-an ordinary word, in Grandmother's Lore and Grandmother's Favorite.
+an ordinary word, in Grandmother's Favorite.
 
 ## Licence
 

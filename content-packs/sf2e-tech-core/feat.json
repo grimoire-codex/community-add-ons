@@ -503,7 +503,7 @@
   "traits": "Concentrate, Manipulate, Spellshape, Technomancer",
   "rarity": "Common",
   "prerequisites": "",
-  "description": "Frequency once per 10 minutes\n\nYour summoned creature appears with unexpected fanfare and brilliant destruction. If your next action is to Cast a Spell with the summon trait, all creatures in a 10-foot emanation around the creature you summoned take 1d4 sonic damage per spell rank of the spell cast, with a basic basic Basic save against your spell DC."
+  "description": "Frequency once per 10 minutes\n\nYour summoned creature appears with unexpected fanfare and brilliant destruction. If your next action is to Cast a Spell with the summon trait, all creatures in a 10-foot emanation around the creature you summoned take 1d4 sonic damage per spell rank of the spell cast, with a basic Fortitude save against your spell DC."
  },
  {
   "_id": "booster-rip",
@@ -668,7 +668,7 @@
   "traits": "Archetype, Concentrate",
   "rarity": "Common",
   "prerequisites": "Cloud Array",
-  "description": "Requirements Your Cloud Array is active.\n\nYou command your nanites to sweep across the battlefield, damaging your enemies. You extend the duration of the cloud created by your Cloud Array until the end of your next turn, then you can move each square of the cloud up to 10 feet. The squares must each be contiguous to at least one other square of the cloud when the movement is complete. Until the start of your next turn, enemies that start their turn in the cloud take (a quarter of your level, rounded down)d6 acid damage with a basic Basic save against the higher of your class DC or spell DC. At 16th level and every four levels thereafter, increase the acid damage by 1d6."
+  "description": "Requirements Your Cloud Array is active.\n\nYou command your nanites to sweep across the battlefield, damaging your enemies. You extend the duration of the cloud created by your Cloud Array until the end of your next turn, then you can move each square of the cloud up to 10 feet. The squares must each be contiguous to at least one other square of the cloud when the movement is complete. Until the start of your next turn, enemies that start their turn in the cloud take (a quarter of your level, rounded down)d6 acid damage with a basic Fortitude save against the higher of your class DC or spell DC. At 16th level and every four levels thereafter, increase the acid damage by 1d6."
  },
  {
   "_id": "crash-ready",
@@ -1130,7 +1130,7 @@
   "traits": "Mechanic",
   "rarity": "Common",
   "prerequisites": "turret exocortex",
-  "description": "Requirements Your turret's array deals energy damage.\n\nYou've customized your turret to fire explosive blasts of energy. Make a ranged Strike with your turret against a target. Regardless of the result of the attack, additional energy from this shot is expelled around your turret, dealing damage to creatures in your choice of a 10-foot emanation around your turret or a 15-foot cone originating from your turret. All creatures in the area take damage equal to your turret's ranged Strike with a basic Basic save against your class DC."
+  "description": "Requirements Your turret's array deals energy damage.\n\nYou've customized your turret to fire explosive blasts of energy. Make a ranged Strike with your turret against a target. Regardless of the result of the attack, additional energy from this shot is expelled around your turret, dealing damage to creatures in your choice of a 10-foot emanation around your turret or a 15-foot cone originating from your turret. All creatures in the area take damage equal to your turret's ranged Strike with a basic Reflex save against your class DC."
  },
  {
   "_id": "energy-neutralizer",
@@ -1669,7 +1669,7 @@
   "traits": "Archetype, Skill",
   "rarity": "Common",
   "prerequisites": "Vehicle Pilot Dedication; master in Piloting",
-  "description": "Whenever you use an action with the traversal trait, if you're piloting a hoverboard, you can substitute a Drive action in place of the Stride action. In addition, while piloting a , you can Leap, using your hoverboard's speed in place of your own, and you can roll a Piloting check in place of an Athletics check when you High Jump or Long Jump. If you critically fail and would fall Prone, you're also thrown off your hoverboard."
+  "description": "Whenever you use an action with the traversal trait, if you're piloting a hoverboard, you can substitute a Drive action in place of the Stride action. In addition, while piloting a Hoverboard, you can Leap, using your hoverboard's speed in place of your own, and you can roll a Piloting check in place of an Athletics check when you High Jump or Long Jump. If you critically fail and would fall Prone, you're also thrown off your hoverboard."
  },
  {
   "_id": "hoverbot",
@@ -2728,6 +2728,17 @@
   "description": "You restore items to pristine condition. When you succeed at a Crafting check to Repair an item, you restore additional Hit Points to that item equal to your Intelligence modifier. Additionally, you can use Crafting to Treat Wounds on constructs, substituting a Repair Toolkit for a Medkit. You can use Battle Medicine and Continual Recovery with Crafting instead of Medicine while treating constructs, but you must still meet the feats' prerequisites to qualify for these feats."
  },
  {
+  "_id": "reprogram-appearance",
+  "name": "Reprogram Appearance",
+  "level": 1,
+  "category": "Ancestry",
+  "actions": "",
+  "traits": "Exploration, Living Hologram",
+  "rarity": "Common",
+  "prerequisites": "You aren’t an aeonheart living hologram.",
+  "description": "You reprogram the appearance of your hardlight body over the course of 10 minutes. As part of this activity, you can change your size to one of the following of your choice: Small, Medium, or Large. You maintain this size and appearance until you next Reprogram Appearance."
+ },
+ {
   "_id": "restoration-protocol",
   "name": "Restoration Protocol",
   "level": 12,
@@ -2868,7 +2879,7 @@
   "traits": "Mechanic",
   "rarity": "Common",
   "prerequisites": "turret exocortex",
-  "description": "Requirements Your turret is Deployed and within 150 feet.\n\nYou overload your turret's systems, causing it to self-destruct in a volatile explosion. Your turret deals ((a quarter of your level, rounded down) + 1)d6 piercing plus ((a quarter of your level, rounded down) + 1)d6 fire damage to all creatures in a 15-foot emanation. Creatures in the area can attempt a basic Basic save against your class DC. Your turret is reduced to 0 Hit Points and automatically recalled to your custom rig.\n\nAt 8th level and every 4 levels thereafter, both the piercing damage and the fire damage increase by 1d6."
+  "description": "Requirements Your turret is Deployed and within 150 feet.\n\nYou overload your turret's systems, causing it to self-destruct in a volatile explosion. Your turret deals ((a quarter of your level, rounded down) + 1)d6 piercing plus ((a quarter of your level, rounded down) + 1)d6 fire damage to all creatures in a 15-foot emanation. Creatures in the area can attempt a basic Reflex save against your class DC. Your turret is reduced to 0 Hit Points and automatically recalled to your custom rig.\n\nAt 8th level and every 4 levels thereafter, both the piercing damage and the fire damage increase by 1d6."
  },
  {
   "_id": "sensor-mask",
@@ -2956,7 +2967,7 @@
   "traits": "Archetype",
   "rarity": "Common",
   "prerequisites": "Vehicle Pilot Dedication",
-  "description": "Requirements You're piloting a .\n\nYou use careful angling to turn your hoverboard into a makeshift shield. You can Raise a Shield and Shield Block with your hoverboard, and you're wielding your hoverboard as long as you're piloting it. Your hoverboard is a commercial-grade shield that grants a +1 circumstance bonus to AC and can be improved."
+  "description": "Requirements You're piloting a Hoverboard.\n\nYou use careful angling to turn your hoverboard into a makeshift shield. You can Raise a Shield and Shield Block with your hoverboard, and you're wielding your hoverboard as long as you're piloting it. Your hoverboard is a commercial-grade shield that grants a +1 circumstance bonus to AC and can be improved."
  },
  {
   "_id": "shroud-in-static",
@@ -3341,7 +3352,7 @@
   "traits": "Concentrate, Manipulate, Spellshape, Technomancer",
   "rarity": "Common",
   "prerequisites": "ServoShell programming language",
-  "description": "Frequency once per 10 minutes\n\nRequirements You have an overclocked tech minion.\n\nYou channel energy from your overclocked tech minion into your spell database. If your next action is to Cast a Spell, you siphon surplus magical energy to cause your overclocked minion to Stride and erupt in a burst of flames and lightning after the spell resolves. It deals (half (your level - 4), rounded down)d4 fire plus (half (your level - 4), rounded down)d4 electricity damage in a 10-foot emanation (basic Basic save against your spell DC) and is destroyed. At 12th level and every two levels thereafter, increase the fire and electricity damage you deal by 1d4."
+  "description": "Frequency once per 10 minutes\n\nRequirements You have an overclocked tech minion.\n\nYou channel energy from your overclocked tech minion into your spell database. If your next action is to Cast a Spell, you siphon surplus magical energy to cause your overclocked minion to Stride and erupt in a burst of flames and lightning after the spell resolves. It deals (half (your level - 4), rounded down)d4 fire plus (half (your level - 4), rounded down)d4 electricity damage in a 10-foot emanation (basic Reflex save against your spell DC) and is destroyed. At 12th level and every two levels thereafter, increase the fire and electricity damage you deal by 1d4."
  },
  {
   "_id": "turbocharge-lattice",
@@ -3496,5 +3507,16 @@
   "rarity": "Common",
   "prerequisites": "",
   "description": "You become trained in Computers. If you would automatically become trained in Computers (from your background or class, for example), you instead become trained in a skill of your choice. You gain the Phreaker skill feat."
+ },
+ {
+  "_id": "zoom-in-zoom-out",
+  "name": "Zoom In, Zoom Out",
+  "level": 9,
+  "category": "Ancestry",
+  "actions": "[one action]",
+  "traits": "Concentrate, Living Hologram",
+  "rarity": "Common",
+  "prerequisites": "Reprogram Appearance",
+  "description": "Frequency once per round\n\nYou swiftly change size, becoming Small, Medium, or Large. If you became smaller, you can Create a Distraction or Hide as part of this action. If you became larger, you can Demoralize as part of this action. You remain this size until you next Reprogram Appearance or Zoom In, Zoom Out."
  }
 ]

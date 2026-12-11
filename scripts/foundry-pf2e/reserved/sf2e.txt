@@ -12,6 +12,9 @@
 Drift\w*
 Swarm
 Pact Worlds
+Pact System
+# the artefact at the heart of Absalom Station (Absalom is in pf2e.txt)
+Starstone
 Triune
 Veskarium
 Golarion

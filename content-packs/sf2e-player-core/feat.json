@@ -437,7 +437,7 @@
   "traits": "Archetype",
   "rarity": "Common",
   "prerequisites": "Mystic Dedication",
-  "description": "You gain the benefits. Each time you gain a spell slot of a new rank from the mystic archetype, add a spell of the appropriate spell rank to your repertoire: a common spell of your connection's tradition, or one of your connection's granted spells."
+  "description": "You gain the Basic Spellcasting benefits. Each time you gain a spell slot of a new rank from the mystic archetype, add a spell of the appropriate spell rank to your repertoire: a common spell of your connection's tradition, or one of your connection's granted spells."
  },
  {
   "_id": "basic-mysticism",
@@ -503,7 +503,7 @@
   "traits": "Archetype",
   "rarity": "Common",
   "prerequisites": "Witchwarper Dedication",
-  "description": "You gain the benefits. Each time you gain a spell slot of a new rank from the witchwarper archetype, add a spell of the appropriate spell rank to your repertoire: a common spell of your paradox's tradition, or one of your paradox's granted spells."
+  "description": "You gain the Basic Spellcasting benefits. Each time you gain a spell slot of a new rank from the witchwarper archetype, add a spell of the appropriate spell rank to your repertoire: a common spell of your paradox's tradition, or one of your paradox's granted spells."
  },
  {
   "_id": "battle-medicine",
@@ -756,7 +756,7 @@
   "traits": "Soldier",
   "rarity": "Common",
   "prerequisites": "",
-  "description": "Requirements You're wielding an automatic or area (cone) weapon.\n\nYou fire your weapon in sustained bursts to unleash a consistent deluge of firepower that tears apart the terrain to become treacherous. Make an Area Fire or Auto-Fire attack with your weapon. Until the start of your next turn, any creature that moves through the area you attacked takes 1d4 damage of the same type as the weapon fired per square traversed, with a basic Basic save at the end of each move action it takes through the area. On a failure, a creature becomes Suppressed until the start of your next turn."
+  "description": "Requirements You're wielding an automatic or area (cone) weapon.\n\nYou fire your weapon in sustained bursts to unleash a consistent deluge of firepower that tears apart the terrain to become treacherous. Make an Area Fire or Auto-Fire attack with your weapon. Until the start of your next turn, any creature that moves through the area you attacked takes 1d4 damage of the same type as the weapon fired per square traversed, with a basic Reflex save at the end of each move action it takes through the area. On a failure, a creature becomes Suppressed until the start of your next turn."
  },
  {
   "_id": "bullet-typhoon",
@@ -1152,7 +1152,7 @@
   "traits": "Attuned, Concentrate, Solarian",
   "rarity": "Common",
   "prerequisites": "",
-  "description": "A creature that starts its turn adjacent to you takes damage of an amount and type equal to the weapon damage of your solar weapon, with a basic Basic save against your class DC. If you already have an active vortex when you use Constellation Vortex, add another weapon to the vortex instead, up to a maximum of 3 weapons at any time. Each added weapon increases the damage of the vortex by 1. You can Sustain the vortex for up to 1 minute.\n\nWhen the vortex ends, it shatters, dealing damage equal to your level, plus 1 for each weapon in the vortex, to all adjacent creatures. This damage is of the same type as your solar weapon.\n\nGraviton-Attuned Increase the damage of the vortex by 2 per weapon (including the first).\n\nPhoton-Attuned Add 1 fire damage per weapon (including the first).\n\nLevel (+3) The damage from each additional weapon increases by 2, and the extra damage from your attunement effect increases by 1."
+  "description": "A creature that starts its turn adjacent to you takes damage of an amount and type equal to the weapon damage of your solar weapon, with a basic Reflex save against your class DC. If you already have an active vortex when you use Constellation Vortex, add another weapon to the vortex instead, up to a maximum of 3 weapons at any time. Each added weapon increases the damage of the vortex by 1. You can Sustain the vortex for up to 1 minute.\n\nWhen the vortex ends, it shatters, dealing damage equal to your level, plus 1 for each weapon in the vortex, to all adjacent creatures. This damage is of the same type as your solar weapon.\n\nGraviton-Attuned Increase the damage of the vortex by 2 per weapon (including the first).\n\nPhoton-Attuned Add 1 fire damage per weapon (including the first).\n\nLevel (+3) The damage from each additional weapon increases by 2, and the extra damage from your attunement effect increases by 1."
  },
  {
   "_id": "convergent-evolution",
@@ -1262,7 +1262,7 @@
   "traits": "Barathu",
   "rarity": "Common",
   "prerequisites": "Vent Gas",
-  "description": "You can control causticity as you vent your gases. When you Vent Gas, increase the area of your emanation to 10 feet. You can choose to make the gas you vent caustic. If you do, any non-barathu creature that enters the emanation or starts its turn in the area takes 3d6 acid damage, with a basic Basic save against your class DC or spell DC, whichever is higher. On a critical failure, a creature additionally takes 1d4 persistent acid damage. At 17th level, the acid damage increases by 2d6, and the persistent acid damage increases by 1d4."
+  "description": "You can control causticity as you vent your gases. When you Vent Gas, increase the area of your emanation to 10 feet. You can choose to make the gas you vent caustic. If you do, any non-barathu creature that enters the emanation or starts its turn in the area takes 3d6 acid damage, with a basic Reflex save against your class DC or spell DC, whichever is higher. On a critical failure, a creature additionally takes 1d4 persistent acid damage. At 17th level, the acid damage increases by 2d6, and the persistent acid damage increases by 1d4."
  },
  {
   "_id": "cosmic-alignment",
@@ -1922,7 +1922,7 @@
   "traits": "Archetype",
   "rarity": "Common",
   "prerequisites": "Basic Mystic Spellcasting; master in connection skill",
-  "description": "You gain the benefits."
+  "description": "You gain the Expert Spellcasting benefits."
  },
  {
   "_id": "expert-witchwarper-spellcasting",
@@ -1933,7 +1933,7 @@
   "traits": "Archetype",
   "rarity": "Common",
   "prerequisites": "Basic Witchwarper Spellcasting; master in Arcana or Occultism, depending on paradox",
-  "description": "You gain the benefits."
+  "description": "You gain the Expert Spellcasting benefits."
  },
  {
   "_id": "explosive-deflection",
@@ -3000,7 +3000,7 @@
   "traits": "Archetype",
   "rarity": "Common",
   "prerequisites": "Expert Mystic Spellcasting; legendary in connection skill",
-  "description": "You gain the benefits."
+  "description": "You gain the Master Spellcasting benefits."
  },
  {
   "_id": "master-plan",
@@ -3033,7 +3033,7 @@
   "traits": "Archetype",
   "rarity": "Common",
   "prerequisites": "Expert Witchwarper Spellcasting; legendary in Arcana or Occultism, depending on paradox",
-  "description": "You gain the benefits."
+  "description": "You gain the Master Spellcasting benefits."
  },
  {
   "_id": "meandering-mind",
@@ -3682,7 +3682,7 @@
   "traits": "Attuned, Cycle, Flourish, Solarian",
   "rarity": "Common",
   "prerequisites": "",
-  "description": "Each creature in the area takes (1 + (half your level, rounded down))d6 fire damage with a basic Basic save against your class DC. A creature that critically fails its save additionally takes 1d8 persistent electricity damage.\n\nGraviton-Attuned A creature that fails its save is knocked Prone.\n\nPhoton-Attuned Increase the fire damage to d8s.\n\nLevel (+2) The damage increases by 1d6 (or 1d8 if you're photon-attuned)."
+  "description": "Each creature in the area takes (1 + (half your level, rounded down))d6 fire damage with a basic Reflex save against your class DC. A creature that critically fails its save additionally takes 1d8 persistent electricity damage.\n\nGraviton-Attuned A creature that fails its save is knocked Prone.\n\nPhoton-Attuned Increase the fire damage to d8s.\n\nLevel (+2) The damage increases by 1d6 (or 1d8 if you're photon-attuned)."
  },
  {
   "_id": "plated-deflection",
@@ -4540,7 +4540,7 @@
   "traits": "Attuned, Darkness, Death, Disharmony, Solarian",
   "rarity": "Common",
   "prerequisites": "",
-  "description": "Frequency once per hour\n\nRequirements You're graviton-attuned.\n\nYou call upon a shred of the unstoppable cosmic force that eventually destroys all things. You concentrate and manifest the pinpoint center of a black hole within 60 feet. This occupies a single 5-foot space. Creatures within the singularity's space take (the higher of ((2 x (half your level, rounded down)) - 4) and 10)d8 void damage with a basic Basic save against your class DC. Any creature dropped to 0 Hit Points by this effect is torn asunder and pulled into the singularity, leaving no remains. Until the end of your next turn, light can't pass through the singularity's space and all adjacent squares, shrouding it in darkness that even creatures with darkvision or greater darkvision can't see through. Any creature that starts its turn in the darkness must succeed at a basic Basic save against your class DC or become Slowed 1 for that turn.\n\nLevel (+2) Increase the damage by 2d8."
+  "description": "Frequency once per hour\n\nRequirements You're graviton-attuned.\n\nYou call upon a shred of the unstoppable cosmic force that eventually destroys all things. You concentrate and manifest the pinpoint center of a black hole within 60 feet. This occupies a single 5-foot space. Creatures within the singularity's space take (the higher of ((2 x (half your level, rounded down)) - 4) and 10)d8 void damage with a basic Reflex save against your class DC. Any creature dropped to 0 Hit Points by this effect is torn asunder and pulled into the singularity, leaving no remains. Until the end of your next turn, light can't pass through the singularity's space and all adjacent squares, shrouding it in darkness that even creatures with darkvision or greater darkvision can't see through. Any creature that starts its turn in the darkness must succeed at a basic Fortitude save against your class DC or become Slowed 1 for that turn.\n\nLevel (+2) Increase the damage by 2d8."
  },
  {
   "_id": "situational-awareness",
@@ -5552,7 +5552,7 @@
   "traits": "Witchwarper",
   "rarity": "Common",
   "prerequisites": "anomaly paradox",
-  "description": "Trigger An enemy damages you.\n\nRequirements An enemy or willing ally is in your quantum field.\n\nYour reality shifts to partly overlap with another in which someone else was injured in your stead. You gain resistance to all damage against the triggering attack equal to half your level, and one enemy or willing ally in your quantum field takes damage of the same type equal to the amount of damage prevented this way, with a basic Basic save against your class DC."
+  "description": "Trigger An enemy damages you.\n\nRequirements An enemy or willing ally is in your quantum field.\n\nYour reality shifts to partly overlap with another in which someone else was injured in your stead. You gain resistance to all damage against the triggering attack equal to half your level, and one enemy or willing ally in your quantum field takes damage of the same type equal to the amount of damage prevented this way, with a basic Fortitude save against your class DC."
  },
  {
   "_id": "waste-not",

@@ -116,13 +116,16 @@ _EFFECT_LINK = re.compile(r"Compendium\.\w+\.[\w-]*effects\.")
 
 def _uuid(match: re.Match) -> str:
     target, label = match.group(1), match.group(2)
-    if "JournalEntry" in target:
-        return ""  # a link to Foundry's own rules pages, not part of the text
     if label:
-        return label  # ordinary words that happen to be a link ("immune")
-    if _EFFECT_LINK.search(target):
-        return ""  # an effect item's name, which is Foundry's bookkeeping
-    return target.rsplit(".", 1)[-1] if "Item." in target else ""
+        # Ordinary words that happen to be a link ("immune", "your arcane school"),
+        # whatever it points at, Foundry's rules pages included.
+        return label
+    if "JournalEntry" in target or _EFFECT_LINK.search(target):
+        # A bare link to Foundry's rules pages, or an effect item's name, which
+        # is the automation's own bookkeeping: neither is part of the sentence.
+        return ""
+    # A bare link to an item or a creature reads as its name ("piloting a Hoverboard").
+    return target.rsplit(".", 1)[-1] if ("Item." in target or "Actor." in target) else ""
 
 
 # --- Foundry's formulas ------------------------------------------------------------
@@ -286,10 +289,14 @@ def _damage(match: re.Match, kind: str = "") -> str:
 def _check(match: re.Match) -> str:
     if match.group(2):
         return match.group(2)
-    params = dict(p.split(":", 1) if ":" in p else ("type", p) for p in match.group(1).split("|"))
-    kind = title(params.get("type", ""))
+    # The first bare value is the check's type ("reflex"); a bare "basic" after
+    # it is a flag, and must not replace the type.
+    parts = match.group(1).split("|")
+    params = dict(p.split(":", 1) for p in parts if ":" in p)
+    bare = [p for p in parts if ":" not in p]
+    kind = title(params.get("type") or next((p for p in bare if p != "basic"), ""))
     dc = f"DC {params['dc']} " if params.get("dc", "").isdigit() else ""
-    basic = "basic " if "basic" in match.group(1).split("|") or params.get("basic") == "true" else ""
+    basic = "basic " if "basic" in bare or params.get("basic") == "true" else ""
     return f"{dc}{basic}{kind}".strip()
 
 
@@ -326,10 +333,15 @@ def text(markup: str | None, kind: str = "") -> str:
     read as the spell's rank.
     """
     s = markup or ""
+    # A paragraph that is only a link to Foundry's rules pages ("Druid", closing a
+    # class) points at the book, and is not text: it goes, label and all.
+    s = re.sub(r"<p>\s*@UUID\[[^\]]*JournalEntry[^\]]*\](?:\{[^}]*\})?\s*</p>", "", s)
     s = re.sub(r"@UUID\[([^\]]+)\](?:\{([^}]*)\})?", _uuid, s)
     s = re.sub(r"@Damage\[((?:[^\[\]]|\[[^\]]*\])*)\](?:\{([^}]*)\})?",
                lambda m: _damage(m, kind), s)
     s = re.sub(r"@Check\[([^\]]+)\](?:\{([^}]*)\})?", _check, s)
+    # "a basic @Check[fortitude|basic] save": the text and the check both say it.
+    s = re.sub(r"\bbasic (?=basic\b)", "", s)
     s = re.sub(r"@Template\[([^\]]+)\](?:\{([^}]*)\})?", _template, s)
     s = re.sub(r"@\w+\[[^\]]*\](?:\{([^}]*)\})?", lambda m: m.group(1) or "", s)
     s = re.sub(r"\[\[/(\w+) ([^\]]*?)(?: #[^\]]*)?\]\](?:\{([^}]*)\})?", _act, s)
@@ -373,6 +385,11 @@ _STATES_RULE = re.compile(
     r"\b(?:gain\w*|bonus\w*|penalt\w+|automatically|trained|(?-i:Speed)|critical\w*|(?-i:DC)|resist\w*|"
     r"immun\w+|saving throws?|damage|debilitat\w+|must be|can't|cannot|activity|add|select|choose|\d+(?:st|nd|rd|th)-rank|\d+)\b",
     re.IGNORECASE)
+
+
+#: A prerequisite that excludes rather than requires ("You aren't a ...").
+_NEGATED = re.compile(r"\b(?:not|never|aren['’]t|isn['’]t|don['’]t|doesn['’]t|haven['’]t|hasn['’]t)\b",
+                      re.IGNORECASE)
 
 
 class Reserved:
@@ -448,10 +465,15 @@ class Reserved:
 
         A sentence that states a rule keeps its rule: only the phrase naming the
         setting goes. When that cannot be done, `RuleLost` is raised, and the
-        caller leaves the whole entry out.
+        caller leaves the whole entry out. It is raised too when sentences naming
+        the setting were dropped and what is left, outside the heightened
+        entries, is colour alone: the dropped sentences were the rule, though no
+        keyword said so ("you know which direction to travel to reach the
+        Starstone").
         """
         kept_paragraphs: list[str] = []
         skipping = False
+        dropped: tuple[str, str] | None = None
         for paragraph in body.split("\n\n"):
             if _heading(paragraph):
                 skipping = bool(self.search(paragraph))
@@ -462,8 +484,11 @@ class Reserved:
             lines = []
             for line in paragraph.split("\n"):
                 if line.startswith("- ") or " | " in line:
-                    if not self.search(line):
+                    found = self.search(line)
+                    if not found:
                         lines.append(line)
+                    elif dropped is None:
+                        dropped = (line, found.group(0))
                     continue
                 sentences = []
                 for sentence in _SENTENCE.split(line):
@@ -475,12 +500,19 @@ class Reserved:
                         if fixed is None:
                             raise RuleLost(sentence, found.group(0))
                         sentences.append(fixed)
+                    elif dropped is None:
+                        dropped = (sentence, found.group(0))
                 if sentences:
                     lines.append(" ".join(sentences))
             if any(l.strip() for l in lines):
                 kept_paragraphs.append("\n".join(lines))
         while kept_paragraphs and kept_paragraphs[-1].rstrip().endswith(":"):
             kept_paragraphs.pop()
+        # Nothing left at all is not this case: the caller stops the build on an
+        # empty description, which wants a person to look.
+        if dropped and kept_paragraphs and not any(
+                _RULE_WORDS.search(k) for k in kept_paragraphs if not k.startswith("Heightened")):
+            raise RuleLost(*dropped)
         return "\n\n".join(kept_paragraphs)
 
     def scrub_clause(self, value: str) -> str:
@@ -610,12 +642,11 @@ def traits(system: dict) -> str:
 def ancestry_rules(system: dict, res: Reserved) -> str:
     """What an ancestry gives, in words - its own text is colour only."""
     extra = system.get("additionalLanguages") or {}
+    flaws = [ATTRIBUTES[v] for slot in (system.get("flaws") or {}).values() for v in slot.get("value") or []]
     parts = [
         f"Hit Points: {system.get('hp', 0)}. Size: {SIZES.get(system.get('size'), 'Medium')}. "
         f"Speed: {system.get('speed', 25)} feet.",
-        f"Attribute boosts: {boosts(system)}."
-        + (f" Attribute flaw: {', '.join(ATTRIBUTES[v] for slot in (system.get('flaws') or {}).values() for v in slot.get('value') or [])}."
-           if system.get("flaws") else ""),
+        f"Attribute boosts: {boosts(system)}." + (f" Attribute flaw: {', '.join(flaws)}." if flaws else ""),
         "Languages: " + ", ".join(res.kept(title(l) for l in (system.get("languages") or {}).get("value") or [])) + ".",
     ]
     if extra.get("value"):
@@ -752,8 +783,12 @@ def build(source: str, system: str, book: str, cfg: dict,
         for f in feats:
             if f["name"] in left_out:
                 continue
+            # A prerequisite that rules an entry out ("You aren't an aeonheart
+            # living hologram") is not a requirement for it: Reprogram
+            # Appearance is open to every other living hologram.
             required = [p.get("value", "")
-                        for p in (f["system"].get("prerequisites") or {}).get("value") or []]
+                        for p in (f["system"].get("prerequisites") or {}).get("value") or []
+                        if not _NEGATED.search(p.get("value", ""))]
             needs = [gone for gone in left_out for value in required
                      if re.search(r"\b" + re.escape(gone) + r"\b", value, re.IGNORECASE)]
             if needs:

@@ -14,7 +14,7 @@ each other's companions, never duplicates.
 | `background.json` | 15 | Boosts, trained skills, lore and skill feat |
 | `class.json` | 2 | HP a level, key attribute, starting proficiencies, trained and additional skills, spellcasting, level 1 features - Mechanic and Technomancer |
 | `feature.json` | 41 | Class features by level, and ancestry features |
-| `feat.json` | 318 | Ancestry, class, general and skill feats, with actions, traits and prerequisites |
+| `feat.json` | 320 | Ancestry, class, general and skill feats, with actions, traits and prerequisites |
 | `spell.json` | 97 | Spells and cantrips (rank 0), with traditions, casting, range, area, defense and heightening |
 
 ## Where it comes from
@@ -44,8 +44,9 @@ Foundry's descriptions are HTML with its own inline macros. The importer turns
 them into plain paragraphs: `@Damage[6d6[fire]]` becomes "6d6 fire",
 `@Check[reflex|dc:20|basic]` becomes "DC 20 basic Reflex", an action macro becomes the
 action's name (`[[/act make-an-impression]]` reads "Make an Impression"), a roll formula
-is said in words (`floor(@actor.level/2)` reads "half your level, rounded down"), and
-links to Foundry's own rules pages and effect items are dropped.
+is said in words (`floor(@actor.level/2)` reads "half your level, rounded down"), a
+link reads as its own label or the item or creature it names, and a bare link to
+Foundry's own rules pages or effect items is dropped.
 
 ## Rules text only
 
@@ -65,7 +66,8 @@ deities, the Drift - as Reserved Material. So the pack carries rules text only:
 - A sentence that states a rule keeps its rule. Only the phrase naming the setting
   goes: an example in brackets, a "such as" tail, one of two conditions, a last item in
   a list. When the phrase scopes the rule and cannot go without changing it, the whole
-  entry is left out and listed below. A kept entry with an empty description stops the
+  entry is left out and listed below. So is an entry that loses every sentence of its
+  rule, with nothing left but colour. A kept entry with an empty description stops the
   build.
 
 Left out by name (a name matching a reserved term):
@@ -84,13 +86,6 @@ Left out because a sentence that states its rule names the setting and the rule 
 | --- | --- | --- |
 | Keeper of Traditions | feat | Verces |
 | Aeonheart Living Hologram | heritage | Azlanti |
-
-Left out by requirement - an entry that requires one left out above goes with it:
-
-| Entry | Kind | Requires |
-| --- | --- | --- |
-| Reprogram Appearance | feat | Aeonheart Living Hologram |
-| Zoom In, Zoom Out | feat | Reprogram Appearance |
 
 Some entries keep their rule and lose only a field or a phrase: the Verthani have no
 *Vercite*, and Devotional Verthani keeps its Additional Lore grant without the

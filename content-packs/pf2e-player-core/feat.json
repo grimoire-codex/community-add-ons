@@ -701,7 +701,7 @@
   "traits": "Archetype",
   "rarity": "Common",
   "prerequisites": "Bard Dedication",
-  "description": "You gain the benefits. Each time you gain a spell slot of a new rank from the bard archetype, add a common occult spell of the appropriate rank, or another appropriate occult spell you learned or discovered, to your repertoire."
+  "description": "You gain the Basic Spellcasting Feat benefits. Each time you gain a spell slot of a new rank from the bard archetype, add a common occult spell of the appropriate rank, or another appropriate occult spell you learned or discovered, to your repertoire."
  },
  {
   "_id": "basic-cleric-spellcasting",
@@ -712,7 +712,7 @@
   "traits": "Archetype",
   "rarity": "Common",
   "prerequisites": "Cleric Dedication",
-  "description": "You gain the benefits. You can prepare your deity's spells in your spell slots of the appropriate rank from the cleric archetype."
+  "description": "You gain the Basic Spellcasting Feat benefits. You can prepare your deity's spells in your spell slots of the appropriate rank from the cleric archetype."
  },
  {
   "_id": "basic-dogma",
@@ -734,7 +734,7 @@
   "traits": "Archetype",
   "rarity": "Common",
   "prerequisites": "Druid Dedication",
-  "description": "You gain the benefits."
+  "description": "You gain the Basic Spellcasting Feat benefits."
  },
  {
   "_id": "basic-hunters-trick",
@@ -811,7 +811,7 @@
   "traits": "Archetype",
   "rarity": "Common",
   "prerequisites": "Witch Dedication",
-  "description": "You gain the benefits. Each time you gain a spell slot of a new rank from the witch archetype, add two common spells of that rank to your familiar."
+  "description": "You gain the Basic Spellcasting Feat benefits. Each time you gain a spell slot of a new rank from the witch archetype, add two common spells of that rank to your familiar."
  },
  {
   "_id": "basic-witchcraft",
@@ -833,7 +833,7 @@
   "traits": "Archetype",
   "rarity": "Common",
   "prerequisites": "Wizard Dedication",
-  "description": "You gain the benefits. Each time you gain a spell slot of a new rank from the wizard archetype, add two common spells of that rank to your spellbook."
+  "description": "You gain the Basic Spellcasting Feat benefits. Each time you gain a spell slot of a new rank from the wizard archetype, add two common spells of that rank to your spellbook."
  },
  {
   "_id": "battle-cry",
@@ -2868,7 +2868,7 @@
   "traits": "Archetype",
   "rarity": "Common",
   "prerequisites": "Basic Bard Spellcasting; master in Occultism",
-  "description": "You gain the benefits."
+  "description": "You gain the Expert Spellcasting Feat benefits."
  },
  {
   "_id": "expert-cleric-spellcasting",
@@ -2879,7 +2879,7 @@
   "traits": "Archetype",
   "rarity": "Common",
   "prerequisites": "Basic Cleric Spellcasting; master in Religion",
-  "description": "You gain the benefits."
+  "description": "You gain the Expert Spellcasting Feat benefits."
  },
  {
   "_id": "expert-druid-spellcasting",
@@ -2890,7 +2890,7 @@
   "traits": "Archetype",
   "rarity": "Common",
   "prerequisites": "Basic Druid Spellcasting; master in Nature",
-  "description": "You gain the benefits."
+  "description": "You gain the Expert Spellcasting Feat benefits."
  },
  {
   "_id": "expert-longevity",
@@ -2912,7 +2912,7 @@
   "traits": "Archetype",
   "rarity": "Common",
   "prerequisites": "Basic Witch Spellcasting; master in the skill associated with your patron's tradition",
-  "description": "You gain the benefits."
+  "description": "You gain the Expert Spellcasting Feat benefits."
  },
  {
   "_id": "expert-wizard-spellcasting",
@@ -2923,7 +2923,7 @@
   "traits": "Archetype",
   "rarity": "Common",
   "prerequisites": "Basic Wizard Spellcasting; master in Arcana",
-  "description": "You gain the benefits."
+  "description": "You gain the Expert Spellcasting Feat benefits."
  },
  {
   "_id": "explosive-arrival",
@@ -4991,7 +4991,7 @@
   "traits": "Archetype",
   "rarity": "Common",
   "prerequisites": "Expert Bard Spellcasting; legendary in Occultism",
-  "description": "You gain the benefits."
+  "description": "You gain the Master Spellcasting Feat benefits."
  },
  {
   "_id": "master-cleric-spellcasting",
@@ -5002,7 +5002,7 @@
   "traits": "Archetype",
   "rarity": "Common",
   "prerequisites": "Expert Cleric Spellcasting; legendary in Religion",
-  "description": "You gain the benefits."
+  "description": "You gain the Master Spellcasting Feat benefits."
  },
  {
   "_id": "master-druid-spellcasting",
@@ -5013,7 +5013,7 @@
   "traits": "Archetype",
   "rarity": "Common",
   "prerequisites": "Expert Druid Spellcasting; legendary in Nature",
-  "description": "You gain the benefits."
+  "description": "You gain the Master Spellcasting Feat benefits."
  },
  {
   "_id": "master-monster-hunter",
@@ -5046,7 +5046,7 @@
   "traits": "Archetype",
   "rarity": "Common",
   "prerequisites": "Expert Witch Spellcasting; legendary in the skill associated with your patron's tradition",
-  "description": "You gain the benefits."
+  "description": "You gain the Master Spellcasting Feat benefits."
  },
  {
   "_id": "master-wizard-spellcasting",
@@ -5057,7 +5057,7 @@
   "traits": "Archetype",
   "rarity": "Common",
   "prerequisites": "Expert Wizard Spellcasting; legendary in Arcana",
-  "description": "You gain the benefits."
+  "description": "You gain the Master Spellcasting Feat benefits."
  },
  {
   "_id": "master-of-many-styles",

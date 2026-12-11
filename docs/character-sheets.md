@@ -718,7 +718,7 @@ server.
 | | |
 | --- | --- |
 | Fields | 4000 |
-| Computed values | 1500 |
+| Computed values | 6000 |
 | Validators | 200 |
 | Content types | 50 |
 | `list` columns / rows | 20 / 500 |
@@ -728,7 +728,7 @@ server.
 | Stylesheet | 128 KiB |
 | Whole sheet document | 2 MiB |
 
-Grimoire 1.12.0 and earlier allow only 1000 fields, a layout of 256 KiB and
-8000 elements, and a sheet document of 512 KiB, and refuse to install a sheet
-over them. A sheet that
-needs the larger caps should set `grimoire_min_version` to 1.13.0.
+Grimoire 1.12.0 and earlier allow only 1000 fields, 1500 computed values, a
+layout of 256 KiB and 8000 elements, and a sheet document of 512 KiB, and refuse
+to install a sheet over them. A sheet that needs the larger limits should set
+`grimoire_min_version` to 1.13.0.

@@ -547,7 +547,7 @@
   "traits": "Fighter, Press",
   "rarity": "Common",
   "prerequisites": "",
-  "description": "Requirements You are wielding a ranged weapon.\n\nUsing your last shot to gauge your accuracy, you can fire off a quick shot to interfere with a foe in combat. Make a Strike with a ranged weapon. If the Strike hits, the next creature other than you to attack the same target before the start of your next turn gains a +1 circumstance bonus to their roll, or a +2 circumstance bonus if your Strike was a critical hit.\n\nEffect: Assisting Shot"
+  "description": "Requirements You are wielding a ranged weapon.\n\nUsing your last shot to gauge your accuracy, you can fire off a quick shot to interfere with a foe in combat. Make a Strike with a ranged weapon. If the Strike hits, the next creature other than you to attack the same target before the start of your next turn gains a +1 circumstance bonus to their roll, or a +2 circumstance bonus if your Strike was a critical hit."
  },
  {
   "_id": "assurance",
@@ -844,7 +844,7 @@
   "traits": "General, Skill",
   "rarity": "Common",
   "prerequisites": "master in Intimidation",
-  "description": "When you roll initiative, you can yell a mighty battle cry and demoralize an observed foe as a free action. If you're legendary in Intimidation, you can use a reaction to Demoralize your foe when you critically succeed at an attack roll."
+  "description": "When you roll initiative, you can yell a mighty battle cry and Demoralize an observed foe as a free action. If you're legendary in Intimidation, you can use a reaction to Demoralize your foe when you critically succeed at an attack roll."
  },
  {
   "_id": "battle-medicine",
@@ -855,7 +855,7 @@
   "traits": "General, Healing, Manipulate, Skill",
   "rarity": "Common",
   "prerequisites": "trained in Medicine",
-  "description": "Requirements You're holding or wearing a healer's toolkit.\n\nYou can patch up wounds, even in combat. Attempt a Medicine check with the same DC as for treat-wounds and restore the corresponding amount of HP; this doesn't remove the wounded condition. As with Treat Wounds, you can attempt checks against higher DCs if you have the minimum proficiency rank. The target is then immune to your Battle Medicine for 1 day. This does not make them immune to, or otherwise count as, Treat Wounds."
+  "description": "Requirements You're holding or wearing a healer's toolkit.\n\nYou can patch up wounds, even in combat. Attempt a Medicine check with the same DC as for Treat Wounds and restore the corresponding amount of HP; this doesn't remove the wounded condition. As with Treat Wounds, you can attempt checks against higher DCs if you have the minimum proficiency rank. The target is then immune to your Battle Medicine for 1 day. This does not make them immune to, or otherwise count as, Treat Wounds."
  },
  {
   "_id": "beast-trainer",
@@ -1240,7 +1240,7 @@
   "traits": "Cleric, Concentrate, Spellshape",
   "rarity": "Common",
   "prerequisites": "harmful font or healing font",
-  "description": "The sheer force of your faith can bring a foe crashing down. If the next action you use is to cast Harm or Heal to damage one creature, the target is knocked Prone if it takes any damage from the spell. If the target critically fails its save against the spell, it also takes a –10-foot status penalty to its Speed for 1 minute.\n\nEffect: Cast Down"
+  "description": "The sheer force of your faith can bring a foe crashing down. If the next action you use is to cast Harm or Heal to damage one creature, the target is knocked Prone if it takes any damage from the spell. If the target critically fails its save against the spell, it also takes a –10-foot status penalty to its Speed for 1 minute."
  },
  {
   "_id": "castigating-weapon",
@@ -1724,7 +1724,7 @@
   "traits": "Spellshape, Witch",
   "rarity": "Common",
   "prerequisites": "",
-  "description": "Trigger An ally within 30 feet Casts a Spell.\n\nYou rhyme with your ally's incantations or echo their movements, linking your magic to empower their spell in one of two ways:\n\n- If their spell deals damage and doesn't have a duration, you grant that spell a status bonus to damage equal to its rank.\n\nEffect: Coven Spell\n\n- If their spell doesn't have a spellshape effect applied to it, apply the effects of any one spellshape feat you know to the spell. The spellshape feat must be one that can be applied to the triggering spell, and you must be able to use it (for instance, if the spellshape feat is usable only a limited number of times per day)."
+  "description": "Trigger An ally within 30 feet Casts a Spell.\n\nYou rhyme with your ally's incantations or echo their movements, linking your magic to empower their spell in one of two ways:\n\n- If their spell deals damage and doesn't have a duration, you grant that spell a status bonus to damage equal to its rank.\n\n- If their spell doesn't have a spellshape effect applied to it, apply the effects of any one spellshape feat you know to the spell. The spellshape feat must be one that can be applied to the triggering spell, and you must be able to use it (for instance, if the spellshape feat is usable only a limited number of times per day)."
  },
  {
   "_id": "craft-anything",
@@ -1801,7 +1801,7 @@
   "traits": "Concentrate, Druid, Spellshape",
   "rarity": "Common",
   "prerequisites": "",
-  "description": "If your next action is to Cast a Spell with the air or water trait, until the start of your next turn, you gain a +1 circumstance bonus to AC or a +2 circumstance bonus against ranged attacks. This effect has the air or water trait, or both, depending on the traits of the spell you cast. You also gain a +1 circumstance bonus to all saves against effects with the air trait, water trait, or both until the start of your next turn, depending on the spell's traits.\n\nEffect: Current Spell"
+  "description": "If your next action is to Cast a Spell with the air or water trait, until the start of your next turn, you gain a +1 circumstance bonus to AC or a +2 circumstance bonus against ranged attacks. This effect has the air or water trait, or both, depending on the traits of the spell you cast. You also gain a +1 circumstance bonus to all saves against effects with the air trait, water trait, or both until the start of your next turn, depending on the spell's traits."
  },
  {
   "_id": "cut-from-the-air",
@@ -1867,7 +1867,7 @@
   "traits": "Cleric",
   "rarity": "Common",
   "prerequisites": "deity with a simple or unarmed attack favored weapon; trained with your deity's favored weapon",
-  "description": "When you are wielding your deity's favored weapon, increase the damage die size of that weapon by one step."
+  "description": "When you are wielding your deity's favored weapon, increase the damage die size of that weapon by one step.\n\nIf your deity's favored weapon is an unarmed attack and its damage die is smaller than d6, instead increase its damage die size to d6."
  },
  {
   "_id": "debilitating-shot",
@@ -1911,7 +1911,7 @@
   "traits": "Cleric, Concentrate, Spellshape",
   "rarity": "Common",
   "prerequisites": "",
-  "description": "If the next action you use is to cast Harm or Heal on a single target and the target regains Hit Points from the spell, it also gains a +2 status bonus to AC and saving throws for 1 round.\n\nEffect: Defensive Recovery"
+  "description": "If the next action you use is to cast Harm or Heal on a single target and the target regains Hit Points from the spell, it also gains a +2 status bonus to AC and saving throws for 1 round."
  },
  {
   "_id": "defensive-roll",
@@ -2131,7 +2131,7 @@
   "traits": "Rogue",
   "rarity": "Common",
   "prerequisites": "scoundrel racket",
-  "description": "While a creature is Off-Guard by your Feint, it also takes a –2 circumstance penalty to Perception checks and Reflex saves.\n\nEffect: Distracting Feint"
+  "description": "While a creature is Off-Guard by your Feint, it also takes a –2 circumstance penalty to Perception checks and Reflex saves."
  },
  {
   "_id": "distracting-shadows",
@@ -2252,7 +2252,7 @@
   "traits": "Cleric, Divine",
   "rarity": "Common",
   "prerequisites": "",
-  "description": "Trigger Your ally is about to roll a saving throw against a magical ability of a creature you're adjacent to.\n\nRequirements You are wielding your deity's favored weapon.\n\nYou strive against magical threats physically and spiritually. You can Strike the adjacent creature with your deity's favored weapon. If you are holy or unholy, the Strike gains that trait. If your Strike hits, all your allies gain a +2 circumstance bonus to the triggering saving throw (or a +3 circumstance bonus on a critical hit).\n\nEffect: Divine Rebuttal"
+  "description": "Trigger Your ally is about to roll a saving throw against a magical ability of a creature you're adjacent to.\n\nRequirements You are wielding your deity's favored weapon.\n\nYou strive against magical threats physically and spiritually. You can Strike the adjacent creature with your deity's favored weapon. If you are holy or unholy, the Strike gains that trait. If your Strike hits, all your allies gain a +2 circumstance bonus to the triggering saving throw (or a +3 circumstance bonus on a critical hit)."
  },
  {
   "_id": "divine-weapon",
@@ -2472,7 +2472,7 @@
   "traits": "Dwarf",
   "rarity": "Common",
   "prerequisites": "expert in Crafting",
-  "description": "You can use your knowledge of engineering and metalwork to temporarily strengthen thick objects and structures. By spending 1 hour working on an item, you can give it a +1 circumstance bonus to its Hardness for 24 hours. If you're a master in Crafting, the bonus is +2, and if you're legendary, the bonus is +3. You can reinforce a portion of a structure, though 1 hour usually reinforces only a door, a few windows, or another section that fits within a 10-foot cube.\n\nEffect: Dwarven Reinforcement"
+  "description": "You can use your knowledge of engineering and metalwork to temporarily strengthen thick objects and structures. By spending 1 hour working on an item, you can give it a +1 circumstance bonus to its Hardness for 24 hours. If you're a master in Crafting, the bonus is +2, and if you're legendary, the bonus is +3. You can reinforce a portion of a structure, though 1 hour usually reinforces only a door, a few windows, or another section that fits within a 10-foot cube."
  },
  {
   "_id": "dwarven-weapon-familiarity",
@@ -2571,7 +2571,7 @@
   "traits": "Bard, Concentrate",
   "rarity": "Common",
   "prerequisites": "Well-Versed",
-  "description": "Trigger An ally benefiting from one of your composition spells is subject to an effect with the auditory, illusion, linguistic, sonic, or visual trait.\n\nYou tweak the properties of your composition spell to convey a bit of your defensive knowledge. All allies affected by your composition spell gain your +1 circumstance bonus from Well-Versed until the start of your next turn. Teaching your allies also bolsters your own skills; your personal circumstance bonus from Well-Versed also increases to +2 until the start of your next turn.\n\nEffect: Educate Allies"
+  "description": "Trigger An ally benefiting from one of your composition spells is subject to an effect with the auditory, illusion, linguistic, sonic, or visual trait.\n\nYou tweak the properties of your composition spell to convey a bit of your defensive knowledge. All allies affected by your composition spell gain your +1 circumstance bonus from Well-Versed until the start of your next turn. Teaching your allies also bolsters your own skills; your personal circumstance bonus from Well-Versed also increases to +2 until the start of your next turn."
  },
  {
   "_id": "effortless-concentration",
@@ -2659,7 +2659,7 @@
   "traits": "Cleric",
   "rarity": "Common",
   "prerequisites": "Emblazon Armament",
-  "description": "When you Emblazon an Armament, you can choose from the following effects instead of the effects listed in that feat. These effects have the same restrictions as the base options.\n\n- Shield When the wielder has the shield raised, they gain the shield's circumstance bonus to saving throws against magic, and they can use Shield Block against damage from their enemies' spells.\n\n- Weapon When the weapon's wielder critically hits with the weapon, they can attempt to counteract a spell on their target, using half their level, rounded up, as the counteract rank. If they attempt to do so, the emblazoned symbol immediately disappears.\n\nEffect: Emblazon Antimagic"
+  "description": "When you Emblazon an Armament, you can choose from the following effects instead of the effects listed in that feat. These effects have the same restrictions as the base options.\n\n- Shield When the wielder has the shield raised, they gain the shield's circumstance bonus to saving throws against magic, and they can use Shield Block against damage from their enemies' spells.\n\n- Weapon When the weapon's wielder critically hits with the weapon, they can attempt to counteract a spell on their target, using half their level, rounded up, as the counteract rank. If they attempt to do so, the emblazoned symbol immediately disappears."
  },
  {
   "_id": "emblazon-armament",
@@ -2670,7 +2670,7 @@
   "traits": "Cleric, Exploration",
   "rarity": "Common",
   "prerequisites": "",
-  "description": "You can spend 10 minutes emblazoning a symbol of your deity upon a weapon or shield. The symbol doesn't fade until 1 year has passed, but if you Emblazon an Armament, any symbol you previously emblazoned, and any symbol already emblazoned on that item instantly disappears.\n\nThe emblazoned item is a religious symbol of your deity in addition to its normal purpose, and it gains another benefit determined by the type of item. The benefit applies only to followers of the deity the symbol represents, but others can use the item normally.\n\n- Shield The shield gains a +1 status bonus to its Hardness. (This causes it to reduce more damage with the Shield Block reaction.)\n\n- Weapon The wielder gains a +1 status bonus to damage rolls with the weapon.\n\nEffect: Emblazon Armament"
+  "description": "You can spend 10 minutes emblazoning a symbol of your deity upon a weapon or shield. The symbol doesn't fade until 1 year has passed, but if you Emblazon an Armament, any symbol you previously emblazoned, and any symbol already emblazoned on that item instantly disappears.\n\nThe emblazoned item is a religious symbol of your deity in addition to its normal purpose, and it gains another benefit determined by the type of item. The benefit applies only to followers of the deity the symbol represents, but others can use the item normally.\n\n- Shield The shield gains a +1 status bonus to its Hardness. (This causes it to reduce more damage with the Shield Block reaction.)\n\n- Weapon The wielder gains a +1 status bonus to damage rolls with the weapon."
  },
  {
   "_id": "emblazon-energy",
@@ -2681,7 +2681,7 @@
   "traits": "Cleric",
   "rarity": "Common",
   "prerequisites": "Emblazon Armament",
-  "description": "When you Emblazon an Armament, you can choose from the following effects instead of the effects listed in that feat. These effects have the same restrictions as the base options.\n\n- Shield Choose acid, cold, electricity, fire, or sonic. The wielder gains the shield's circumstance bonus to saving throws against that damage type and can use Shield Block against damage of that type. The shield also gains resistance to that damage type equal to half your level if you have a domain spell with a trait matching that type (such as Fire Ray).\n\n- Weapon Choose acid, cold, electricity, fire, or sonic. The weapon deals an extra 1d4 damage of that type. Increase this extra damage to 1d6 if you have a domain spell with a trait matching that type (such as fire ray).\n\nEffect: Emblazon Energy"
+  "description": "When you Emblazon an Armament, you can choose from the following effects instead of the effects listed in that feat. These effects have the same restrictions as the base options.\n\n- Shield Choose acid, cold, electricity, fire, or sonic. The wielder gains the shield's circumstance bonus to saving throws against that damage type and can use Shield Block against damage of that type. The shield also gains resistance to that damage type equal to half your level if you have a domain spell with a trait matching that type (such as Fire Ray).\n\n- Weapon Choose acid, cold, electricity, fire, or sonic. The weapon deals an extra 1d4 damage of that type. Increase this extra damage to 1d6 if you have a domain spell with a trait matching that type (such as fire ray)."
  },
  {
   "_id": "emotional-push",
@@ -3066,7 +3066,7 @@
   "traits": "Ranger",
   "rarity": "Common",
   "prerequisites": "",
-  "description": "Choose aquatic, arctic, desert, forest, mountain, plains, sky, swamp, or underground as your favored terrain. When in that terrain, you can ignore the effects of non-magical difficult terrain. If you have the unimpeded journey class feature, you gain a second benefit while in your favored terrain, depending on your choice:\n\n- Aquatic You gain a swim Speed equal to your Speed. If you already had a swim Speed, you instead gain a +10-foot status bonus to your swim Speed.\n\n- Arctic You need to eat and drink only one-tenth as much as usual, you aren't affected by severe or extreme cold, and you can walk across ice and snow at full Speed without needing to Balance.\n\n- Desert You need to eat and drink only one-tenth as much as usual, you aren't affected by severe or extreme heat, and you can walk along sand at full Speed without needing to Balance.\n\n- Forest, Mountain, or Underground You gain a climb Speed equal to your Speed. If you already had a climb Speed, you instead gain a +10-foot status bonus to your climb Speed.\n\n- Plains You gain a +10-foot status bonus to your land Speed.\n\n- Sky You gain a +10-foot status bonus to your fly Speed, if you have one.\n\n- Swamp You can move across bogs at full Speed, even if they are deep enough to be greater difficult terrain or to normally require you to Swim.\n\nEffect: Favored Terrain (Gain Climb Speed)\n\nEffect: Favored Terrain (Increase Climb Speed)\n\nEffect: Favored Terrain (Gain Swim Speed)\n\nEffect: Favored Terrain (Increase Swim Speed)"
+  "description": "Choose aquatic, arctic, desert, forest, mountain, plains, sky, swamp, or underground as your favored terrain. When in that terrain, you can ignore the effects of non-magical difficult terrain. If you have the unimpeded journey class feature, you gain a second benefit while in your favored terrain, depending on your choice:\n\n- Aquatic You gain a swim Speed equal to your Speed. If you already had a swim Speed, you instead gain a +10-foot status bonus to your swim Speed.\n\n- Arctic You need to eat and drink only one-tenth as much as usual, you aren't affected by severe or extreme cold, and you can walk across ice and snow at full Speed without needing to Balance.\n\n- Desert You need to eat and drink only one-tenth as much as usual, you aren't affected by severe or extreme heat, and you can walk along sand at full Speed without needing to Balance.\n\n- Forest, Mountain, or Underground You gain a climb Speed equal to your Speed. If you already had a climb Speed, you instead gain a +10-foot status bonus to your climb Speed.\n\n- Plains You gain a +10-foot status bonus to your land Speed.\n\n- Sky You gain a +10-foot status bonus to your fly Speed, if you have one.\n\n- Swamp You can move across bogs at full Speed, even if they are deep enough to be greater difficult terrain or to normally require you to Swim."
  },
  {
   "_id": "fearsome-brute",
@@ -3231,7 +3231,7 @@
   "traits": "Druid, Healing, Vitality",
   "rarity": "Common",
   "prerequisites": "leaf order",
-  "description": "Frequency once per day\n\nYou request that nearby plants share their vitality with you to replenish your body and magic. You regain 1 Focus Point and ceil(@item.level/2)d8 healing Hit Points.\n\nYou must be in a location of at least 15 feet by 15 feet of healthy plant life, though this can be grass, lichen, seaweed, or any other form of naturally occurring flora. Using Floral Restoration on a given section of nature does not harm it, but it prevents that section of nature from giving its vitality to another use of Floral Restoration for 24 hours.\n\nAt 9th level, and every 2 levels thereafter, increase the healing by 1d8."
+  "description": "Frequency once per day\n\nYou request that nearby plants share their vitality with you to replenish your body and magic. You regain 1 Focus Point and (half its level, rounded up)d8 healing Hit Points.\n\nYou must be in a location of at least 15 feet by 15 feet of healthy plant life, though this can be grass, lichen, seaweed, or any other form of naturally occurring flora. Using Floral Restoration on a given section of nature does not harm it, but it prevents that section of nature from giving its vitality to another use of Floral Restoration for 24 hours.\n\nAt 9th level, and every 2 levels thereafter, increase the healing by 1d8."
  },
  {
   "_id": "flourish-and-ruin",
@@ -3286,7 +3286,7 @@
   "traits": "Manipulate, Spellshape, Wizard",
   "rarity": "Common",
   "prerequisites": "",
-  "description": "You perform complex manipulations to make the energy from your spells so powerful that your enemies remain vulnerable to it afterward. If your next action is to Cast a Spell that deals acid, cold, electricity, fire, or sonic damage, you can select one target that was damaged to gain weakness 5 to that damage type until the end of your next turn. If a spell deals multiple types of energy damage, choose one that the target gains weakness to. This has no effect on creatures with resistance or immunity to the energy type you choose.\n\nEffect: Forcible Energy"
+  "description": "You perform complex manipulations to make the energy from your spells so powerful that your enemies remain vulnerable to it afterward. If your next action is to Cast a Spell that deals acid, cold, electricity, fire, or sonic damage, you can select one target that was damaged to gain weakness 5 to that damage type until the end of your next turn. If a spell deals multiple types of energy damage, choose one that the target gains weakness to. This has no effect on creatures with resistance or immunity to the energy type you choose."
  },
  {
   "_id": "forest-passage",
@@ -3385,7 +3385,7 @@
   "traits": "Druid, Manipulate, Spellshape",
   "rarity": "Common",
   "prerequisites": "leaf order",
-  "description": "If your next action is to Cast a Spell with the fungus or plant trait, a garland of plants grows in a 10-foot burst in the spell's range. The plants are difficult terrain and hazardous terrain, covered in your choice of thorns or poisonous vines. Any creature that moves into one of these squares or ends its turn in one takes 2d6 damage (2)))d6 piercing damage for thorns or 2)))d6 poison for vines). A creature can take this damage only once per turn. You and your familiar are immune to this damage.\n\nThe plants last for 1 minute or until you cast another Garland Spell, whichever comes first.\n\nThe damage increases to 3d6 at 16th level and 4d6 at 20th level."
+  "description": "If your next action is to Cast a Spell with the fungus or plant trait, a garland of plants grows in a 10-foot burst in the spell's range. The plants are difficult terrain and hazardous terrain, covered in your choice of thorns or poisonous vines. Any creature that moves into one of these squares or ends its turn in one takes 2d6 damage ((ternary(gte(your level,20),4,ternary(gte(your level,16),3,2)))d6 piercing damage for thorns or (ternary(gte(your level,20),4,ternary(gte(your level,16),3,2)))d6 poison for vines). A creature can take this damage only once per turn. You and your familiar are immune to this damage.\n\nThe plants last for 1 minute or until you cast another Garland Spell, whichever comes first.\n\nThe damage increases to 3d6 at 16th level and 4d6 at 20th level."
  },
  {
   "_id": "general-training",
@@ -3462,7 +3462,7 @@
   "traits": "Goblin",
   "rarity": "Common",
   "prerequisites": "",
-  "description": "Attempt a Performance check against the Will DC of a single enemy within 30 feet. This has all the usual traits and restrictions of a Performance check to sing.\n\nYou can affect up to two targets within range if you have expert proficiency in Performance, four if you have master proficiency, and eight if you have legendary proficiency.\n\nCritical Success The target takes a –1 status penalty to Perception checks and Will saves for 1 minute.\n\nEffect: Goblin Song (Critical Success)\n\nSuccess The target takes a –1 status penalty to Perception checks and Will saves for 1 round.\n\nEffect: Goblin Song (Success)\n\nCritical Failure The target is temporarily immune to Goblin Song for 1 hour."
+  "description": "Attempt a Performance check against the Will DC of a single enemy within 30 feet. This has all the usual traits and restrictions of a Performance check to sing.\n\nYou can affect up to two targets within range if you have expert proficiency in Performance, four if you have master proficiency, and eight if you have legendary proficiency.\n\nCritical Success The target takes a –1 status penalty to Perception checks and Will saves for 1 minute.\n\nSuccess The target takes a –1 status penalty to Perception checks and Will saves for 1 round.\n\nCritical Failure The target is temporarily immune to Goblin Song for 1 hour."
  },
  {
   "_id": "goblin-weapon-familiarity",
@@ -3583,7 +3583,7 @@
   "traits": "Fighter",
   "rarity": "Common",
   "prerequisites": "",
-  "description": "Trigger An ally within your melee reach is hit by an attack, you can see the attacker, and the ally gaining a +2 circumstance bonus to AC would turn the critical hit into a hit or the hit into a miss.\n\nRequirements You are wielding a single one-handed melee weapon and hold nothing else in your hands.\n\nYou use your weapon to deflect the attack against your ally, granting a +2 circumstance bonus to their Armor Class against the triggering attack. This turns the triggering critical hit into a hit, or the triggering hit into a miss.\n\nEffect: Guardian's Deflection"
+  "description": "Trigger An ally within your melee reach is hit by an attack, you can see the attacker, and the ally gaining a +2 circumstance bonus to AC would turn the critical hit into a hit or the hit into a miss.\n\nRequirements You are wielding a single one-handed melee weapon and hold nothing else in your hands.\n\nYou use your weapon to deflect the attack against your ally, granting a +2 circumstance bonus to their Armor Class against the triggering attack. This turns the triggering critical hit into a hit, or the triggering hit into a miss."
  },
  {
   "_id": "guiding-finish",
@@ -3836,7 +3836,7 @@
   "traits": "Cleric, Concentrate, Spellshape",
   "rarity": "Common",
   "prerequisites": "healing font",
-  "description": "If the next action you use is to cast Heal targeting a single living creature and the target regains Hit Points from the spell, the target also gains three bonuses until the end of its next turn: a +5-foot status bonus to its Speed, a +1 status bonus to attack rolls, and a +1 status bonus to damage rolls. In addition, if the target is Prone, it can immediately Stand as a free action that doesn't trigger reactions.\n\nEffect: Heroic Recovery"
+  "description": "If the next action you use is to cast Heal targeting a single living creature and the target regains Hit Points from the spell, the target also gains three bonuses until the end of its next turn: a +5-foot status bonus to its Speed, a +1 status bonus to attack rolls, and a +1 status bonus to damage rolls. In addition, if the target is Prone, it can immediately Stand as a free action that doesn't trigger reactions."
  },
  {
   "_id": "hex-focus",
@@ -4067,7 +4067,7 @@
   "traits": "General, Skill",
   "rarity": "Common",
   "prerequisites": "trained in Performance",
-  "description": "You can make-an-impression skill=performance using Performance instead of Diplomacy. If you spend at least 10 minutes performing in front of an audience, you can Make an Impression targeting up to 10 members of the audience who were there for the whole performance, without taking the normal penalty. The number of targets increases to 20 for a 1-hour performance and 50 for a 2-hour performance."
+  "description": "You can Make an Impression using Performance instead of Diplomacy. If you spend at least 10 minutes performing in front of an audience, you can Make an Impression targeting up to 10 members of the audience who were there for the whole performance, without taking the normal penalty. The number of targets increases to 20 for a 1-hour performance and 50 for a 2-hour performance."
  },
  {
   "_id": "improved-dueling-riposte",
@@ -4474,7 +4474,7 @@
   "traits": "Goblin",
   "rarity": "Common",
   "prerequisites": "",
-  "description": "Make a melee Strike with a melee weapon or melee unarmed attack. This attack doesn't deal damage. On a hit, the target takes a –10-foot status penalty to its Speed (or a –15-foot status penalty on a critical hit). The penalty lasts for 1 round. This penalty applies only if the target has a land Speed and depends on legs or other targetable appendages to use its land Speed. As with all penalties to Speed, this can't reduce a creature's Speed below 5 feet.\n\nEffect: Kneecap"
+  "description": "Make a melee Strike with a melee weapon or melee unarmed attack. This attack doesn't deal damage. On a hit, the target takes a –10-foot status penalty to its Speed (or a –15-foot status penalty on a critical hit). The penalty lasts for 1 round. This penalty applies only if the target has a land Speed and depends on legs or other targetable appendages to use its land Speed. As with all penalties to Speed, this can't reduce a creature's Speed below 5 feet."
  },
  {
   "_id": "knowledge-is-power-wizard",
@@ -5134,7 +5134,7 @@
   "traits": "Rogue",
   "rarity": "Common",
   "prerequisites": "mastermind racket; Debilitating Strike",
-  "description": "Add the following debilitations to the list you can choose from when you use Debilitating Strike.\n\n- Debilitation The target can't flank or contribute to allies' flanking. Effect: Methodical Debilitations (Flanking)\n\n- Debilitation The target doesn't gain a circumstance bonus to AC from Raising a Shield, lesser cover, or standard cover; it gains a +2 circumstance bonus to AC only from greater cover or Taking Cover. Effect: Methodical Debilitations (Cover)"
+  "description": "Add the following debilitations to the list you can choose from when you use Debilitating Strike.\n\n- Debilitation The target can't flank or contribute to allies' flanking.\n\n- Debilitation The target doesn't gain a circumstance bonus to AC from Raising a Shield, lesser cover, or standard cover; it gains a +2 circumstance bonus to AC only from greater cover or Taking Cover."
  },
  {
   "_id": "miraculous-possibility",
@@ -5211,7 +5211,7 @@
   "traits": "Ranger",
   "rarity": "Common",
   "prerequisites": "",
-  "description": "As part of the action used to Hunt your Prey, you can attempt a check to Recall Knowledge about your prey. When you critically succeed at identifying your hunted prey with Recall Knowledge, you note a weakness in the creature's defenses in addition to any other benefits. You gain a +1 circumstance bonus to your next attack roll against that prey, and any ally you tell gains the same benefit. You can give bonuses from Monster Hunter only once per day against a particular creature.\n\nEffect: Monster Hunter"
+  "description": "As part of the action used to Hunt your Prey, you can attempt a check to Recall Knowledge about your prey. When you critically succeed at identifying your hunted prey with Recall Knowledge, you note a weakness in the creature's defenses in addition to any other benefits. You gain a +1 circumstance bonus to your next attack roll against that prey, and any ally you tell gains the same benefit. You can give bonuses from Monster Hunter only once per day against a particular creature."
  },
  {
   "_id": "monster-warden",
@@ -5222,7 +5222,7 @@
   "traits": "Ranger",
   "rarity": "Common",
   "prerequisites": "Monster Hunter",
-  "description": "When you grant bonuses from Monster Hunter, each creature who benefits also gains a +2 circumstance bonus either to their AC the next time the creature attacks them or to their next saving throw against an effect from that particular creature (whichever comes first.)\n\nEffect: Monster Warden"
+  "description": "When you grant bonuses from Monster Hunter, each creature who benefits also gains a +2 circumstance bonus either to their AC the next time the creature attacks them or to their next saving throw against an effect from that particular creature (whichever comes first.)"
  },
  {
   "_id": "monstrosity-shape",
@@ -5255,7 +5255,7 @@
   "traits": "Dwarf",
   "rarity": "Common",
   "prerequisites": "",
-  "description": "You gain a +1 circumstance bonus to damage with weapons and unarmed attacks against creatures with the giant, goblin, hryngar, or orc trait. If your attack would deal more than one weapon die of damage (as is common at higher levels than 1st), the bonus is equal to the number of weapon dice or unarmed attack dice.\n\nIn addition, if any creature critically succeeds at an attack against you and deals damage to you, you gain your bonus to damage against that creature for 1 minute regardless of whether it has one of the listed traits.\n\nEffect: Mountain Strategy (Critically Hit)\n\nSpecial Your GM can add appropriate creature traits to the ancestral foes list if your character is from a community that commonly fights other types of enemies."
+  "description": "You gain a +1 circumstance bonus to damage with weapons and unarmed attacks against creatures with the giant, goblin, hryngar, or orc trait. If your attack would deal more than one weapon die of damage (as is common at higher levels than 1st), the bonus is equal to the number of weapon dice or unarmed attack dice.\n\nIn addition, if any creature critically succeeds at an attack against you and deals damage to you, you gain your bonus to damage against that creature for 1 minute regardless of whether it has one of the listed traits.\n\nSpecial Your GM can add appropriate creature traits to the ancestral foes list if your character is from a community that commonly fights other types of enemies."
  },
  {
   "_id": "mountains-stoutness",
@@ -5277,7 +5277,7 @@
   "traits": "Rogue",
   "rarity": "Common",
   "prerequisites": "",
-  "description": "You make a quick attack and rob your foe in the process. Make a melee Strike against an adjacent enemy. If you hit and deal sneak attack damage, you can also attempt to steal from the target, even if the target is in combat."
+  "description": "You make a quick attack and rob your foe in the process. Make a melee Strike against an adjacent enemy. If you hit and deal sneak attack damage, you can also attempt to Steal from the target, even if the target is in combat."
  },
  {
   "_id": "multifarious-muse",
@@ -5365,7 +5365,7 @@
   "traits": "General, Skill",
   "rarity": "Common",
   "prerequisites": "trained in Nature",
-  "description": "You can apply natural cures to heal your allies. You can use Nature instead of Medicine to treat-wounds, including higher Nature proficiency letting you attempt more difficult checks. It doesn't replace Medicine for uses of the skill other than Treat Wounds or for feat prerequisites.\n\nIf you're in the wilderness, you might have easier access to fresh ingredients, allowing you to gain a +2 circumstance bonus to your check to Treat Wounds using Nature, subject to the GM's determination."
+  "description": "You can apply natural cures to heal your allies. You can use Nature instead of Medicine to Treat Wounds, including higher Nature proficiency letting you attempt more difficult checks. It doesn't replace Medicine for uses of the skill other than Treat Wounds or for feat prerequisites.\n\nIf you're in the wilderness, you might have easier access to fresh ingredients, allowing you to gain a +2 circumstance bonus to your check to Treat Wounds using Nature, subject to the GM's determination."
  },
  {
   "_id": "natural-skill",
@@ -5530,7 +5530,7 @@
   "traits": "General, Skill",
   "rarity": "Common",
   "prerequisites": "trained in Occultism",
-  "description": "When you become aware of a magical effect or see a spell being cast, you can immediately determine if it twists minds (with the mental trait), fights against fortune (with the fortune or misfortune trait), or reveals secrets (with the detection, prediction, revelation, or scrying traits). At the GM's discretion, similar effects can also fall into these categories. When you identify-magic skill=occultism or recall-knowledge skill=occultism to learn more about these effects, you can always use Occultism without penalty and gain a +2 circumstance bonus."
+  "description": "When you become aware of a magical effect or see a spell being cast, you can immediately determine if it twists minds (with the mental trait), fights against fortune (with the fortune or misfortune trait), or reveals secrets (with the detection, prediction, revelation, or scrying traits). At the GM's discretion, similar effects can also fall into these categories. When you Identify Magic or Recall Knowledge to learn more about these effects, you can always use Occultism without penalty and gain a +2 circumstance bonus."
  },
  {
   "_id": "ode-to-ouroboros",
@@ -5871,7 +5871,7 @@
   "traits": "General",
   "rarity": "Common",
   "prerequisites": "",
-  "description": "You have a pet—a Tiny animal of a type you choose, such as a cat, bird, or rodent. It has the minion trait, meaning it gains 2 actions during your turn if you use the Command an Animal action to command it; this replaces the usual effects of Command an Animal, and you don't need to attempt a Nature check. A pet can't take attack actions except to Escape or Force Open.\n\nLevel Your pet's level is equal to yours.\n\nModifiers and AC Your pet's save modifiers and AC are equal to yours before applying circumstance or status bonuses or penalties. It uses 3 + your level as its modifier for Perception, Acrobatics, and Stealth, and just your level as its modifier for other skill checks. It doesn't have or use its own attribute modifiers and can never benefit from item bonuses.\n\nHit Points Your pet has 5 Hit Points per level.\n\nSenses Your pet has low-light vision and can gain additional senses from pet abilities.\n\nSpeed Your pet has a Speed of 25 feet. You can choose to instead have an aquatic pet, which breathes in water instead of air and has the aquatic trait, no land Speed, and a swim Speed of 25 feet.\n\nPet Abilities When you gain your pet, choose two of the following abilities. If your pet is an animal that naturally has one of these abilities (for instance, an owl has a fly Speed), you must select that ability. Your pet can't be an animal that naturally has more pet abilities than the maximum. In some cases, the GM might add some familiar abilities to the pet abilities you can choose.\n\n- Amphibious It gains the amphibious trait, allowing it to breathe in both air and water, and has both a land Speed and a swim Speed, each equal to its highest land Speed or swim Speed.\n- Burrower It gains a burrow Speed of 5 feet, allowing it to dig Tiny holes.\n- Climber It gains a climb Speed of 25 feet.\n- Darkvision It gains darkvision.\n- Echolocation Your pet can use hearing as a precise sense within 20 feet.\n- Fast Movement Increase one of the pet's Speeds from 25 feet to 40 feet.\n- Flier It gains a fly Speed of 25 feet.\n- Manual Dexterity It can use up to two of its limbs as if they were hands to perform manipulate actions.\n- Scent Your pet can use scent as an imprecise sense within 30 feet\n- Tough Your pet's max HP increase by 2 per level.\n\nSpecial You can gain a new pet by retraining this feat, releasing any previous pet you have. If you later gain a familiar or other companion that uses the Pet feat, you can immediately retrain this feat."
+  "description": "You have a pet—a Tiny animal of a type you choose, such as a cat, bird, or rodent. It has the minion trait, meaning it gains 2 actions during your turn if you use the Command an Animal action to command it; this replaces the usual effects of Command an Animal, and you don't need to attempt a Nature check. A pet can't take attack actions except to Escape or Force Open.\n\nLevel Your pet's level is equal to yours.\n\nModifiers and AC Your pet's save modifiers and AC are equal to yours before applying circumstance or status bonuses or penalties. It uses 3 + your level as its modifier for Perception, Acrobatics, and Stealth, and just your level as its modifier for other skill checks. It doesn't have or use its own attribute modifiers and can never benefit from item bonuses.\n\nHit Points Your pet has 5 Hit Points per level.\n\nSenses Your pet has low-light vision and can gain additional senses from pet abilities.\n\nSpeed Your pet has a Speed of 25 feet. You can choose to instead have an aquatic pet, which breathes in water instead of air and has the aquatic trait, no land Speed, and a swim Speed of 25 feet.\n\nPet Abilities When you gain your pet, choose two of the following abilities. If your pet is an animal that naturally has one of these abilities (for instance, an owl has a fly Speed), you must select that ability. Your pet can't be an animal that naturally has more pet abilities than the maximum. In some cases, the GM might add some familiar abilities to the pet abilities you can choose.\n\n- Amphibious It gains the amphibious trait, allowing it to breathe in both air and water, and has both a land Speed and a swim Speed, each equal to its highest land Speed or swim Speed.\n\n- Burrower It gains a burrow Speed of 5 feet, allowing it to dig Tiny holes.\n\n- Climber It gains a climb Speed of 25 feet.\n\n- Darkvision It gains darkvision.\n\n- Echolocation Your pet can use hearing as a precise sense within 20 feet.\n\n- Fast Movement Increase one of the pet's Speeds from 25 feet to 40 feet.\n\n- Flier It gains a fly Speed of 25 feet.\n\n- Manual Dexterity It can use up to two of its limbs as if they were hands to perform manipulate actions.\n\n- Scent Your pet can use scent as an imprecise sense within 30 feet\n\n- Tough Your pet's max HP increase by 2 per level.\n\nSpecial You can gain a new pet by retraining this feat, releasing any previous pet you have. If you later gain a familiar or other companion that uses the Pet feat, you can immediately retrain this feat."
  },
  {
   "_id": "pickpocket",
@@ -6047,7 +6047,7 @@
   "traits": "Rogue",
   "rarity": "Common",
   "prerequisites": "thief racket; Debilitating Strike",
-  "description": "You attack with great precision. Add the following debilitations to the list you can choose from when you use Debilitating Strike.\n\n- Debilitation The target takes an additional 2d6 precision damage from your attacks. Effect: Precise Debilitations\n\n- Debilitation The target becomes Off-Guard."
+  "description": "You attack with great precision. Add the following debilitations to the list you can choose from when you use Debilitating Strike.\n\n- Debilitation The target takes an additional 2d6 precision damage from your attacks.\n\n- Debilitation The target becomes Off-Guard."
  },
  {
   "_id": "predictable",
@@ -6058,7 +6058,7 @@
   "traits": "Rogue",
   "rarity": "Common",
   "prerequisites": "",
-  "description": "By observing an opponent, you can get a sense of their next move and prepare to counter or resist it. Choose one target and attempt a Perception check to Sense Motive against the foe's Deception DC or a hard DC of the foe's level, whichever is higher.\n\nCritical Success You precisely discern the target's strategy, gaining a +2 circumstance bonus to AC against the creature until the start of your next turn and a +2 circumstance bonus to your next saving throw against the creature before the start of your next turn.\n\nSuccess You deduce the gist of the target's strategy; as critical success, except the circumstance bonus is only +1.\n\nFailure You fail to discern the target's strategy and gain no benefit.\n\nCritical Failure You misinterpret the target's strategy and take a –1 circumstance penalty to AC against the creature until the start of your next turn, and a –1 circumstance penalty to your next saving throw against the creature before the start of your next turn.\n\nEffect: Predictable!"
+  "description": "By observing an opponent, you can get a sense of their next move and prepare to counter or resist it. Choose one target and attempt a Perception check to Sense Motive against the foe's Deception DC or a hard DC of the foe's level, whichever is higher.\n\nCritical Success You precisely discern the target's strategy, gaining a +2 circumstance bonus to AC against the creature until the start of your next turn and a +2 circumstance bonus to your next saving throw against the creature before the start of your next turn.\n\nSuccess You deduce the gist of the target's strategy; as critical success, except the circumstance bonus is only +1.\n\nFailure You fail to discern the target's strategy and gain no benefit.\n\nCritical Failure You misinterpret the target's strategy and take a –1 circumstance penalty to AC against the creature until the start of your next turn, and a –1 circumstance penalty to your next saving throw against the creature before the start of your next turn."
  },
  {
   "_id": "predictive-purchase-rogue",
@@ -6377,7 +6377,7 @@
   "traits": "Druid",
   "rarity": "Common",
   "prerequisites": "",
-  "description": "Frequency once per hour\n\nYou raise a druidic monument, such as a standing stone or warding tree, from the ground, creating a powerful primal ward that blocks other types of magic. The monument appears in an unoccupied square on the ground within 30 feet, making that square difficult terrain. Choose arcane, divine, or occult; all creatures within 15 feet of the monument gain a +2 status bonus to their saving throws against effects with that trait. The monument lasts for 1 round before crumbling back into the earth or wilting away into nothingness, but you can Sustain the monument for up to 1 minute.\n\nEffect: Raise Menhir"
+  "description": "Frequency once per hour\n\nYou raise a druidic monument, such as a standing stone or warding tree, from the ground, creating a powerful primal ward that blocks other types of magic. The monument appears in an unoccupied square on the ground within 30 feet, making that square difficult terrain. Choose arcane, divine, or occult; all creatures within 15 feet of the monument gain a +2 status bonus to their saving throws against effects with that trait. The monument lasts for 1 round before crumbling back into the earth or wilting away into nothingness, but you can Sustain the monument for up to 1 minute."
  },
  {
   "_id": "raise-symbol",
@@ -6674,7 +6674,7 @@
   "traits": "Cleric",
   "rarity": "Common",
   "prerequisites": "expert in your deity's favoured weapon",
-  "description": "When you damage a creature with a Strike using your deity's favored weapon, you gain a number of temporary Hit Points equal to half your level, or equal to your level if the Strike was a critical hit. These temporary Hit Points last until the start of your next turn.\n\nEffect: Replenishment of War"
+  "description": "When you damage a creature with a Strike using your deity's favored weapon, you gain a number of temporary Hit Points equal to half your level, or equal to your level if the Strike was a critical hit. These temporary Hit Points last until the start of your next turn."
  },
  {
   "_id": "reprepare-spell",
@@ -6696,7 +6696,7 @@
   "traits": "Fighter",
   "rarity": "Common",
   "prerequisites": "bravery",
-  "description": "When you critically succeed at a Will save against a foe's ability, you gain a +1 status bonus to saves and a number of temporary Hit Points equal to half your level for 1 minute. These benefits are doubled if you critically succeed against a fear effect.\n\nEffect: Resounding Bravery"
+  "description": "When you critically succeed at a Will save against a foe's ability, you gain a +1 status bonus to saves and a number of temporary Hit Points equal to half your level for 1 minute. These benefits are doubled if you critically succeed against a fear effect."
  },
  {
   "_id": "resounding-finale",
@@ -6707,7 +6707,7 @@
   "traits": "Bard, Concentrate",
   "rarity": "Common",
   "prerequisites": "maestro muse",
-  "description": "Trigger You or an ally benefiting from your composition spell would take sonic damage.\n\nYou bring your performance to a sudden, dramatic finish, drowning out other sounds. Your composition spell ends immediately, and all allies that had been benefiting from the spell's effects gain sonic resistance against the triggering damage equal to twice the composition spell's rank.\n\nEffect: Resounding Finale"
+  "description": "Trigger You or an ally benefiting from your composition spell would take sonic damage.\n\nYou bring your performance to a sudden, dramatic finish, drowning out other sounds. Your composition spell ends immediately, and all allies that had been benefiting from the spell's effects gain sonic resistance against the triggering damage equal to twice the composition spell's rank."
  },
  {
   "_id": "restorative-channel",
@@ -6740,7 +6740,7 @@
   "traits": "Cleric",
   "rarity": "Common",
   "prerequisites": "",
-  "description": "You can cause a creature you bring back from the brink of death to thrive and continue healing. When you restore Hit Points to a dying creature or bring a dead creature back to life and restore Hit Points to it, you grant that creature fast healing 5 for 1 minute. This fast healing ends if the creature is knocked Unconscious.\n\nEffect: Resurrectionist"
+  "description": "You can cause a creature you bring back from the brink of death to thrive and continue healing. When you restore Hit Points to a dying creature or bring a dead creature back to life and restore Hit Points to it, you grant that creature fast healing 5 for 1 minute. This fast healing ends if the creature is knocked Unconscious."
  },
  {
   "_id": "revealing-stab",
@@ -6927,7 +6927,7 @@
   "traits": "Cleric, Divine",
   "rarity": "Common",
   "prerequisites": "holy or unholy trait",
-  "description": "For 1 round, that weapon gains your holy or unholy trait. It also deals an additional 2d6 spirit damage to creatures of the opposed trait. For example, if you are holy, the weapon would deal an extra 2d6 spirit damage to unholy creatures.\n\nIf you use Sanctify Armament again, any previous use of it expires.\n\nEffect: Sanctify Armament"
+  "description": "For 1 round, that weapon gains your holy or unholy trait. It also deals an additional 2d6 spirit damage to creatures of the opposed trait. For example, if you are holy, the weapon would deal an extra 2d6 spirit damage to unholy creatures.\n\nIf you use Sanctify Armament again, any previous use of it expires."
  },
  {
   "_id": "sap-life",
@@ -7037,7 +7037,7 @@
   "traits": "Ranger, Rogue",
   "rarity": "Common",
   "prerequisites": "",
-  "description": "Trigger You are about to roll a Perception, Stealth, or Survival check for initiative.\n\nYou visually or audibly warn your allies of danger, granting them each a +1 circumstance bonus to their initiative rolls, or a +2 circumstance bonus if you're using the Scout exploration activity. Depending on whether you use gestures or call out, this action gains either the visual or the auditory trait, respectively.\n\nEffect: Scout's Warning"
+  "description": "Trigger You are about to roll a Perception, Stealth, or Survival check for initiative.\n\nYou visually or audibly warn your allies of danger, granting them each a +1 circumstance bonus to their initiative rolls, or a +2 circumstance bonus if you're using the Scout exploration activity. Depending on whether you use gestures or call out, this action gains either the visual or the auditory trait, respectively."
  },
  {
   "_id": "scroll-adept",
@@ -7103,7 +7103,7 @@
   "traits": "Leshy",
   "rarity": "Common",
   "prerequisites": "",
-  "description": "You gain a seedpod ranged unarmed attack with a range increment of 30 feet that deals 1d4 bludgeoning damage. On a critical hit, a seedpod bursts, issuing forth a tangle of vegetation that imposes a –10-foot circumstance penalty on the target's Speed until the start of your next turn. Seedpods do not add critical specialization effects.\n\nEffect: Seedpod"
+  "description": "You gain a seedpod ranged unarmed attack with a range increment of 30 feet that deals 1d4 bludgeoning damage. On a critical hit, a seedpod bursts, issuing forth a tangle of vegetation that imposes a –10-foot circumstance penalty on the target's Speed until the start of your next turn. Seedpods do not add critical specialization effects."
  },
  {
   "_id": "selective-energy",
@@ -7202,7 +7202,7 @@
   "traits": "Cleric",
   "rarity": "Common",
   "prerequisites": "Premonition of Avoidance",
-  "description": "You can project your premonitions of danger to your allies. When you use Premonition of Avoidance, allies within 20 feet of you who are rolling the same saving throw against the same hazard also gain a +2 circumstance bonus to their saving throws.\n\nEffect: Shared Avoidance"
+  "description": "You can project your premonitions of danger to your allies. When you use Premonition of Avoidance, allies within 20 feet of you who are rolling the same saving throw against the same hazard also gain a +2 circumstance bonus to their saving throws."
  },
  {
   "_id": "shared-clarity",
@@ -7213,7 +7213,7 @@
   "traits": "Cleric",
   "rarity": "Common",
   "prerequisites": "Premonition of Clarity",
-  "description": "You can project your premonitions of clarity to your allies. When you use Premonition of Clarity, allies within 15 feet of you who failed the same saving throw against the same mental effect can also spend their reactions to reroll the failed saving throw with a +2 circumstance bonus.\n\nEffect: Shared Clarity"
+  "description": "You can project your premonitions of clarity to your allies. When you use Premonition of Clarity, allies within 15 feet of you who failed the same saving throw against the same mental effect can also spend their reactions to reroll the failed saving throw with a +2 circumstance bonus."
  },
  {
   "_id": "shared-prey",
@@ -7279,7 +7279,7 @@
   "traits": "Cleric",
   "rarity": "Common",
   "prerequisites": "Domain Initiate",
-  "description": "Residual energy from your domain spells bolsters your defenses. When you spend a Focus Point to cast a domain spell, you gain a +1 status bonus to your AC until the start of your next turn.\n\nEffect: Shield of Faith"
+  "description": "Residual energy from your domain spells bolsters your defenses. When you spend a Focus Point to cast a domain spell, you gain a +1 status bonus to your AC until the start of your next turn."
  },
  {
   "_id": "shielded-stride",
@@ -7301,7 +7301,7 @@
   "traits": "Rogue",
   "rarity": "Common",
   "prerequisites": "trained in Athletics",
-  "description": "Requirements Your last action was a successful Shove.\n\nYou leverage your weight to topple foes that you move. You attempt to trip the target, even if the target is no longer in your reach."
+  "description": "Requirements Your last action was a successful Shove.\n\nYou leverage your weight to topple foes that you move. You attempt to Trip the target, even if the target is no longer in your reach."
  },
  {
   "_id": "side-by-side-druid",
@@ -7433,7 +7433,7 @@
   "traits": "Fighter, Flourish",
   "rarity": "Common",
   "prerequisites": "trained in Athletics",
-  "description": "You make an attack to knock a foe off balance, then follow up immediately with a sweep to topple them. Make a melee Strike. If it hits and deals damage, you can attempt an Athletics check to trip the creature you hit. If you're wielding a two-handed melee weapon, you can ignore Trip's requirement that you have a hand free. Both attacks count toward your multiple attack penalty, but the penalty doesn't increase until after you've made both of them."
+  "description": "You make an attack to knock a foe off balance, then follow up immediately with a sweep to topple them. Make a melee Strike. If it hits and deals damage, you can attempt an Athletics check to Trip the creature you hit. If you're wielding a two-handed melee weapon, you can ignore Trip's requirement that you have a hand free. Both attacks count toward your multiple attack penalty, but the penalty doesn't increase until after you've made both of them."
  },
  {
   "_id": "sleek-reposition",
@@ -7620,7 +7620,7 @@
   "traits": "Bard",
   "rarity": "Common",
   "prerequisites": "",
-  "description": "Your muse has opened your senses to the world beyond. You gain spiritsense as an imprecise sense with a range of 60 feet. Spiritsense enables you to sense the spirits of creatures, including living creatures, most non-mindless undead, and haunts within the listed range. As with your hearing and other imprecise senses, you still need to seek to locate an Undetected creature.\n\nAs spiritsense detects spiritual essence, not physical bodies, it can detect spirits projected by spells such as Project Image or possessing otherwise soulless objects. It can't detect soulless bodies, constructs, or objects, and like most senses, it doesn't penetrate through solid objects."
+  "description": "Your muse has opened your senses to the world beyond. You gain spiritsense as an imprecise sense with a range of 60 feet. Spiritsense enables you to sense the spirits of creatures, including living creatures, most non-mindless undead, and haunts within the listed range. As with your hearing and other imprecise senses, you still need to Seek to locate an Undetected creature.\n\nAs spiritsense detects spiritual essence, not physical bodies, it can detect spirits projected by spells such as Project Image or possessing otherwise soulless objects. It can't detect soulless bodies, constructs, or objects, and like most senses, it doesn't penetrate through solid objects."
  },
  {
   "_id": "sow-spell",
@@ -7719,7 +7719,7 @@
   "traits": "Arcane, Manipulate, Wizard",
   "rarity": "Common",
   "prerequisites": "",
-  "description": "You create a glowing magic circle in a 5-foot burst within 30 feet. Creatures in the circle gain a +1 status bonus to saving throws against magic. The circle lasts until the end of your next turn, and you can Sustain it, to a maximum duration of 1 minute.\n\nEffect: Spell Protection Array"
+  "description": "You create a glowing magic circle in a 5-foot burst within 30 feet. Creatures in the circle gain a +1 status bonus to saving throws against magic. The circle lasts until the end of your next turn, and you can Sustain it, to a maximum duration of 1 minute."
  },
  {
   "_id": "spell-tinker",
@@ -7950,7 +7950,7 @@
   "traits": "General, Skill",
   "rarity": "Common",
   "prerequisites": "trained in Society",
-  "description": "You can use your Society modifier instead of your Diplomacy modifier to gather-information skill=society. In any settlement you frequent regularly, you can use the Recall Knowledge action with Society to know the same sorts of information that you could discover with Diplomacy to Gather Information. The DC is usually significantly higher, but you know the information without spending time gathering it. If you fail to recall the information, you can still subsequently attempt to Gather Information normally."
+  "description": "You can use your Society modifier instead of your Diplomacy modifier to Gather Information. In any settlement you frequent regularly, you can use the Recall Knowledge action with Society to know the same sorts of information that you could discover with Diplomacy to Gather Information. The DC is usually significantly higher, but you know the information without spending time gathering it. If you fail to recall the information, you can still subsequently attempt to Gather Information normally."
  },
  {
   "_id": "strong-arm",
@@ -8170,7 +8170,7 @@
   "traits": "Witch",
   "rarity": "Common",
   "prerequisites": "Witch's Armaments",
-  "description": "Frequency once per round\n\nYou collect your patron's magic into one of your witch armaments, causing them to shine with runes, light, or another signifier of your patron.\n\nMake an unarmed Strike with one with your witch's armaments. If you hit, you establish a sympathetic link with the target, making it easier for your patron to affect them. Until the beginning of your next turn, the target takes a –1 circumstance penalty to its saves against your hexes, or a –2 penalty if the triggering Strike was a critical hit.\n\nEffect: Sympathetic Strike"
+  "description": "Frequency once per round\n\nYou collect your patron's magic into one of your witch armaments, causing them to shine with runes, light, or another signifier of your patron.\n\nMake an unarmed Strike with one with your witch's armaments. If you hit, you establish a sympathetic link with the target, making it easier for your patron to affect them. Until the beginning of your next turn, the target takes a –1 circumstance penalty to its saves against your hexes, or a –2 penalty if the triggering Strike was a critical hit."
  },
  {
   "_id": "symphony-of-the-muse",
@@ -8203,7 +8203,7 @@
   "traits": "Rogue",
   "rarity": "Common",
   "prerequisites": "scoundrel racket; Debilitating Strike",
-  "description": "Add the following debilitations to the list you can choose from when you use Debilitating Strike.\n\n- Debilitation The target can't use reactions.\n\n- Debilitation The target can't flank or contribute to allies' flanking. Effect: Tactical Debilitations (No Flanking)"
+  "description": "Add the following debilitations to the list you can choose from when you use Debilitating Strike.\n\n- Debilitation The target can't use reactions.\n\n- Debilitation The target can't flank or contribute to allies' flanking."
  },
  {
   "_id": "tactical-entry",
@@ -8500,7 +8500,7 @@
   "traits": "Rogue",
   "rarity": "Common",
   "prerequisites": "",
-  "description": "When you successfully tumble-through, the foe whose space you passed through is Off-Guard against the next attack you make before the end of your turn."
+  "description": "When you successfully Tumble Through, the foe whose space you passed through is Off-Guard against the next attack you make before the end of your turn."
  },
  {
   "_id": "tusks-orc",
@@ -8720,7 +8720,7 @@
   "traits": "Orc",
   "rarity": "Common",
   "prerequisites": "Orc Ferocity",
-  "description": "You resist death's clutches with supernatural vigor, daring death to claim you while promising that any such attempt will surely fail. When you use Orc Ferocity, you gain temporary Hit Points equal to your level.\n\nEffect: Undying Ferocity"
+  "description": "You resist death's clutches with supernatural vigor, daring death to claim you while promising that any such attempt will surely fail. When you use Orc Ferocity, you gain temporary Hit Points equal to your level."
  },
  {
   "_id": "unfettered-halfling",
@@ -8907,7 +8907,7 @@
   "traits": "Bard",
   "rarity": "Common",
   "prerequisites": "polymath muse",
-  "description": "You can rely on the grandeur of your performances rather than ordinary social skills. You can use Performance instead of Diplomacy to make-an-impression statistic=performance and instead of Intimidation to demoralize statistic=performance. You can also use an acting Performance instead of Deception to impersonate statistic=performance.\n\nIn addition, you can use your proficiency rank in Performance to meet the prerequisites of skill feats that require a particular proficiency rank in Deception, Diplomacy, or Intimidation."
+  "description": "You can rely on the grandeur of your performances rather than ordinary social skills. You can use Performance instead of Diplomacy to Make an Impression and instead of Intimidation to Demoralize. You can also use an acting Performance instead of Deception to Impersonate.\n\nIn addition, you can use your proficiency rank in Performance to meet the prerequisites of skill feats that require a particular proficiency rank in Deception, Diplomacy, or Intimidation."
  },
  {
   "_id": "versatile-signature",
@@ -8951,7 +8951,7 @@
   "traits": "Rogue",
   "rarity": "Common",
   "prerequisites": "ruffian racket; Debilitating Strike",
-  "description": "Add the following debilitations to the list you can choose from when you use Debilitating Strike.\n\n- Debilitation The target gains weakness 5 to your choice of bludgeoning, piercing, or slashing damage. Effect: Vicious Debilitations\n\n- Debilitation The target becomes Clumsy 1."
+  "description": "Add the following debilitations to the list you can choose from when you use Debilitating Strike.\n\n- Debilitation The target gains weakness 5 to your choice of bludgeoning, piercing, or slashing damage.\n\n- Debilitation The target becomes Clumsy 1."
  },
  {
   "_id": "vicious-swing",
@@ -8973,7 +8973,7 @@
   "traits": "Auditory, Bard, Concentrate, Spellshape",
   "rarity": "Common",
   "prerequisites": "",
-  "description": "You instill magical vigor in your allies when you inspire them to attack. If your next action is to cast the Courageous Anthem composition cantrip, you and all affected allies gain temporary HP equal to 3 + your Charisma modifier that last for 1 minute.\n\nEffect: Vigorous Anthem"
+  "description": "You instill magical vigor in your allies when you inspire them to attack. If your next action is to cast the Courageous Anthem composition cantrip, you and all affected allies gain temporary HP equal to 3 + your Charisma modifier that last for 1 minute."
  },
  {
   "_id": "virtuosic-performer",
@@ -9127,7 +9127,7 @@
   "traits": "Emotion, Fear, Mental, Rogue",
   "rarity": "Common",
   "prerequisites": "trained in Intimidation",
-  "description": "You menace the target, stoking their fears and drawing their attention. Attempt an Intimidation check against the Will DC of a target within 30 feet. If you succeed, for 1 minute, that target gains a +2 status bonus to Perception checks against you, but it takes a –2 status penalty to Will saves against fear effects.\n\nEffect: Watch Your Back"
+  "description": "You menace the target, stoking their fears and drawing their attention. Attempt an Intimidation check against the Will DC of a target within 30 feet. If you succeed, for 1 minute, that target gains a +2 status bonus to Perception checks against you, but it takes a –2 status penalty to Will saves against fear effects."
  },
  {
   "_id": "watchful-halfling",

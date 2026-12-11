@@ -12,6 +12,8 @@ types itself (see [A pack's own content types](#a-packs-own-content-types)).
 | [`dnd-5e-srd-5-1`](dnd-5e-srd-5-1/) | `dnd-5e-2014` | CC BY 4.0 (SRD 5.1) | 1729 |
 | [`draw-steel-core`](draw-steel-core/) | `draw-steel` | Draw Steel Creator License | 1660 |
 | [`pf2e-player-core`](pf2e-player-core/) | `pathfinder-2e` | ORC | 1606 |
+| [`sf2e-player-core`](sf2e-player-core/) | `starfinder-2e` | ORC | 888 |
+| [`sf2e-tech-core`](sf2e-tech-core/) | `starfinder-2e` | ORC | 498 |
 
 ## How a pack reaches a table
 

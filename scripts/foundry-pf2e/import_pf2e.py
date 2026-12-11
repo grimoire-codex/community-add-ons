@@ -1,15 +1,26 @@
 #!/usr/bin/env python3
-"""Build the pf2e-player-core content pack from the Foundry VTT pf2e system.
+"""Build content packs from the Foundry VTT pf2e system, which carries the rules
+content of both Pathfinder and Starfinder.
 
     git clone --depth 1 --filter=blob:none --sparse https://github.com/foundryvtt/pf2e.git
     cd pf2e && git sparse-checkout set packs/pf2e/ancestries packs/pf2e/ancestry-features \\
         packs/pf2e/heritages packs/pf2e/backgrounds packs/pf2e/classes \\
-        packs/pf2e/class-features packs/pf2e/feats packs/pf2e/spells
+        packs/pf2e/class-features packs/pf2e/feats packs/pf2e/spells \\
+        packs/sf2e/ancestries packs/sf2e/ancestry-features packs/sf2e/heritages \\
+        packs/sf2e/backgrounds packs/sf2e/classes packs/sf2e/class-features \\
+        packs/sf2e/feats packs/sf2e/spells
+    # then, from this repository
     python3 scripts/foundry-pf2e/import_pf2e.py /path/to/pf2e
+    python3 scripts/foundry-pf2e/import_pf2e.py /path/to/pf2e --system sf2e
+    python3 scripts/foundry-pf2e/import_pf2e.py /path/to/pf2e --system sf2e --book "Starfinder Tech Core"
 
-Every Foundry item records the book it comes from and that book's licence. This
-takes **Pathfinder Player Core only**, and only items Foundry marks as ORC - the
-remastered core book, whose rules Paizo publishes under the ORC License. Other
+`--system` is `pf2e` (the default) or `sf2e`, and chooses that game's skills,
+class spell traditions, reserved-material denylist and output packs. Without
+`--book` a run builds every book of the system; with it, only that book.
+
+Every Foundry item records the book it comes from and that book's licence. Each
+pack takes **one book only**, and only items Foundry marks as ORC - Paizo's
+remastered core books, whose rules it publishes under the ORC License. Other
 books are left out even when they are ORC too, the way the Draw Steel pack
 takes only its core book.
 
@@ -19,11 +30,14 @@ what a sheet's text fields hold - and **rules text only**. Paizo licenses its
 rules under ORC but keeps its world as Reserved Material, so colour text goes:
 an ancestry's or class's description becomes a summary of what it gives, a
 background, heritage, feature or feat loses its lead-in, and any sentence,
-section or entry naming a deity, place, plane or organisation is dropped. Ids are slugs of the names, unique across the
-whole pack because a character stores a pick as the id alone.
+section or entry naming a deity, place, plane or organisation is dropped. Each
+game's terms are a data file under `reserved/`. Ids are slugs of the names, and
+one run gives every pack it writes ids from one shared namespace, so the two
+Starfinder packs never reuse each other's.
 """
 from __future__ import annotations
 
+import argparse
 import glob
 import html
 import json
@@ -31,25 +45,56 @@ import os
 import pathlib
 import re
 import sys
+from typing import NoReturn
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
-PACK = ROOT / "content-packs" / "pf2e-player-core"
-BOOK = "Pathfinder Player Core"
+
+SYSTEMS = {
+    "pf2e": {
+        "books": {"Pathfinder Player Core": "pf2e-player-core"},
+        "skills": ["Acrobatics", "Arcana", "Athletics", "Crafting", "Deception", "Diplomacy",
+                   "Intimidation", "Medicine", "Nature", "Occultism", "Performance", "Religion",
+                   "Society", "Stealth", "Survival", "Thievery"],
+        "traditions": {"Bard": "Occult", "Cleric": "Divine", "Druid": "Primal", "Wizard": "Arcane",
+                       # A witch's tradition comes from their patron, so it is chosen.
+                       "Witch": ""},
+        "tradition_fallback": "your patron's",
+        "terms": ["pf2e"],
+    },
+    "sf2e": {
+        "books": {"Starfinder Player Core": "sf2e-player-core",
+                  "Starfinder Tech Core": "sf2e-tech-core"},
+        "skills": ["Acrobatics", "Arcana", "Athletics", "Computers", "Crafting", "Deception",
+                   "Diplomacy", "Intimidation", "Medicine", "Nature", "Occultism", "Performance",
+                   "Piloting", "Religion", "Society", "Stealth", "Survival", "Thievery"],
+        # A Mystic's tradition comes from its connection and a Witchwarper's from its
+        # paradox, so both are chosen; a Technomancer's is always arcane, which
+        # Foundry's class data does not record.
+        "traditions": {"Mystic": "", "Witchwarper": "", "Technomancer": "Arcane"},
+        "tradition_fallback": "your chosen",
+        # Starfinder shares Pathfinder's planes and afterlife (the Boneyard,
+        # Heaven, Hell, the Astral Plane), so both term files apply.
+        "terms": ["pf2e", "sf2e"],
+    },
+}
 
 ATTRIBUTES = {"str": "Strength", "dex": "Dexterity", "con": "Constitution",
               "int": "Intelligence", "wis": "Wisdom", "cha": "Charisma"}
-SKILLS = ["Acrobatics", "Arcana", "Athletics", "Crafting", "Deception", "Diplomacy",
-          "Intimidation", "Medicine", "Nature", "Occultism", "Performance", "Religion",
-          "Society", "Stealth", "Survival", "Thievery"]
 SIZES = {"tiny": "Tiny", "sm": "Small", "med": "Medium", "lg": "Large", "huge": "Huge",
          "grg": "Gargantuan"}
 RANKS = ["Untrained", "Trained", "Expert", "Master", "Legendary"]
 ACTIONS = {"1": "[one action]", "2": "[two actions]", "3": "[three actions]",
            "A": "[one action]", "D": "[two actions]", "T": "[three actions]",
            "R": "[reaction]", "F": "[free action]"}
-TRADITIONS = {"Bard": "Occult", "Cleric": "Divine", "Druid": "Primal", "Wizard": "Arcane",
-              # A witch's tradition comes from their patron, so it is chosen.
-              "Witch": ""}
+
+
+# --- errors ---------------------------------------------------------------------
+
+
+def fail(message: str) -> NoReturn:
+    """One error line naming what it concerns, and a non-zero exit."""
+    print(message, file=sys.stderr)
+    raise SystemExit(1)
 
 
 def slug(text: str) -> str:
@@ -64,22 +109,178 @@ def title(text: str) -> str:
 # --- text ------------------------------------------------------------------------
 
 
+#: Foundry compendiums of effect items (a spell's "Spell Effect: X", a feat's
+#: "Effect: X"). They are the automation's own bookkeeping, not rules text.
+_EFFECT_LINK = re.compile(r"Compendium\.\w+\.[\w-]*effects\.")
+
+
 def _uuid(match: re.Match) -> str:
     target, label = match.group(1), match.group(2)
     if "JournalEntry" in target:
         return ""  # a link to Foundry's own rules pages, not part of the text
     if label:
-        return label
+        return label  # ordinary words that happen to be a link ("immune")
+    if _EFFECT_LINK.search(target):
+        return ""  # an effect item's name, which is Foundry's bookkeeping
     return target.rsplit(".", 1)[-1] if "Item." in target else ""
 
 
-def _damage(match: re.Match) -> str:
+# --- Foundry's formulas ------------------------------------------------------------
+
+_FORMULA_TOKEN = re.compile(
+    r"\s*(?:(?P<num>\d+(?:\.\d+)?)|(?P<var>@\w+\.\w+)|(?P<fn>floor|ceil|max|min)(?=\s*\()"
+    r"|(?P<dice>d\d+)|(?P<op>[-+*/(),]))")
+_SMALL_WORDS = {"a", "an", "and", "in", "of", "on", "or", "the", "to", "for", "at"}
+
+
+def _variable(name: str, kind: str = "") -> str:
+    """A Foundry formula's variable, as the words a book would use."""
+    if name == "@actor.level":
+        return "your level"
+    if name == "@item.rank" or (name == "@item.level" and kind == "spell"):
+        return "the spell's rank"
+    if name == "@item.level":
+        return "its level"
+    return name
+
+
+def _formula(expression: str, kind: str = "") -> str | None:
+    """An inline roll formula such as `floor(@actor.level/2)` in words, or None.
+
+    `(floor(@actor.level/2))d8` becomes "(half your level, rounded down)d8". Only
+    `+ - * /`, brackets, `floor`, `ceil`, `max`, `min`, numbers, `@actor.level`, `@item.level`
+    and `@item.rank` are understood; anything else is left for the caller.
+    """
+    tokens: list[tuple[str, str]] = []
+    position = 0
+    text_ = expression.strip()
+    while position < len(text_):
+        found = _FORMULA_TOKEN.match(text_, position)
+        if not found:
+            return None
+        position = found.end()
+        tokens.append((found.lastgroup, found.group(found.lastgroup)))
+    cursor = [0]
+
+    def peek() -> tuple[str, str]:
+        return tokens[cursor[0]] if cursor[0] < len(tokens) else ("end", "")
+
+    def take() -> tuple[str, str]:
+        token = peek()
+        cursor[0] += 1
+        return token
+
+    def expr():
+        node = term()
+        while peek()[1] in ("+", "-"):
+            node = (take()[1], node, term())
+        return node
+
+    def term():
+        node = factor()
+        while peek()[1] in ("*", "/"):
+            node = (take()[1], node, factor())
+        return node
+
+    def factor():
+        kind_, value = take()
+        if kind_ == "num":
+            node = ("num", value)
+        elif kind_ == "var":
+            node = ("var", value)
+        elif kind_ == "fn":
+            if take()[1] != "(":
+                raise ValueError
+            node = (value, expr())
+            if value in ("max", "min"):
+                if take()[1] != ",":
+                    raise ValueError
+                node += (expr(),)
+            if take()[1] != ")":
+                raise ValueError
+        elif value == "(":
+            node = expr()
+            if take()[1] != ")":
+                raise ValueError
+        else:
+            raise ValueError
+        if peek()[0] == "dice":
+            node = ("dice", node, take()[1])
+        return node
+
+    def atom(node) -> str:
+        words = render(node)
+        return words if node[0] in ("num", "var") else f"({words})"
+
+    def render(node) -> str:
+        head = node[0]
+        if head == "num":
+            return node[1]
+        if head == "var":
+            return _variable(node[1], kind)
+        if head == "dice":
+            return atom(node[1]) + node[2] if node[1][0] == "num" else f"({render(node[1])}){node[2]}"
+        if head in ("max", "min"):
+            return f"the {'higher' if head == 'max' else 'lower'} of {atom(node[1])} and {atom(node[2])}"
+        if head in ("floor", "ceil"):
+            way = "down" if head == "floor" else "up"
+            inner = node[1]
+            if inner[0] == "/" and inner[2] == ("num", "2"):
+                return f"half {atom(inner[1])}, rounded {way}"
+            if inner[0] == "/" and inner[2] == ("num", "4"):
+                return f"a quarter of {atom(inner[1])}, rounded {way}"
+            return f"{render(inner)}, rounded {way}"
+        symbol = {"*": "x"}.get(head, head)
+        return f"{atom(node[1])} {symbol} {atom(node[2])}"
+
+    try:
+        node = expr()
+        if cursor[0] != len(tokens):
+            return None
+        words = render(node)
+        # "(half your level, rounded up) force", not "half your level, rounded up force"
+        return f"({words})" if node[0] in ("floor", "ceil") else words
+    except (ValueError, IndexError):
+        return None
+
+
+def _damage_parts(body: str) -> list[tuple[str, str]]:
+    """`(2d6+4)[fire], 1d4[bleed]` as (amount, kinds) pairs, brackets and all."""
+    parts, position = [], 0
+    while True:
+        opening = body.find("[", position)
+        closing = body.find("]", opening)
+        if opening < 0 or closing < 0:
+            return parts
+        parts.append((body[position:opening].strip(" ,"), body[opening + 1:closing]))
+        position = closing + 1
+
+
+def _balanced_outer(amount: str) -> bool:
+    if not (amount.startswith("(") and amount.endswith(")")):
+        return False
+    depth = 0
+    for index, char in enumerate(amount):
+        depth += (char == "(") - (char == ")")
+        if depth == 0 and index < len(amount) - 1:
+            return False
+    return True
+
+
+def _damage(match: re.Match, kind: str = "") -> str:
     if match.group(2):
         return match.group(2)
     body = match.group(1).split("|")[0]
-    # `(2d6+4)[fire]`, or several joined with commas.
-    parts = re.findall(r"\(?([^\[\],]+?)\)?\[([^\]]+)\]", body)
-    return " plus ".join(f"{amount} {kinds.replace(',', ' ')}" for amount, kinds in parts) or body
+    pieces = []
+    for amount, kinds in _damage_parts(body):
+        if re.search(r"@|\b(?:floor|ceil)\b", amount):
+            # Foundry's own formula: say it in words rather than leave its syntax.
+            amount = _formula(amount, kind) or re.sub(
+                r"@\w+\.\w+", lambda m: _variable(m.group(0), kind), amount)
+        elif _balanced_outer(amount):
+            amount = amount[1:-1]
+        pieces.append(f"{amount} {kinds.replace(',', ' ')}")
+    return " plus ".join(pieces) or body
 
 
 def _check(match: re.Match) -> str:
@@ -99,16 +300,39 @@ def _template(match: re.Match) -> str:
     return f"{params.get('distance', '')}-foot {params.get('type', '')}".strip("- ")
 
 
-def text(markup: str | None) -> str:
-    """Foundry description HTML as plain paragraphs."""
+def action_name(slug_: str) -> str:
+    """Foundry's action id as the action's name: "make-an-impression" is "Make an Impression"."""
+    words = slug_.split("-")
+    return " ".join(w if i and w in _SMALL_WORDS else w[:1].upper() + w[1:]
+                    for i, w in enumerate(words))
+
+
+def _act(match: re.Match) -> str:
+    macro, body, label = match.group(1), match.group(2), match.group(3)
+    if label:
+        return label
+    # The macro's `key=value` parameters are Foundry's own syntax, not prose.
+    words = [part for part in body.split("[")[0].split() if "=" not in part]
+    if macro == "act":
+        # `/act make-an-impression` names the action by its id.
+        words = [action_name(w) if re.fullmatch(r"[a-z]+(?:-[a-z]+)*", w) else w for w in words]
+    return " ".join(words)
+
+
+def text(markup: str | None, kind: str = "") -> str:
+    """Foundry description HTML as plain paragraphs.
+
+    `kind` is the content type the text belongs to; "spell" lets `@item.level`
+    read as the spell's rank.
+    """
     s = markup or ""
     s = re.sub(r"@UUID\[([^\]]+)\](?:\{([^}]*)\})?", _uuid, s)
-    s = re.sub(r"@Damage\[((?:[^\[\]]|\[[^\]]*\])*)\](?:\{([^}]*)\})?", _damage, s)
+    s = re.sub(r"@Damage\[((?:[^\[\]]|\[[^\]]*\])*)\](?:\{([^}]*)\})?",
+               lambda m: _damage(m, kind), s)
     s = re.sub(r"@Check\[([^\]]+)\](?:\{([^}]*)\})?", _check, s)
     s = re.sub(r"@Template\[([^\]]+)\](?:\{([^}]*)\})?", _template, s)
     s = re.sub(r"@\w+\[[^\]]*\](?:\{([^}]*)\})?", lambda m: m.group(1) or "", s)
-    s = re.sub(r"\[\[/\w+ ([^\]]*?)(?: #[^\]]*)?\]\](?:\{([^}]*)\})?",
-               lambda m: m.group(2) or m.group(1).split("[")[0].strip(), s)
+    s = re.sub(r"\[\[/(\w+) ([^\]]*?)(?: #[^\]]*)?\]\](?:\{([^}]*)\})?", _act, s)
     s = re.sub(r'<span class="action-glyph">([^<]*)</span>',
                lambda m: ACTIONS.get(m.group(1).strip().upper(), m.group(1)), s)
     s = re.sub(r"<hr\s*/?>", "\n\n", s)
@@ -126,30 +350,150 @@ def text(markup: str | None) -> str:
 
 # --- rules text only ------------------------------------------------------------
 
-#: Paizo's setting: deities, places, planes and organisations. Under the ORC
-#: License these are Reserved Material - Paizo licenses the rules, not the world
-#: - so no sentence naming one is carried, and no entry named after one.
-RESERVED = re.compile(r"\b(" + "|".join([
-    # the world and its regions
-    "Golarion", "Inner Sea", "Absalom", "Varisia", "Tian Xia", "Avistan", "Garund", "Casmaron",
-    "Arcadia", "Cheliax", "Andoran", "Taldor", "Qadira", "Osirion", "Katapesh", "Numeria",
-    "Ustalav", "Geb", "Nex", "Mwangi", "Galt", "Isger", "Kyonin", "Highhelm", "Sarkoris",
-    "Worldwound", "Lastwall", "Belkzen", "Irrisen", "Mendev", "Brevoy", "Rahadoum", "Thuvia",
-    "Jalmer\\w*", "Vudra", "Alkenstar", "Nidal", "Razmir", "Druma", "Starstone",
-    # the planes
-    "First World", "Netherworld", "Boneyard", "Maelstrom", "Abaddon", "Nirvana", "Elysium",
-    "Axis", "Heaven", "Hell", "Abyss", "Shadow Plane", "Plane of \\w+", "Great Beyond",
-    # organisations and villains
-    "Pathfinder Society", "Magaambya", "Arclords", "Tar-Baphon", "Whispering Tyrant",
-    # deities
-    "Nethys", "Sarenrae", "Iomedae", "Pharasma", "Desna", "Gozreh", "Abadar", "Cayden Cailean",
-    "Erastil", "Gorum", "Irori", "Lamashtu", "Norgorber", "Rovagug", "Torag", "Urgathoa",
-    "Zon-Kuthon", "Asmodeus", "Calistria", "Shelyn", "Aroden", "Arazni", "Achaekek", "Alseta",
-    "Grandmother Spider", "Besmara", "Groetus", "Milani", "Brigh", "Kurgess", "Ketephys",
-    "Dahak", "Apsu", "Zura", "Nocticula", "Ragathiel", "Kazutal", "Tsukiyo", "Hei Feng",
-]) + r")\b")
 
-RESERVED_CLAUSE = re.compile(r"\s*,?\s*(?:or|and)\s+(?:the\s+)?" + RESERVED.pattern)
+class RuleLost(Exception):
+    """A sentence that states a rule names the setting and cannot be cleaned.
+
+    The whole entry is left out, rather than shipped without its rule.
+    """
+
+    def __init__(self, sentence: str, term: str):
+        super().__init__(sentence)
+        self.sentence, self.term = sentence, term
+
+
+#: A sentence that opens "For example" illustrates a rule; it is not one.
+_EXAMPLE = re.compile(r"^For example\b", re.IGNORECASE)
+
+#: Words that mark a sentence as stating a mechanical rule - a bonus, a
+#: proficiency, a number, an automatic outcome - rather than setting colour. A
+#: sentence naming the setting that matches is cleaned, or its entry left out;
+#: one that does not is colour and is dropped.
+_STATES_RULE = re.compile(
+    r"\b(?:gain\w*|bonus\w*|penalt\w+|automatically|trained|(?-i:Speed)|critical\w*|(?-i:DC)|resist\w*|"
+    r"immun\w+|saving throws?|damage|debilitat\w+|must be|can't|cannot|activity|add|select|choose|\d+(?:st|nd|rd|th)-rank|\d+)\b",
+    re.IGNORECASE)
+
+
+class Reserved:
+    """One game's Reserved Material: the terms its packs must not carry.
+
+    The terms are data files under `reserved/`; a game may list several (Starfinder
+    shares Pathfinder's planes and afterlife). Everything that filters text lives
+    here, so nothing reads a module-level denylist.
+    """
+
+    def __init__(self, systems: list[str]):
+        directory = pathlib.Path(__file__).with_name("reserved")
+        terms: list[str] = []
+        for system in systems:
+            lines = (directory / f"{system}.txt").read_text(encoding="utf-8").splitlines()
+            terms += [line.strip() for line in lines
+                      if line.strip() and not line.lstrip().startswith("#")]
+        self.term = "(?:" + "|".join(terms) + ")"
+        self.pattern = re.compile(r"\b(" + "|".join(terms) + r")\b")
+        self.clause = re.compile(r"\s*,?\s*(?:or|and)\s+(?:the\s+)?" + self.pattern.pattern)
+        t = r"\b" + self.term + r"\b"
+        # Ways to take only the phrase naming the setting out of a sentence that
+        # states a rule, tried in order; the sentence is kept when none remains.
+        # Each removes something illustrative or incidental. A phrase that scopes
+        # the rule ("a bonus about Verces") is never removed: that would widen it,
+        # so the entry is left out instead.
+        self._phrases = [
+            # (Abadar Lore, for example) / (including when in transit in the Drift)
+            re.compile(r"\s*\((?:[^()]*?)" + t + r"[^()]*\)"),
+            # ..., such as Oras Lore or Green Faith Lore.
+            re.compile(r",?\s+(?:such as|like|for example|including)\b[^.;]*?" + t + r"[^.;]*(?=[.;])"),
+            # "...and the Drift Lore skill." / "...or a creature allied with the Swarm," - a
+            # last item that names the setting, up to the end of the clause
+            re.compile(r"\s+(?:and|or)\s+(?:\S+\s+){0,9}?" + t + r"(?:\s+\w+){0,2}(?=[,.;]|$)"),
+            # "adamantine, aucturnite, and noqual": one item of a comma list
+            re.compile(r",\s+(?:the\s+)?(?:\w+\s+){0,2}" + t + r"(?:\s+\w+){0,2}(?=,)"),
+            # "...once per day by meditating to realign yourself with the First World;"
+            re.compile(r"\s+by\s+\w+ing\s+to\s+(?:\S+\s+){0,8}?" + t + r"(?=[;,.])"),
+            # "The time spent in the Boneyard leaves..." / "their time in the Boneyard has left..."
+            re.compile(r"(?:\s+spent)?\s+(?:in|within)\s+(?:the\s+)?" + t + r"(?=\s+(?:leaves?|has|have)\b)"),
+            # ", the original language that was suppressed by the Veskarium."
+            re.compile(r",\s+(?:the|a|an)\b[^,.;]*?" + t + r"[^,.;]*(?=[.;])"),
+            re.compile(r"\s+(?:that|which|who)\b[^,.;]*?" + t + r"[^,.;]*(?=[.;])"),
+        ]
+        # "If X has decided ..., or if the target doesn't wish to return, ..."
+        self._condition = re.compile(r"^If\b[^,.]*?" + t + r"[^,.]*?,?\s+or\s+(?:if\s+)?(?=the\b)")
+        # "You gain Azlanti as a bonus language, and you can select ..."
+        self._first_clause = re.compile(r"^[^,]*?" + t + r"[^,]*,\s+and\s+(?=you\b)", re.IGNORECASE)
+
+    def search(self, value: str) -> re.Match | None:
+        return self.pattern.search(value)
+
+    def _without_phrase(self, sentence: str) -> str | None:
+        """`sentence` with the phrase naming the setting taken out, or None if it can't be."""
+        fixed = sentence
+        if self._condition.search(fixed):
+            fixed = self._condition.sub("If ", fixed, count=1)
+        if self._first_clause.search(fixed):
+            fixed = self._first_clause.sub("", fixed, count=1)
+            fixed = fixed[:1].upper() + fixed[1:]
+        for phrase in self._phrases:
+            if not self.search(fixed):
+                break
+            fixed = phrase.sub("", fixed)
+        return None if self.search(fixed) else re.sub(r"\s+([,.;])", r"\1", fixed).strip()
+
+    def scrub(self, body: str) -> str:
+        """Drop every sentence, list item, table row or section that names the setting.
+
+        A section under a heading that names it - Avatar's forms, one per deity -
+        goes with its heading, up to the next heading, and an introduction left
+        pointing at nothing ("...listed for your deity below:") goes too.
+
+        A sentence that states a rule keeps its rule: only the phrase naming the
+        setting goes. When that cannot be done, `RuleLost` is raised, and the
+        caller leaves the whole entry out.
+        """
+        kept_paragraphs: list[str] = []
+        skipping = False
+        for paragraph in body.split("\n\n"):
+            if _heading(paragraph):
+                skipping = bool(self.search(paragraph))
+                if skipping:
+                    continue
+            elif skipping:
+                continue
+            lines = []
+            for line in paragraph.split("\n"):
+                if line.startswith("- ") or " | " in line:
+                    if not self.search(line):
+                        lines.append(line)
+                    continue
+                sentences = []
+                for sentence in _SENTENCE.split(line):
+                    found = self.search(sentence)
+                    if not found:
+                        sentences.append(sentence)
+                    elif _STATES_RULE.search(sentence) and not _EXAMPLE.search(sentence):
+                        fixed = self._without_phrase(sentence)
+                        if fixed is None:
+                            raise RuleLost(sentence, found.group(0))
+                        sentences.append(fixed)
+                if sentences:
+                    lines.append(" ".join(sentences))
+            if any(l.strip() for l in lines):
+                kept_paragraphs.append("\n".join(lines))
+        while kept_paragraphs and kept_paragraphs[-1].rstrip().endswith(":"):
+            kept_paragraphs.pop()
+        return "\n\n".join(kept_paragraphs)
+
+    def scrub_clause(self, value: str) -> str:
+        """A short field loses only the clause naming the setting, not all of it."""
+        return self.clause.sub("", value).strip()
+
+    def kept(self, names) -> list[str]:
+        """A list field (languages, lores, prerequisites) loses each member that names the setting."""
+        return [n for n in names if n and not self.search(n)]
+
+    def rules(self, markup: str, kind: str = "") -> str:
+        return self.scrub(text(markup, kind))
+
 
 #: Words that mark a sentence as a rule rather than colour. Deliberately broad:
 #: a lead-in is trimmed only while none of these appear, so a rule is never cut
@@ -168,43 +512,6 @@ _SENTENCE = re.compile(r"(?<=[.!?])\s+(?=[A-Z\[(])")
 
 def _heading(paragraph: str) -> bool:
     return len(paragraph.split()) <= 6 and not paragraph.rstrip().endswith((".", ":", ";", ","))
-
-
-def scrub(body: str) -> str:
-    """Drop every sentence, list item, table row or section that names the setting.
-
-    A section under a heading that names it - Avatar's forms, one per deity -
-    goes with its heading, up to the next heading, and an introduction left
-    pointing at nothing ("...listed for your deity below:") goes too.
-    """
-    kept_paragraphs: list[str] = []
-    skipping = False
-    for paragraph in body.split("\n\n"):
-        if _heading(paragraph):
-            skipping = bool(RESERVED.search(paragraph))
-            if skipping:
-                continue
-        elif skipping:
-            continue
-        lines = []
-        for line in paragraph.split("\n"):
-            if line.startswith("- ") or " | " in line:
-                if not RESERVED.search(line):
-                    lines.append(line)
-                continue
-            sentences = [s for s in _SENTENCE.split(line) if not RESERVED.search(s)]
-            if sentences:
-                lines.append(" ".join(sentences))
-        if any(l.strip() for l in lines):
-            kept_paragraphs.append("\n".join(lines))
-    while kept_paragraphs and kept_paragraphs[-1].rstrip().endswith(":"):
-        kept_paragraphs.pop()
-    return "\n\n".join(kept_paragraphs)
-
-
-def scrub_clause(value: str) -> str:
-    """A short field loses only the clause naming the setting, not all of it."""
-    return RESERVED_CLAUSE.sub("", value).strip()
 
 
 def without_flavour(markup: str) -> str:
@@ -239,23 +546,38 @@ def lead_trimmed(body: str, whole_paragraphs: bool = False) -> str:
 # --- sources ---------------------------------------------------------------------
 
 
-def load(source: str, directory: str) -> list[dict]:
-    """The Player Core, ORC-licensed items of one Foundry pack directory."""
+def load(source: str, system: str, book: str, directory: str,
+         res: Reserved) -> tuple[list[dict], int, list[tuple[str, str]]]:
+    """One Foundry pack directory's items that `book` published under ORC.
+
+    Returns them sorted by name, how many of the directory's items that book
+    published at all, counting the ones whose names are Reserved Material and
+    so are left out, and the names of those left out with the term each names.
+    """
     items = []
-    for path in sorted(glob.glob(os.path.join(source, "packs", "pf2e", directory, "**", "*.json"),
+    matched = 0
+    dropped: list[tuple[str, str]] = []
+    for path in sorted(glob.glob(os.path.join(source, "packs", system, directory, "**", "*.json"),
                                  recursive=True)):
-        with open(path, encoding="utf-8") as handle:
-            item = json.load(handle)
+        try:
+            with open(path, encoding="utf-8") as handle:
+                item = json.load(handle)
+        except (json.JSONDecodeError, OSError) as error:
+            fail(f"error: {path}: {error}")
         if not isinstance(item, dict) or "system" not in item:
             continue
         publication = item["system"].get("publication") or {}
+        if publication.get("title") != book or publication.get("license") != "ORC":
+            continue
+        matched += 1
         # An entry named after the setting (First World Magic) is Reserved
         # Material in its name, so it is left out whole.
-        if RESERVED.search(item["name"]):
+        named = res.search(item["name"])
+        if named:
+            dropped.append((item["name"], named.group(0)))
             continue
-        if publication.get("title") == BOOK and publication.get("license") == "ORC":
-            items.append(item)
-    return sorted(items, key=lambda i: i["name"])
+        items.append(item)
+    return sorted(items, key=lambda i: i["name"]), matched, dropped
 
 
 def item_name(uuid: str) -> str:
@@ -285,7 +607,7 @@ def traits(system: dict) -> str:
     return ", ".join(title(t) for t in (system.get("traits") or {}).get("value") or [])
 
 
-def ancestry_rules(system: dict) -> str:
+def ancestry_rules(system: dict, res: Reserved) -> str:
     """What an ancestry gives, in words - its own text is colour only."""
     extra = system.get("additionalLanguages") or {}
     parts = [
@@ -294,19 +616,19 @@ def ancestry_rules(system: dict) -> str:
         f"Attribute boosts: {boosts(system)}."
         + (f" Attribute flaw: {', '.join(ATTRIBUTES[v] for slot in (system.get('flaws') or {}).values() for v in slot.get('value') or [])}."
            if system.get("flaws") else ""),
-        "Languages: " + ", ".join(title(l) for l in (system.get("languages") or {}).get("value") or []) + ".",
+        "Languages: " + ", ".join(res.kept(title(l) for l in (system.get("languages") or {}).get("value") or [])) + ".",
     ]
     if extra.get("value"):
         parts.append("Additional languages equal to your Intelligence modifier (if it's positive), "
-                     "chosen from " + ", ".join(title(l) for l in extra["value"]) + ".")
+                     "chosen from " + ", ".join(res.kept(title(l) for l in extra["value"])) + ".")
     if (system.get("vision") or "normal") != "normal":
         parts.append(f"{title(system['vision'])}.")
     parts.append(f"Traits: {traits(system)}.")
-    body = rules(without_flavour((system.get("description") or {}).get("value")))
+    body = res.rules(without_flavour((system.get("description") or {}).get("value")))
     return "\n\n".join(parts + ([body] if body else []))
 
 
-def class_rules(name: str, system: dict) -> str:
+def class_rules(name: str, system: dict, cfg: dict) -> str:
     """A class's starting numbers and proficiencies, in words."""
     saves = system.get("savingThrows") or {}
     trained = system.get("trainedSkills") or {}
@@ -322,24 +644,54 @@ def class_rules(name: str, system: dict) -> str:
         "Class DC: Trained.",
     ]
     if system.get("spellcasting"):
-        tradition = TRADITIONS.get(name) or "your patron's"
+        tradition = cfg["traditions"].get(name) or cfg["tradition_fallback"]
         parts.append(f"Spellcasting: Trained in {tradition.lower()} spell attack modifier and spell DC.")
-    body = rules(without_flavour((system.get("description") or {}).get("value")))
+    body = cfg["reserved"].rules(without_flavour((system.get("description") or {}).get("value")))
     return "\n\n".join(parts + ([body] if body else []))
-
-
-def rules(markup: str) -> str:
-    return scrub(text(markup))
 
 
 def rarity(system: dict) -> str:
     return title((system.get("traits") or {}).get("rarity") or "common")
 
 
-def main(source: str) -> None:
+def build(source: str, system: str, book: str, cfg: dict,
+          ids: dict[str, str]) -> tuple[dict[str, list[dict]], list[tuple[str, str, str]]]:
+    """One book's content rows by kind, and what was left out as (name, kind, why).
+
+    This writes nothing. An entry is left out when its name is Reserved Material,
+    when it requires one that was, or when a sentence that states its rule names
+    the setting and cannot be cleaned (`RuleLost`). One whose description comes
+    out empty is an error: it would be a kept entry with nothing in it.
+    """
+    res: Reserved = cfg["reserved"]
     out: dict[str, list[dict]] = {k: [] for k in (
         "ancestry", "heritage", "background", "class", "feature", "feat", "spell")}
-    ids: dict[str, str] = {}
+    matched = 0
+    omitted: list[tuple[str, str, str]] = []
+    # The names left out so far; the feats pass below also adds the names of
+    # feats that require one of them.
+    left_out: set[str] = set()
+
+    def load_all(directory: str, kind: str) -> list[dict]:
+        nonlocal matched
+        items, count, dropped = load(source, system, book, directory, res)
+        matched += count
+        for name, term in dropped:
+            left_out.add(name)
+            omitted.append((name, kind, f"named {term}"))
+        return items
+
+    def describe(name: str, kind: str, make) -> str | None:
+        """An entry's description, or None when it must be left out; an empty one is an error."""
+        try:
+            body = make()
+        except RuleLost as lost:
+            left_out.add(name)
+            omitted.append((name, kind, f"rule names {lost.term}"))
+            return None
+        if not body.strip():
+            fail(f'error: {kind} "{name}": the description is empty once the setting is removed')
+        return body
 
     def claim(name: str, kind: str) -> str:
         # First come keeps the plain slug; a later type with the same name -
@@ -352,8 +704,67 @@ def main(source: str) -> None:
 
     by_name: dict[tuple[str, str], str] = {}
 
-    # Feats first, so a feat keeps the plain id that backgrounds point at.
-    for f in load(source, "feats"):
+    # Load every directory before any output: the chain check below matches
+    # requirements against the entries left out of every kind, not only the
+    # feats - a feat can require a class feature or a heritage just as it can
+    # a feat.
+    feats = load_all("feats", "feat")
+    classes = load_all("classes", "class")
+    class_features = load_all("class-features", "feature")
+    ancestry_features = load_all("ancestry-features", "feature")
+    spells = load_all("spells", "spell")
+    ancestries = load_all("ancestries", "ancestry")
+    heritages = load_all("heritages", "heritage")
+    backgrounds = load_all("backgrounds", "background")
+
+    # Every description is written before any entry is placed, so an entry left
+    # out for its rule is known before the chain check and the id claims.
+    feat_text = {f["name"]: describe(f["name"], "feat", lambda f=f: lead_trimmed(
+        res.rules(f["system"]["description"]["value"]))) for f in feats if f["name"] not in left_out}
+    feature_text = {("class", f["name"]): describe(f["name"], "feature", lambda f=f: lead_trimmed(
+        res.rules(f["system"]["description"]["value"]), whole_paragraphs=True))
+        for f in class_features if f["name"] not in left_out}
+    feature_text.update({("ancestry", f["name"]): describe(f["name"], "feature", lambda f=f: res.rules(
+        f["system"]["description"]["value"])) for f in ancestry_features if f["name"] not in left_out})
+    spell_text = {f["name"]: describe(f["name"], "spell", lambda f=f: res.rules(
+        f["system"]["description"]["value"], "spell")) for f in spells if f["name"] not in left_out}
+    heritage_text = {f["name"]: describe(f["name"], "heritage", lambda f=f: lead_trimmed(
+        res.rules(f["system"]["description"]["value"]), whole_paragraphs=True))
+        for f in heritages if f["name"] not in left_out}
+    background_text = {f["name"]: describe(f["name"], "background", lambda f=f: from_first_rule(
+        res.rules(f["system"]["description"]["value"]), "attribute boost"))
+        for f in backgrounds if f["name"] not in left_out}
+    ancestry_text = {f["name"]: describe(f["name"], "ancestry", lambda f=f: ancestry_rules(f["system"], res))
+                     for f in ancestries if f["name"] not in left_out}
+    class_text = {f["name"]: describe(f["name"], "class", lambda f=f: class_rules(f["name"], f["system"], cfg))
+                  for f in classes if f["name"] not in left_out}
+
+    # A feat that requires an entry left out goes with it, so a whole
+    # archetype leaves when its dedication's name is Reserved Material: the
+    # Starfinder Field Agent feats all require the dedication, and Veteran
+    # Trap Finder requires one of those. Scrub Psyche requires the Gap
+    # Influenced paradox, which Foundry writes in lower case, so the match
+    # ignores case. Each pass adds the next link of the chain, until no
+    # requirement names anything left out.
+    changed = True
+    while changed:
+        changed = False
+        for f in feats:
+            if f["name"] in left_out:
+                continue
+            required = [p.get("value", "")
+                        for p in (f["system"].get("prerequisites") or {}).get("value") or []]
+            needs = [gone for gone in left_out for value in required
+                     if re.search(r"\b" + re.escape(gone) + r"\b", value, re.IGNORECASE)]
+            if needs:
+                left_out.add(f["name"])
+                omitted.append((f["name"], "feat", f"requires {needs[0]}"))
+                changed = True
+    # Feats come first in the output, so a feat keeps the plain id that
+    # backgrounds point at.
+    for f in feats:
+        if f["name"] in left_out:
+            continue
         s = f["system"]
         entry_id = claim(f["name"], "feat")
         by_name[("feat", f["name"])] = entry_id
@@ -361,12 +772,13 @@ def main(source: str) -> None:
             "_id": entry_id, "name": f["name"], "level": (s.get("level") or {}).get("value", 1),
             "category": title(s.get("category", "")), "actions": actions(s), "traits": traits(s),
             "rarity": rarity(s),
-            "prerequisites": scrub_clause("; ".join(p.get("value", "") for p in (s.get("prerequisites") or {}).get("value") or [])),
-            "description": lead_trimmed(rules(s["description"]["value"]))})
+            "prerequisites": "; ".join(res.kept(res.scrub_clause(p.get("value", "")) for p in (s.get("prerequisites") or {}).get("value") or [])),
+            "description": feat_text[f["name"]]})
 
-    classes = load(source, "classes")
     class_names = {c["name"].lower(): c["name"] for c in classes}
-    for f in load(source, "class-features"):
+    for f in class_features:
+        if f["name"] in left_out:
+            continue
         s = f["system"]
         entry_id = claim(f["name"], "feature")
         by_name[("feature", f["name"])] = entry_id
@@ -374,17 +786,21 @@ def main(source: str) -> None:
         out["feature"].append({
             "_id": entry_id, "name": f["name"], "origin": ", ".join(owners),
             "level": (s.get("level") or {}).get("value", 1), "actions": actions(s),
-            "traits": traits(s),
-            "description": lead_trimmed(rules(s["description"]["value"]), whole_paragraphs=True)})
-    for f in load(source, "ancestry-features"):
+            "traits": traits(s), "description": feature_text[("class", f["name"])]})
+    for f in ancestry_features:
+        if f["name"] in left_out:
+            continue
         s = f["system"]
         entry_id = claim(f["name"], "feature")
         by_name[("feature", f["name"])] = entry_id
         out["feature"].append({
             "_id": entry_id, "name": f["name"], "origin": "Ancestry", "level": 0,
-            "actions": actions(s), "traits": traits(s), "description": rules(s["description"]["value"])})
+            "actions": actions(s), "traits": traits(s),
+            "description": feature_text[("ancestry", f["name"])]})
 
-    for sp in load(source, "spells"):
+    for sp in spells:
+        if sp["name"] in left_out:
+            continue
         s = sp["system"]
         kinds = (s.get("traits") or {}).get("value") or []
         area = s.get("area") or {}
@@ -406,9 +822,11 @@ def main(source: str) -> None:
             "defense": (("basic " if save.get("basic") else "") + title(save.get("statistic", ""))).strip()
             if save else ("AC" if defense and defense.get("passive") else ""),
             "duration": ("sustained up to " if duration.get("sustained") else "") + (duration.get("value") or ""),
-            "description": rules(s["description"]["value"])})
+            "description": spell_text[sp["name"]]})
 
-    for a in load(source, "ancestries"):
+    for a in ancestries:
+        if a["name"] in left_out:
+            continue
         s = a["system"]
         features = [i["name"] for i in (s.get("items") or {}).values()
                     if ("feature", i["name"]) in by_name]
@@ -417,22 +835,25 @@ def main(source: str) -> None:
             "_id": claim(a["name"], "ancestry"), "name": a["name"], "hp": s.get("hp", 0),
             "size": SIZES.get(s.get("size"), "Medium"), "speed": s.get("speed", 25),
             "boosts": boosts(s), "flaws": ", ".join(flaws), "rarity": rarity(s),
-            "languages": ", ".join(title(l) for l in (s.get("languages") or {}).get("value") or []),
+            "languages": ", ".join(res.kept(title(l) for l in (s.get("languages") or {}).get("value") or [])),
             "vision": title(s.get("vision") or "normal"),
             "feature_ids": ", ".join(by_name[("feature", n)] for n in features),
             "feature_names": ", ".join(n.replace(",", "") for n in features),
-            "description": ancestry_rules(s)})
+            "description": ancestry_text[a["name"]]})
 
-    for h in load(source, "heritages"):
+    for h in heritages:
+        if h["name"] in left_out:
+            continue
         s = h["system"]
         out["heritage"].append({
             "_id": claim(h["name"], "heritage"), "name": h["name"],
             # A versatile heritage (Changeling, Nephilim) belongs to no one ancestry.
             "ancestry": ((s.get("ancestry") or {}).get("name") or "Versatile"),
-            "rarity": rarity(s), "traits": traits(s),
-            "description": lead_trimmed(rules(s["description"]["value"]), whole_paragraphs=True)})
+            "rarity": rarity(s), "traits": traits(s), "description": heritage_text[h["name"]]})
 
-    for b in load(source, "backgrounds"):
+    for b in backgrounds:
+        if b["name"] in left_out:
+            continue
         s = b["system"]
         automation = s.get("rules") or []
         feats = [item_name(i["uuid"]) for i in (s.get("items") or {}).values()]
@@ -447,23 +868,25 @@ def main(source: str) -> None:
             feat = " or ".join(conditional)
         either = [title(ch["value"]) for r in automation if r.get("key") == "ChoiceSet"
                   and isinstance(r.get("choices"), list)
-                  for ch in r["choices"] if title(ch.get("value", "")) in SKILLS]
+                  for ch in r["choices"] if title(ch.get("value", "")) in cfg["skills"]]
         trained = s.get("trainedSkills") or {}
         out["background"].append({
             "_id": claim(b["name"], "background"), "name": b["name"], "boosts": boosts(s),
-            "skills": [title(v) for v in trained.get("value") or [] if title(v) in SKILLS],
+            "skills": [title(v) for v in trained.get("value") or [] if title(v) in cfg["skills"]],
             "either_skills": either,
-            "lore": ", ".join(trained.get("lore") or []), "feat": feat,
+            "lore": ", ".join(res.kept(trained.get("lore") or [])), "feat": feat,
             "feat_id": by_name.get(("feat", feat), ""), "rarity": rarity(s),
-            "description": from_first_rule(rules(s["description"]["value"]), "attribute boost")})
+            "description": background_text[b["name"]]})
 
     for c in classes:
+        if c["name"] in left_out:
+            continue
         s = c["system"]
         first = [i["name"] for i in sorted((s.get("items") or {}).values(), key=lambda i: i["name"])
                  if i["level"] == 1 and ("feature", i["name"]) in by_name]
         either = [title(ch["value"]) for r in s.get("rules") or [] if r.get("key") == "ChoiceSet"
                   and isinstance(r.get("choices"), list)
-                  for ch in r["choices"] if title(ch.get("value", "")) in SKILLS]
+                  for ch in r["choices"] if title(ch.get("value", "")) in cfg["skills"]]
         saves = s.get("savingThrows") or {}
         defenses = s.get("defenses") or {}
         trained = s.get("trainedSkills") or {}
@@ -480,21 +903,61 @@ def main(source: str) -> None:
                                for k in ("unarmored", "light", "medium", "heavy") if defenses.get(k)),
             "weapons": ", ".join(f"{RANKS[r]} in {k} " + ("attacks" if k == "unarmed" else "weapons")
                                  for k, r in (s.get("attacks") or {}).items() if isinstance(r, int) and r),
-            "trained_skills": [title(v) for v in trained.get("value") or [] if title(v) in SKILLS],
+            "trained_skills": [title(v) for v in trained.get("value") or [] if title(v) in cfg["skills"]],
             "either_skills": either,
             "additional_skills": trained.get("additional", 0),
-            "skill_options": SKILLS,
-            "tradition": TRADITIONS.get(c["name"], "") if s.get("spellcasting") else "",
+            "skill_options": cfg["skills"],
+            "tradition": cfg["traditions"].get(c["name"], "") if s.get("spellcasting") else "",
             "spellcaster": bool(s.get("spellcasting")),
             "feature_ids": ", ".join(by_name[("feature", n)] for n in first),
             "feature_names": ", ".join(n.replace(",", "") for n in first),
-            "description": class_rules(c["name"], s)})
+            "description": class_text[c["name"]]})
 
-    PACK.mkdir(parents=True, exist_ok=True)
-    for kind, rows in out.items():
-        (PACK / f"{kind}.json").write_text(json.dumps(rows, indent=1, ensure_ascii=False) + "\n")
-        print(f"{kind:11} {len(rows)}")
+    if not matched:
+        fail(f'error: book "{book}": no ORC items found in {os.path.join(source, "packs", system)}')
+    return out, omitted
+
+
+def run(argv: list[str]) -> None:
+    parser = argparse.ArgumentParser(
+        description="Build content packs from a sparse checkout of foundryvtt/pf2e.")
+    parser.add_argument("source", nargs="?", default=".", help="path to that checkout")
+    parser.add_argument("--system", choices=sorted(SYSTEMS), default="pf2e",
+                        help="which game's content to build")
+    parser.add_argument("--book", help="build one book of that system instead of all of them")
+    args = parser.parse_args(argv)
+    # The denylist travels with the system's config, so every filter gets it
+    # from `cfg` and nothing reads a module-level copy.
+    cfg = {**SYSTEMS[args.system], "reserved": Reserved(SYSTEMS[args.system]["terms"])}
+
+    books = cfg["books"]
+    if args.book is not None:
+        if args.book not in books:
+            fail(f'error: book "{args.book}": {args.system} has no such book; '
+                 "choose from " + ", ".join(books))
+        books = {args.book: books[args.book]}
+
+    packs_dir = os.path.join(args.source, "packs", args.system)
+    if not os.path.isdir(packs_dir):
+        fail(f"error: {packs_dir}: not found (sparse-checkout packs/{args.system}/...?)")
+
+    # One id namespace for the whole run, since a sheet installs a system's packs
+    # together, and every book is built before any pack is written.
+    ids: dict[str, str] = {}
+    built = [(pack_id, build(args.source, args.system, book, cfg, ids))
+             for book, pack_id in books.items()]
+    packs = [(pack_id, rows) for pack_id, (rows, _) in built]
+    for pack_id, (_, omitted) in built:
+        for name, kind, why in sorted(omitted, key=lambda o: (o[1], o[0])):
+            print(f"left out of {pack_id}: {kind} {name} ({why})", file=sys.stderr)
+    for pack_id, rows in packs:
+        pack = ROOT / "content-packs" / pack_id
+        pack.mkdir(parents=True, exist_ok=True)
+        for kind, entries in rows.items():
+            (pack / f"{kind}.json").write_text(json.dumps(entries, indent=1, ensure_ascii=False) + "\n")
+            print(f"{kind:11} {len(entries)}" if len(packs) == 1
+                  else f"{pack_id} {kind:11} {len(entries)}")
 
 
 if __name__ == "__main__":
-    main(sys.argv[1] if len(sys.argv) > 1 else ".")
+    run(sys.argv[1:])

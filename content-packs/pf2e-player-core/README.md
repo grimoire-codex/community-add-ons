@@ -32,10 +32,17 @@ python3 scripts/foundry-pf2e/import_pf2e.py /path/to/pf2e
 python3 scripts/build_index.py
 ```
 
+That converter serves both games Paizo publishes there: add `--system sf2e` to
+build the Starfinder packs instead, from the same checkout once its
+sparse-checkout list also covers `packs/sf2e/...`, and `--book "TITLE"` to build
+one book on its own. The command above is unchanged and still rebuilds this pack.
+
 Foundry's descriptions are HTML with its own inline macros. The importer turns
 them into plain paragraphs: `@Damage[6d6[fire]]` becomes "6d6 fire",
-`@Check[reflex|dc:20|basic]` becomes "DC 20 basic Reflex", and links to Foundry's
-own rules pages are dropped.
+`@Check[reflex|dc:20|basic]` becomes "DC 20 basic Reflex", an action macro becomes the
+action's name (`[[/act make-an-impression]]` reads "Make an Impression"), a roll formula
+is said in words (`floor(@actor.level/2)` reads "half your level, rounded down"), and
+links to Foundry's own rules pages and effect items are dropped.
 
 ## Rules text only
 
@@ -50,6 +57,10 @@ planes, organisations - as Reserved Material. So the pack carries rules text onl
 - Any sentence, list item, table row or section naming the setting is dropped -
   Avatar keeps its battle form but not its per-deity forms - and the two feats
   named after it (First World Adept, First World Magic) are left out.
+- A sentence that states a rule keeps its rule. Only the phrase naming the setting
+  goes: an example in brackets, a "such as" tail, one of two conditions. When the
+  phrase scopes the rule and cannot go without changing it, the whole entry is left
+  out. A kept entry with an empty description stops the build.
 
 ## Licence
 

@@ -38,8 +38,8 @@ non-caster), **Gear** (equipment, bulk and invested items, then credits),
 
 ## With the Starfinder Player Core pack
 
-Install the `sf2e-player-core` pack and picks fill the sheet in. The packs
-are added separately from this sheet:
+Install the [`sf2e-player-core`](../../content-packs/sf2e-player-core/) pack and
+picks fill the sheet in. The packs are added separately from this sheet:
 
 | Pick | What it does |
 | --- | --- |

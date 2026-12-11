@@ -1,0 +1,306 @@
+[
+ {
+  "_id": "artificial-scion-android",
+  "name": "Artificial Scion Android",
+  "ancestry": "Android",
+  "rarity": "Common",
+  "traits": "",
+  "description": "You become trained in Computers, and you gain the Phreaker skill feat."
+ },
+ {
+  "_id": "borai",
+  "name": "Borai",
+  "ancestry": "Versatile",
+  "rarity": "Common",
+  "traits": "Borai",
+  "description": "You've returned from the brink of death as a borai—at once both living and undead. You gain the borai and undead trait, in addition to the traits from your ancestry. Unlike other undead, you don't gain void healing. You're healed by vitality effects and damaged by void damage, as if you were a living creature. Likewise, you can be stabilized, healed, and brought back to life as if you were a living creature, save that you always return to life in your normal undead state (as a borai). You gain low-light vision, or you gain darkvision if your ancestry already has low-light vision. You can choose from borai feats and feats from your ancestry whenever you gain an ancestry feat."
+ },
+ {
+  "_id": "briskwander-vesk",
+  "name": "Briskwander Vesk",
+  "ancestry": "Vesk",
+  "rarity": "Common",
+  "traits": "",
+  "description": "Your Speed increases by 5 feet."
+ },
+ {
+  "_id": "courtier-shirren",
+  "name": "Courtier Shirren",
+  "ancestry": "Shirren",
+  "rarity": "Common",
+  "traits": "",
+  "description": "You can transmit emotions alongside your messages whenever you use limited telepathy. In addition, when a creature communicates with you using limited telepathy or telepathy, you gain a +2 circumstance bonus to Perception checks to Sense Motive against that creature."
+ },
+ {
+  "_id": "damaya-lashunta",
+  "name": "Damaya Lashunta",
+  "ancestry": "Lashunta",
+  "rarity": "Common",
+  "traits": "",
+  "description": "In addition to what you gain from your ancestry, you gain an attribute boost to Intelligence and an attribute flaw to Constitution, but the free ancestry boost can't also be Intelligence. You become trained in Diplomacy. If you would automatically become trained in Diplomacy (from your background or class, for example), you become trained in another skill of your choice. You gain the Additional Lore general feat."
+ },
+ {
+  "_id": "deep-ysoki",
+  "name": "Deep Ysoki",
+  "ancestry": "Ysoki",
+  "rarity": "Common",
+  "traits": "",
+  "description": "You gain darkvision."
+ },
+ {
+  "_id": "defiant-shirren",
+  "name": "Defiant Shirren",
+  "ancestry": "Shirren",
+  "rarity": "Common",
+  "traits": "",
+  "description": "If you roll a success on a Will saving throw against an effect that was created by a creature with the kucharn trait, you get a critical success instead. You gain these benefits against any creature affected by a spell or effect that controls it. Additionally, you gain the Rebellious Defiance action."
+ },
+ {
+  "_id": "dreamer-barathu",
+  "name": "Dreamer Barathu",
+  "ancestry": "Barathu",
+  "rarity": "Common",
+  "traits": "",
+  "description": "Choose one cantrip from the occult spell list. By weaving magic into your song, you can cast this spell as an occult innate spell at will. A cantrip is heightened to a spell rank equal to half your level rounded up.\n\nYour magic is adaptable, and you can channel your music to enhance it. Once per day, you can meditate on your cosmic song to change the cantrip you've chosen to a different cantrip from the occult spell list. This is a 10-minute activity that has the concentrate trait."
+ },
+ {
+  "_id": "early-stage-barathu",
+  "name": "Early Stage Barathu",
+  "ancestry": "Barathu",
+  "rarity": "Common",
+  "traits": "",
+  "description": "You're Small instead of Medium. You gain Quick Squeeze as a bonus feat. Additionally, you gain resistance to precision damage equal to half your level (minimum 1)."
+ },
+ {
+  "_id": "everwhelp-skittermander",
+  "name": "Everwhelp Skittermander",
+  "ancestry": "Skittermander",
+  "rarity": "Common",
+  "traits": "",
+  "description": "You gain a jaws unarmed attack that deals 1d6 piercing damage, is in the brawling group, and has the finesse, skittermander, and unarmed traits."
+ },
+ {
+  "_id": "gadraveech-skittermander",
+  "name": "Gadraveech Skittermander",
+  "ancestry": "Skittermander",
+  "rarity": "Common",
+  "traits": "",
+  "description": "You gain darkvision."
+ },
+ {
+  "_id": "hunter-stalker-pahtra",
+  "name": "Hunter-Stalker Pahtra",
+  "ancestry": "Pahtra",
+  "rarity": "Common",
+  "traits": "",
+  "description": "As long as you're in a natural and undeveloped environment, you gain a +2 circumstance bonus to Stealth checks to Hide and Sneak, to Survival checks to Subsist, and to your Survival DC to Cover Tracks."
+ },
+ {
+  "_id": "iridescent-shirren",
+  "name": "Iridescent Shirren",
+  "ancestry": "Shirren",
+  "rarity": "Common",
+  "traits": "",
+  "description": "You can Feint at a range of 10 feet, rather than solely while within melee reach of your intended target. You also gain the Shimmering Dazzle action."
+ },
+ {
+  "_id": "korasha-lashunta",
+  "name": "Korasha Lashunta",
+  "ancestry": "Lashunta",
+  "rarity": "Common",
+  "traits": "",
+  "description": "In addition to what you gain from your ancestry, you gain an attribute boost to Strength and an attribute flaw to Wisdom, but the free ancestry boost can't also be Strength. You gain 8 Hit Points from your ancestry instead of 6, and you gain a +1 circumstance bonus to Athletics checks to Shove or Trip."
+ },
+ {
+  "_id": "longsnout-ysoki",
+  "name": "Longsnout Ysoki",
+  "ancestry": "Ysoki",
+  "rarity": "Common",
+  "traits": "",
+  "description": "You gain imprecise scent with a range of 30 feet. This means you can use your sense of smell to determine a creature's location. The GM will usually double the range if you're downwind from the creature or halve the range if you're upwind.\n\nIn addition, you gain a +2 circumstance bonus to Perception checks to Seek a creature or object within the range of your scent."
+ },
+ {
+  "_id": "manufacturer-barathu",
+  "name": "Manufacturer Barathu",
+  "ancestry": "Barathu",
+  "rarity": "Common",
+  "traits": "",
+  "description": "You become trained in Crafting (or another skill of your choice if you're already trained in Crafting) and gain the Serum Crafting feat."
+ },
+ {
+  "_id": "merged-barathu",
+  "name": "Merged Barathu",
+  "ancestry": "Barathu",
+  "rarity": "Common",
+  "traits": "",
+  "description": "You're Large instead of Medium. You gain 10 Hit Points from your ancestry instead of 8, and you gain a +1 circumstance bonus to saving throws against emotion effects."
+ },
+ {
+  "_id": "mod-fanatic-android",
+  "name": "Mod Fanatic Android",
+  "ancestry": "Android",
+  "rarity": "Common",
+  "traits": "",
+  "description": "Your body has one armor upgrade slot that you can use to install armor upgrades and that doesn't count toward your armor's total number of upgrades. You can install and uninstall armor upgrades into your personal upgrade slot using the Install Upgrade activity. Choose one common armor upgrade with an item level of 1 or less. You begin with this armor upgrade already installed in your upgrade slot (you don't need to pay the credits to purchase this starting upgrade)."
+ },
+ {
+  "_id": "networked-android",
+  "name": "Networked Android",
+  "ancestry": "Android",
+  "rarity": "Common",
+  "traits": "",
+  "description": "You gain shortwave, allowing you to communicate wirelessly with any creatures within 30 feet, as long as they have shortwave or are a construct with the tech trait. This doesn't give any special access to their thoughts or programming and communicates no more information than normal speech would. You can attempt Computers checks to Hack systems, Combat Hack, create a Digital Diversion, Disable a Device, or Pick a Lock without a hacker's toolkit or free hand at a range of 30 feet."
+ },
+ {
+  "_id": "nightstalker-vesk",
+  "name": "Nightstalker Vesk",
+  "ancestry": "Vesk",
+  "rarity": "Common",
+  "traits": "",
+  "description": "You gain darkvision."
+ },
+ {
+  "_id": "plated-vesk",
+  "name": "Plated Vesk",
+  "ancestry": "Vesk",
+  "rarity": "Common",
+  "traits": "",
+  "description": "They grant a +3 item bonus to AC, have a Dex cap of +1, a check penalty of –2, and a Strength threshold of +3, and have the comfort and exposed traits. This item bonus increases to +4 at 5th level. You can wear a flight suit, but you can't wear other armor. You can etch armor runes onto your scales, but you can't install armor upgrades."
+ },
+ {
+  "_id": "renewed-android",
+  "name": "Renewed Android",
+  "ancestry": "Android",
+  "rarity": "Common",
+  "traits": "",
+  "description": "The first time in a day that you lose the dying condition, you don't gain the wounded condition. You become trained in a skill of your choice that has the Recall Knowledge action, and you gain the Dubious Knowledge skill feat."
+ },
+ {
+  "_id": "rime-walker-pahtra",
+  "name": "Rime Walker Pahtra",
+  "ancestry": "Pahtra",
+  "rarity": "Common",
+  "traits": "",
+  "description": "You gain cold resistance equal to half your level (minimum 1). You treat environmental cold effects as if they were one step less extreme (incredible cold becomes extreme, extreme cold becomes severe, and so on)."
+ },
+ {
+  "_id": "sand-roamer",
+  "name": "Sand Roamer",
+  "ancestry": "Pahtra",
+  "rarity": "Common",
+  "traits": "",
+  "description": "Your size is Small instead of Medium. You ignore difficult terrain and uneven ground caused by sand and gain fire resistance equal to half your level (minimum 1)."
+ },
+ {
+  "_id": "scrabbler-skittermander",
+  "name": "Scrabbler Skittermander",
+  "ancestry": "Skittermander",
+  "rarity": "Common",
+  "traits": "",
+  "description": "You never mastered coordinating all six of your arms for manual manipulation, instead using the lowest two limbs for the extra mobility, balance, and stabilization of a natural climber. You have four arms (rather than six) and four legs (rather than two). You gain a climb Speed equal to your base land Speed and can climb using your feet, leaving your four arms free."
+ },
+ {
+  "_id": "shipborn-kasatha",
+  "name": "Shipborn Kasatha",
+  "ancestry": "Kasatha",
+  "rarity": "Common",
+  "traits": "",
+  "description": "When you roll a success on a saving throw against an emotion effect, you get a critical success instead."
+ },
+ {
+  "_id": "shipborn-ysoki",
+  "name": "Shipborn Ysoki",
+  "ancestry": "Ysoki",
+  "rarity": "Common",
+  "traits": "",
+  "description": "You gain the trained proficiency rank in Piloting. If you would automatically become trained in Piloting (from your background or class, for example), you become trained in another skill of your choice. If you get a success on a Piloting check to Navigate or Plot Course, you get a critical success instead.\n\nYou've adapted to maneuvering in close quarters. You gain a +1 circumstance bonus to Acrobatics checks to Tumble Through the spaces of Medium or larger enemies, and the presence of an enemy doesn't make the squares difficult terrain."
+ },
+ {
+  "_id": "skilled-human",
+  "name": "Skilled Human",
+  "ancestry": "Human",
+  "rarity": "Common",
+  "traits": "",
+  "description": "Your ingenuity allows you to train in a wide variety of skills. You become trained in one skill of your choice. At 5th level, you become an expert in the chosen skill."
+ },
+ {
+  "_id": "skitter-raised",
+  "name": "Skitter Raised",
+  "ancestry": "Skittermander",
+  "rarity": "Common",
+  "traits": "",
+  "description": "You gain the Group Impression skill feat. In addition, you gain a +2 circumstance bonus to checks to Aid an ally at skill checks that don't have the attack trait."
+ },
+ {
+  "_id": "stellar-nomad-kasatha",
+  "name": "Stellar Nomad Kasatha",
+  "ancestry": "Kasatha",
+  "rarity": "Common",
+  "traits": "",
+  "description": "You choose to travel abroad, leaving your birthplace to embark on a journey through the wider cosmos. During your daily preparations, you can study a particular ancestry, faction, philosophy, or religion to learn one of their edicts or anathemas and gain a broader understanding of that culture's customs and traditions. While you follow that edict or anathema, you become trained in the associated lore. This proficiency lasts until you prepare again. Since this training is temporary, you can't use it as a prerequisite for a permanent character option like a feat or a skill increase."
+ },
+ {
+  "_id": "tempering",
+  "name": "Tempering",
+  "ancestry": "Kasatha",
+  "rarity": "Common",
+  "traits": "",
+  "description": "You become trained in Society and gain the Streetwise feat."
+ },
+ {
+  "_id": "tunnel-ysoki",
+  "name": "Tunnel Ysoki",
+  "ancestry": "Ysoki",
+  "rarity": "Common",
+  "traits": "",
+  "description": "You gain the Quick Squeeze feat, even if you aren't trained in Acrobatics. Tight spaces not tight enough to require the Squeeze action aren't difficult terrain for you."
+ },
+ {
+  "_id": "unbound-lashunta",
+  "name": "Unbound Lashunta",
+  "ancestry": "Lashunta",
+  "rarity": "Common",
+  "traits": "",
+  "description": "You might show a combination of damaya and korasha traits; you might be tall and muscular or short and lithe, or perhaps you have unusual features, such as bumps and swirls covering your body or long, fuzzy antennae. You gain the Unbound Mind reaction."
+ },
+ {
+  "_id": "urbanite-human",
+  "name": "Urbanite Human",
+  "ancestry": "Human",
+  "rarity": "Common",
+  "traits": "",
+  "description": "You ignore difficult terrain from crowds and lesser cover from crowds. You become trained in a Lore skill for one specific city of your choice."
+ },
+ {
+  "_id": "venomthought-vesk",
+  "name": "Venomthought Vesk",
+  "ancestry": "Vesk",
+  "rarity": "Common",
+  "traits": "",
+  "description": "You can cast daze as an occult innate cantrip at will. A cantrip is heightened to a spell rank equal to half your level rounded up. You gain a +1 circumstance bonus to Occultism checks to Recall Knowledge about psychic traditions and philosophies."
+ },
+ {
+  "_id": "versatile-human",
+  "name": "Versatile Human",
+  "ancestry": "Human",
+  "rarity": "Common",
+  "traits": "",
+  "description": "Select a general feat of your choice for which you meet the prerequisites (as with your ancestry feat, you can select this general feat at any point during character creation)."
+ },
+ {
+  "_id": "warblood-vesk",
+  "name": "Warblood Vesk",
+  "ancestry": "Vesk",
+  "rarity": "Common",
+  "traits": "",
+  "description": "You gain the Brutal Anatomy ancestry feat twice."
+ },
+ {
+  "_id": "winged-shirren",
+  "name": "Winged Shirren",
+  "ancestry": "Shirren",
+  "rarity": "Common",
+  "traits": "",
+  "description": "You possess a fully functional pair of wings that grant you a fly Speed of 15 feet."
+ }
+]

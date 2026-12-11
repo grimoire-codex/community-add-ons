@@ -1,0 +1,109 @@
+# Paizo's Reserved Material for Pathfinder, under the ORC License: deities,
+# places, planes and organisations. Paizo licenses the rules and keeps the
+# world, so no sentence naming one of these is carried into the pack, and no
+# entry named after one. One term per line; # lines and blanks are ignored.
+# the world and its regions
+Golarion
+Inner Sea
+Absalom
+Varisia
+Tian Xia
+Avistan
+Garund
+Casmaron
+Arcadia
+Cheliax
+Andoran
+Taldor
+Qadira
+Osirion
+Katapesh
+Numeria
+Ustalav
+Geb
+Nex
+Mwangi
+Galt
+Isger
+Kyonin
+Highhelm
+Sarkoris
+Worldwound
+Lastwall
+Belkzen
+Irrisen
+Mendev
+Brevoy
+Rahadoum
+Thuvia
+Jalmer\w*
+Vudra
+Alkenstar
+Nidal
+Razmir
+Druma
+Starstone
+# the planes
+First World
+Netherworld
+Boneyard
+Maelstrom
+Abaddon
+Nirvana
+Elysium
+Axis
+Heaven
+# not Starfinder's Bullet Hell feat, which names a hail of fire and not the plane
+(?<!Bullet )Hell
+Abyss
+Shadow Plane
+Astral Plane
+Outer Rifts
+Plane of \w+
+Great Beyond
+# organisations and villains
+Pathfinder Society
+Magaambya
+Arclords
+Tar-Baphon
+Whispering Tyrant
+# deities
+Nethys
+Sarenrae
+Iomedae
+Pharasma
+Desna
+Gozreh
+Abadar\w*
+Cayden Cailean
+Erastil
+Gorum
+Irori
+Lamashtu
+Norgorber
+Rovagug
+Torag
+Urgathoa
+Zon-Kuthon
+Asmodeus
+Calistria
+Shelyn
+Aroden
+Arazni
+Achaekek
+Alseta
+Grandmother Spider
+Besmara
+Groetus
+Milani
+Brigh
+Kurgess
+Ketephys
+Dahak
+Apsu
+Zura
+Nocticula
+Ragathiel
+Kazutal
+Tsukiyo
+Hei Feng

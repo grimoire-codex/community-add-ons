@@ -1,0 +1,47 @@
+[
+ {
+  "_id": "living-hologram",
+  "name": "Living Hologram",
+  "hp": 6,
+  "size": "Medium",
+  "speed": 25,
+  "boosts": "Dexterity, Charisma, Free",
+  "flaws": "Strength",
+  "rarity": "Common",
+  "languages": "Common",
+  "vision": "Normal",
+  "feature_ids": "hardlight-healing, virtual-storage, hardlight-body",
+  "feature_names": "Hardlight Healing, Virtual Storage, Hardlight Body",
+  "description": "Hit Points: 6. Size: Medium. Speed: 25 feet.\n\nAttribute boosts: Dexterity, Charisma, Free. Attribute flaw: Strength.\n\nLanguages: Common.\n\nTraits: Construct, Living Hologram, Tech."
+ },
+ {
+  "_id": "sro",
+  "name": "SRO",
+  "hp": 8,
+  "size": "Medium",
+  "speed": 25,
+  "boosts": "Dexterity or Strength, Intelligence, Free",
+  "flaws": "Charisma",
+  "rarity": "Common",
+  "languages": "Common",
+  "vision": "Normal",
+  "feature_ids": "frame, robotic-body, healing-circuits",
+  "feature_names": "Frame, Robotic Body, Healing Circuits",
+  "description": "Hit Points: 8. Size: Medium. Speed: 25 feet.\n\nAttribute boosts: Dexterity or Strength, Intelligence, Free. Attribute flaw: Charisma.\n\nLanguages: Common.\n\nTraits: Construct, Sro, Tech."
+ },
+ {
+  "_id": "verthani",
+  "name": "Verthani",
+  "hp": 8,
+  "size": "Medium",
+  "speed": 30,
+  "boosts": "Constitution, Intelligence, Free",
+  "flaws": "Strength",
+  "rarity": "Common",
+  "languages": "Common",
+  "vision": "Low Light Vision",
+  "feature_ids": "skin-artistry",
+  "feature_names": "Skin Artistry",
+  "description": "Hit Points: 8. Size: Medium. Speed: 30 feet.\n\nAttribute boosts: Constitution, Intelligence, Free. Attribute flaw: Strength.\n\nLanguages: Common.\n\nLow Light Vision.\n\nTraits: Humanoid, Verthani."
+ }
+]

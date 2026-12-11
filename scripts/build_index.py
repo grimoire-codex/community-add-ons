@@ -619,6 +619,17 @@ def build_content_packs() -> tuple[dict, list[str]]:
         ]
         content_types: list[str] = []
         total = 0
+        schema_id = meta.get("schema_id", "")
+        # The content types the sheet declares, when the sheet is in this repo,
+        # plus any the pack declares for itself in its own _meta.json: a pack
+        # may carry reference material no sheet picks from, such as conditions,
+        # rules and monsters. schema_id is not a hard reference, so a pack for
+        # a sheet hosted elsewhere is not checked.
+        sheet_path = SHEET_DIR / schema_id / f"{schema_id}.json"
+        declared = None
+        if schema_id and sheet_path.is_file():
+            declared = set(json.loads(sheet_path.read_text()).get("content_types") or {})
+            declared |= set(meta.get("content_types") or {})
 
         for content_file in sorted(directory.glob("*.json")):
             if content_file.name == "_meta.json":
@@ -642,9 +653,18 @@ def build_content_packs() -> tuple[dict, list[str]]:
                 if not isinstance(entry_id, str) or not entry_id.strip():
                     errors.append(f"{crel}: entry {position} has no '_id'")
                     continue
+                # Grimoire keys an entry by (pack, content type, id), so the
+                # same id in another file or another pack is fine; only a
+                # repeat within one file is a mistake.
                 if entry_id in seen:
                     errors.append(f"{crel}: defines {entry_id!r} twice")
                 seen.add(entry_id)
+
+            if declared is not None and content_file.stem not in declared:
+                errors.append(
+                    f"{crel}: {content_file.stem!r} is not a content type the "
+                    f"{schema_id!r} sheet or the pack's _meta.json declares"
+                )
 
             content_types.append(content_file.stem)
             total += len(entries)

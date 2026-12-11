@@ -1,0 +1,47 @@
+# Paizo's Reserved Material for Starfinder, under the ORC License: deities,
+# planets and regions, factions and organisations. The Reserved Material
+# notices of Starfinder Player Core and Starfinder Tech Core name categories
+# - proper nouns and the terms derived from them, locations, organizations -
+# rather than specific terms, so the terms below are seeded from setting terms
+# found in the Foundry data at commit 6b1bc5fd06080261a9ace4ab31307a9173a65f33,
+# and by searching both packs' output for place, faction and deity names.
+# Starfinder also reads pf2e.txt, since the games share planes and an afterlife.
+# No entry naming one of these is carried into the packs, and no sentence is
+# unless its rule survives without the term.
+# One term per line; # lines and blanks are ignored.
+Drift\w*
+Swarm
+Pact Worlds
+Triune
+Veskarium
+Golarion
+Starfinder Society
+Idari
+Damoritosh
+Abadar\w*
+Akiton\w*
+Lao Shu Po
+Pharasma
+Gap
+# the planets the ancestry languages and materials are named after
+[Aa]ucturn\w*
+Verces
+Vercite
+Castrovel\w*
+Bretheda\w*
+Kasath\b
+# peoples, deities, faiths and factions
+Azlanti
+Oras
+Green Faith
+Pure Ones
+Meyel
+Skyfire
+Brutaris
+# the game's own name, which its Reserved Material notice reserves - it names
+# the Starfinder Society archetype, and the two books use the word nowhere else
+Starfinder
+# a deity's epithet, and the name of the cosmic force a Mystic channels
+Song of the Spheres
+# a species of the setting, named in one Technomancer feat's title alone
+Tashtari\w*

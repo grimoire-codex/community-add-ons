@@ -1,7 +1,7 @@
 {
   "$schema": "../schema/content-pack-index.schema.json",
   "version": 1,
-  "generated": "2026-12-11T15:37:50+00:00",
+  "generated": "2026-12-19T05:16:52+00:00",
   "packs": [
     {
       "pack_id": "dnd-5e-srd",
@@ -357,7 +357,7 @@
         {
           "name": "_meta.json",
           "path": "content-packs/pf2e-player-core/_meta.json",
-          "sha256": "66a675554aeb2cea43ccfc67876252347a0e581bef7e07b28dabe0d032b0fed5",
+          "sha256": "07944f1517be16c1108805f15b73b0dad2dbebea0651e45cc1547a1ea14b73a5",
           "bytes": 1835
         },
         {
@@ -381,14 +381,14 @@
         {
           "name": "feat.json",
           "path": "content-packs/pf2e-player-core/feat.json",
-          "sha256": "19ce762e3709aa8a85db1bd4d81a2fd2b321295e31d5989af2885651775fa974",
-          "bytes": 476951
+          "sha256": "03196ee7d2d8fc74e4f2ffc03ac8e734fa7de43716f277e6528fb025eadbedbe",
+          "bytes": 476827
         },
         {
           "name": "feature.json",
           "path": "content-packs/pf2e-player-core/feature.json",
-          "sha256": "01b4f4c5b734b12d1603658fb3a7b91152bfdd0be36eac8b9b89eece2f8d1350",
-          "bytes": 109219
+          "sha256": "b0a8b7438b79dad711590836c476aa5062f0d36dfa42eee91297994c95c9b51f",
+          "bytes": 117051
         },
         {
           "name": "heritage.json",
@@ -399,8 +399,8 @@
         {
           "name": "spell.json",
           "path": "content-packs/pf2e-player-core/spell.json",
-          "sha256": "8e5e00d43990019e9ff758f130cf0af1e93f7fbe09189b76626a03096f9f595b",
-          "bytes": 477099
+          "sha256": "068049d759dc13a36137626cab2a74fc1214fca19d25515b63026679beda63e8",
+          "bytes": 477054
         }
       ],
       "entry_count": 1606,
@@ -413,7 +413,7 @@
         "heritage",
         "spell"
       ],
-      "version": "1.0.0",
+      "version": "1.0.2",
       "description": "The ancestries, heritages, backgrounds, classes, class features, feats and spells of Pathfinder Player Core (the remastered core rulebook), converted from the Pathfinder Second Edition system for Foundry VTT. ORC-licensed content from that one book only.",
       "license": "ORC",
       "license_url": "https://paizo.com/orclicense",
@@ -428,8 +428,8 @@
         {
           "name": "_meta.json",
           "path": "content-packs/sf2e-player-core/_meta.json",
-          "sha256": "facc82195949bd25dba23d73195a9135cf46957c42e9c7b2d5f118af6e3df453",
-          "bytes": 1329
+          "sha256": "36d04bd632c5855e6fa8ef76fc0bf8a5acac37b38aa824f2e27b886b55552cd1",
+          "bytes": 2572
         },
         {
           "name": "ancestry.json",
@@ -468,13 +468,19 @@
           "bytes": 14613
         },
         {
+          "name": "item.json",
+          "path": "content-packs/sf2e-player-core/item.json",
+          "sha256": "62f906dc59b6a438043fa64a6c61a08cefc21c4f8888353dcb64aa20d0d7b737",
+          "bytes": 284530
+        },
+        {
           "name": "spell.json",
           "path": "content-packs/sf2e-player-core/spell.json",
           "sha256": "b4d5d3fcb972e328bb70d4d4ede0239fa856685a492578c5af9c14e64f872559",
           "bytes": 169825
         }
       ],
-      "entry_count": 882,
+      "entry_count": 1319,
       "content_types": [
         "ancestry",
         "background",
@@ -482,9 +488,10 @@
         "feat",
         "feature",
         "heritage",
+        "item",
         "spell"
       ],
-      "version": "1.0.0",
+      "version": "1.0.1",
       "description": "The ancestries, heritages, backgrounds, classes, class features, feats and spells of Starfinder Player Core, converted from the Pathfinder Second Edition system for Foundry VTT. ORC-licensed content from that one book only.",
       "license": "ORC",
       "license_url": "https://paizo.com/orclicense",
@@ -499,8 +506,8 @@
         {
           "name": "_meta.json",
           "path": "content-packs/sf2e-tech-core/_meta.json",
-          "sha256": "f1a57307a714cc20ff66195ede559cd346f9873bd6b336e7178620f86323df64",
-          "bytes": 1585
+          "sha256": "85686873c4e6f075082abe949a48c7dc2c5a613b343829768e6b9fe74e749330",
+          "bytes": 2828
         },
         {
           "name": "ancestry.json",
@@ -539,13 +546,19 @@
           "bytes": 7097
         },
         {
+          "name": "item.json",
+          "path": "content-packs/sf2e-tech-core/item.json",
+          "sha256": "fa321d81d7e07b1c5577f381a280a15b006dfc971d6268b97f31c07f9274c7a1",
+          "bytes": 351007
+        },
+        {
           "name": "spell.json",
           "path": "content-packs/sf2e-tech-core/spell.json",
           "sha256": "ca8fc7a47870310f774e8f65334790e270684d8d13184342343d7c63ad423d67",
           "bytes": 87404
         }
       ],
-      "entry_count": 496,
+      "entry_count": 953,
       "content_types": [
         "ancestry",
         "background",
@@ -553,9 +566,10 @@
         "feat",
         "feature",
         "heritage",
+        "item",
         "spell"
       ],
-      "version": "1.0.0",
+      "version": "1.0.1",
       "description": "The ancestries, heritages, backgrounds, classes, class features, feats and spells of Starfinder Tech Core, converted from the Pathfinder Second Edition system for Foundry VTT. ORC-licensed content from that one book only.",
       "license": "ORC",
       "license_url": "https://paizo.com/orclicense",

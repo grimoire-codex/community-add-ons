@@ -381,3 +381,204 @@ def test_an_id_repeated_inside_one_file_is_still_an_error(tmp_path, monkeypatch)
     monkeypatch.setattr(build_index, "SHEET_DIR", tmp_path / "character-sheets")
     _, errors = build_index.build_content_packs()
     assert any("twice" in e for e in errors), errors
+
+
+# --- the Hellknight opening phrase ---------------------------------------------------
+
+
+@pytest.mark.parametrize("sentence", [
+    "A creature within 30 feet of the Swarm, the target takes 2d6 fire damage.",
+    "An ally who worships Pharasma, the target gains a +1 status bonus.",
+])
+def test_an_opening_phrase_that_scopes_a_rule_is_kept(sf2e, sentence):
+    with pytest.raises(conv.RuleLost):
+        sf2e.scrub("A first sentence.\n" + sentence)
+
+
+# --- formulas said in words ----------------------------------------------------------
+
+
+def test_a_proficiency_ternary_gives_its_base_amount():
+    out = conv.text("<p>takes @Damage[ternary(gte(@actor.system.skills.intimidation.rank,4),3,"
+                    "ternary(gte(@actor.system.skills.intimidation.rank,3),2,1))d4[mental]] damage</p>")
+    assert out == "takes 1d4 mental damage"
+
+
+def test_a_damage_amount_with_no_type_is_said_in_words():
+    assert conv.text("<p>takes @Damage[5*@item.level] damage</p>", "spell") == \
+        "takes 5 x the spell's rank damage"
+
+
+def test_a_damage_type_the_actor_chooses_is_left_to_its_rule():
+    out = conv.text("<p>dealing @Damage[(@actor.level)d6[@actor.flags.system.barbarian.instinct"
+                    ".dragon.damageType]|options:area-damage] damage</p>")
+    assert out == "dealing (your level)d6 damage"
+
+
+def test_an_inline_roll_names_the_ability_modifier():
+    assert conv.text("<p>([[/r 10+(5*@actor.abilities.str.mod)]] feet)</p>") == \
+        "(10 + (5 x your Strength modifier) feet)"
+
+
+def test_a_plain_inline_roll_is_left_as_written():
+    assert conv.text("<p>Roll [[/r 1d4+1]] on the table</p>") == "Roll 1d4+1 on the table"
+
+
+# --- class traditions -----------------------------------------------------------------
+
+
+def spellcasting_line(name: str) -> str:
+    cfg = {**conv.SYSTEMS["pf2e"], "reserved": conv.Reserved(conv.SYSTEMS["pf2e"]["terms"])}
+    text = conv.class_rules(name, {"spellcasting": 1, "hp": 6}, cfg)
+    return next(line for line in text.split("\n\n") if line.startswith("Spellcasting"))
+
+
+def test_a_witch_still_reads_your_patrons():
+    assert spellcasting_line("Witch") == (
+        "Spellcasting: Trained in your patron's spell attack modifier and spell DC.")
+
+
+# --- language-file text ---------------------------------------------------------------
+
+
+@pytest.fixture
+def lang(monkeypatch):
+    monkeypatch.setattr(conv, "LANG", [
+        {"PF2E": {"Rule": {"PartOne": "You learn <strong>two</strong> spells.",
+                           "Nested": "See @Localize[PF2E.Rule.PartOne]"}}},
+        {"PF2E": {"Rule": {"PartOne": "the later file loses"}}},
+    ])
+
+
+def test_a_localize_key_reads_as_its_language_file_text(lang):
+    assert conv.text("<p>@Localize[PF2E.Rule.PartOne]</p>") == "You learn two spells."
+
+
+def test_a_localize_key_inside_language_text_is_read_too(lang):
+    assert conv.text("<p>@Localize[PF2E.Rule.Nested]</p>") == "See You learn two spells."
+
+
+def test_a_localize_label_wins_over_the_language_file(lang):
+    assert conv.text("<p>@Localize[PF2E.Rule.PartOne]{Own words}</p>") == "Own words"
+
+
+def test_a_localize_key_no_file_holds_reads_as_its_words(lang):
+    assert conv.text("<p>@Localize[PF2E.Rule.SpellSwapping]</p>") == "Spell Swapping"
+
+
+def test_without_language_files_a_key_reads_as_its_words(monkeypatch):
+    monkeypatch.setattr(conv, "LANG", [])
+    assert conv.text("<p>@Localize[PF2E.Rule.PartOne]</p>") == "Part One"
+
+
+# --- a run's required inputs ----------------------------------------------------------
+
+
+def write_pf2e_source(source: Path) -> None:
+    """What a `pf2e` run needs besides its books: the directories it must find,
+    and the language files it reads `@Localize` text from."""
+    for name in conv.SYSTEMS["pf2e"]["required_directories"]:
+        (source / "packs" / "pf2e" / name).mkdir(parents=True, exist_ok=True)
+    lang = source / "static" / "lang"
+    lang.mkdir(parents=True, exist_ok=True)
+    (lang / "en.json").write_text(json.dumps({}))
+    (lang / "re-en.json").write_text(json.dumps({}))
+
+
+def test_missing_language_files_fail_naming_the_directory(tmp_path, monkeypatch, capsys):
+    for name in conv.SYSTEMS["pf2e"]["required_directories"]:
+        (tmp_path / "packs" / "pf2e" / name).mkdir(parents=True, exist_ok=True)
+    out = tmp_path / "repo"
+    monkeypatch.setattr(conv, "ROOT", out)
+    with pytest.raises(SystemExit) as stop:
+        conv.run([str(tmp_path)])
+    assert stop.value.code != 0
+    assert "static/lang" in capsys.readouterr().err
+    assert not (out / "content-packs").exists()
+
+
+@pytest.mark.parametrize("system", ["pf2e", "sf2e"])
+def test_a_missing_equipment_directory_fails_naming_it(tmp_path, monkeypatch, capsys, system):
+    (tmp_path / "packs" / system).mkdir(parents=True)
+    out = tmp_path / "repo"
+    monkeypatch.setattr(conv, "ROOT", out)
+    with pytest.raises(SystemExit) as stop:
+        conv.run([str(tmp_path), "--system", system])
+    assert stop.value.code != 0
+    assert f"packs/{system}/equipment" in capsys.readouterr().err
+    assert not (out / "content-packs").exists()
+
+
+def test_book_warns_that_its_ids_may_differ(tmp_path, capsys):
+    # The book has no items in this empty checkout, so the run stops after warning.
+    write_pf2e_source(tmp_path)
+    with pytest.raises(SystemExit):
+        conv.run([str(tmp_path), "--book", "Pathfinder Player Core"])
+    err = capsys.readouterr().err
+    assert "warning: --book" in err and "do not commit" in err
+
+
+# --- equipment ------------------------------------------------------------------------
+
+
+@pytest.mark.parametrize("price, text", [
+    ({"per": 10, "value": {"sp": 1}}, "1 sp per 10"),         # Arrows (10)
+    ({"per": 5, "value": {"cp": 1}}, "1 cp per 5"),
+    ({"per": 1000, "value": {"gp": 2, "sp": 5}}, "2 gp, 5 sp per 1,000"),
+    ({"per": 1, "value": {"gp": 3, "sp": 2}}, "3 gp, 2 sp"),
+    ({"value": {"gp": 3}}, "3 gp"),
+    ({"per": 10, "value": {}}, ""),
+    (None, ""),
+])
+def test_a_price_set_for_a_bundle_names_the_count(price, text):
+    assert conv.price_text(price) == text
+
+
+def test_an_abbreviated_usage_id_is_spelled_out():
+    assert conv.usage_text("etched-onto-lm-nonmetal-armor") == \
+        "Etched Onto Light or Medium Nonmetal Armor"
+    assert conv.usage_text("etched-onto-med-heavy-armor") == "Etched Onto Medium or Heavy Armor"
+    # Foundry's ids are backwards: the Holy rune has `wo-holy-rune` and needs a
+    # weapon that is not unholy.
+    assert conv.usage_text("etched-onto-weapon-wo-holy-rune") == \
+        "Etched Onto a Weapon Without an Unholy Rune"
+    assert conv.usage_text("etched-onto-weapon-wo-unholy-rune") == \
+        "Etched Onto a Weapon Without a Holy Rune"
+    assert conv.usage_text("held-in-one-plus-hands") == "Held in one or more Hands"
+    assert conv.usage_text("held-in-one-hand") == "Held in one Hand"
+
+
+def foundry_gear(name: str, book: str) -> dict:
+    return {"name": name, "type": "equipment", "system": {
+        "publication": {"title": book, "license": "ORC"},
+        "description": {"value": "<p>You hold it.</p>"}, "level": {"value": 0},
+        "price": {"value": {"gp": 1}}, "bulk": {"value": 1},
+        "traits": {"value": [], "rarity": "common"}, "usage": {"value": "held-in-one-hand"}}}
+
+
+def test_player_core_gear_is_built_but_not_written(tmp_path, monkeypatch):
+    feats = tmp_path / "packs" / "pf2e" / "feats"
+    feats.mkdir(parents=True)
+    feat = foundry_feat("Steady Hands", "<p>You gain a +1 status bonus to Will saves.</p>")
+    feat["system"]["publication"]["title"] = "Pathfinder Player Core"
+    (feats / "steady-hands.json").write_text(json.dumps(feat))
+    gear = tmp_path / "packs" / "pf2e" / "equipment"
+    gear.mkdir(parents=True)
+    (gear / "rope.json").write_text(json.dumps(foundry_gear("Rope", "Pathfinder Player Core")))
+    write_pf2e_source(tmp_path)
+    out = tmp_path / "repo"
+    monkeypatch.setattr(conv, "ROOT", out)
+    conv.run([str(tmp_path)])
+    pack = out / "content-packs" / "pf2e-player-core"
+    assert (pack / "feat.json").exists()
+    assert not (pack / "item.json").exists()
+
+
+@pytest.mark.parametrize("pack", ("sf2e-player-core", "sf2e-tech-core"))
+def test_starfinder_gear_carries_its_price_bulk_and_usage(pack):
+    rows = [entry for kind, entry in pack_entries(pack) if kind == "item"]
+    assert rows
+    for entry in rows:
+        assert set(entry) >= {"_id", "name", "level", "price", "bulk", "traits", "rarity",
+                              "usage", "category", "description"}, entry["name"]
+        assert entry["description"].strip(), entry["name"]

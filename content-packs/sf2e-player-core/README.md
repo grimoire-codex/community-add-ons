@@ -12,6 +12,12 @@ Content for the [`starfinder-2e`](../../character-sheets/starfinder-2e/) sheet, 
 | `feature.json` | 123 | Class features by level, and ancestry features |
 | `feat.json` | 521 | Ancestry, class, general and skill feats, with actions, traits and prerequisites |
 | `spell.json` | 151 | Spells and cantrips (rank 0), with traditions, casting, range, area, defense and heightening |
+| `item.json` | 437 | Weapons, armor, gear, consumables and magic items, with level, price, Bulk, traits, rarity and usage |
+
+The `item` type is this pack's own, declared in its `_meta.json` under
+`content_types`. Grimoire shows it, read-only, in the Starfinder **Compendium** tab
+on **1.12.0 or later**. Older Grimoire ignores the key and stores the entries as
+written, so adding it to a published pack is safe.
 
 ## Where it comes from
 
@@ -25,7 +31,8 @@ git clone --filter=blob:none --sparse https://github.com/foundryvtt/pf2e.git
 cd pf2e && git checkout 6b1bc5fd06080261a9ace4ab31307a9173a65f33
 git sparse-checkout set packs/sf2e/ancestries packs/sf2e/ancestry-features \
     packs/sf2e/heritages packs/sf2e/backgrounds packs/sf2e/classes \
-    packs/sf2e/class-features packs/sf2e/feats packs/sf2e/spells
+    packs/sf2e/class-features packs/sf2e/feats packs/sf2e/spells \
+    packs/sf2e/equipment
 # then, from this repository
 python3 scripts/foundry-pf2e/import_pf2e.py /path/to/pf2e --system sf2e
 python3 scripts/build_index.py
@@ -91,6 +98,12 @@ Left out by name (a name matching a reserved term):
 | Kasath Survivalist | heritage | Kasath |
 | Meyel's Chosen Pahtra | heritage | Meyel |
 | Swarm Exile Shirren | heritage | Swarm |
+| Abadarcorp Travel Suit | item | Abadarcorp |
+| Aucturnite Chakram | item | Aucturnite |
+| Kyokor Plating | item | Kyokor |
+| Skyfire Armor | item | Skyfire |
+| Skyfire Sword | item | Skyfire |
+| Veskarium Imperial Plate | item | Veskarium |
 | Forge Drift Beacon | spell | Drift |
 | Skyfire Wings | spell | Skyfire |
 
@@ -103,6 +116,17 @@ Left out because a sentence that states its rule names the setting and the rule 
 | Grandmother's Lore | feat | Lao Shu Po |
 | Spectra Ascendant | feat | Drift |
 | Prismeni | heritage | Drift |
+| Aeon Rifle | item | Azlanti |
+| Doshko | item | Veskarium |
+| Laser Pistol | item | Pact Worlds |
+| Laser Rifle | item | Pact Worlds |
+| Mobile Bulwark | item | Veskarium |
+| Quilted Armor | item | Akiton |
+| Shooting Starknife | item | Golarion |
+| Shotalashu Armor | item | Castrovel |
+| Starfall Pistol | item | Akitonian |
+| Talon | item | Swarm |
+| Tempweave | item | Castrovel |
 | Seek the Stars | spell | Pact Worlds |
 
 Left out by requirement - an entry that requires one left out above goes with it:

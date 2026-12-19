@@ -48,3 +48,7 @@ Starfinder
 Song of the Spheres
 # a species of the setting, named in one Technomancer feat's title alone
 Tashtari\w*
+# the planet the colossi roam, and the skyscraper-sized beasts themselves (named in
+# Tech Core's gear)
+Daimalko
+Kyokor\w*

@@ -3385,7 +3385,7 @@
   "traits": "Druid, Manipulate, Spellshape",
   "rarity": "Common",
   "prerequisites": "leaf order",
-  "description": "If your next action is to Cast a Spell with the fungus or plant trait, a garland of plants grows in a 10-foot burst in the spell's range. The plants are difficult terrain and hazardous terrain, covered in your choice of thorns or poisonous vines. Any creature that moves into one of these squares or ends its turn in one takes 2d6 damage ((ternary(gte(your level,20),4,ternary(gte(your level,16),3,2)))d6 piercing damage for thorns or (ternary(gte(your level,20),4,ternary(gte(your level,16),3,2)))d6 poison for vines). A creature can take this damage only once per turn. You and your familiar are immune to this damage.\n\nThe plants last for 1 minute or until you cast another Garland Spell, whichever comes first.\n\nThe damage increases to 3d6 at 16th level and 4d6 at 20th level."
+  "description": "If your next action is to Cast a Spell with the fungus or plant trait, a garland of plants grows in a 10-foot burst in the spell's range. The plants are difficult terrain and hazardous terrain, covered in your choice of thorns or poisonous vines. Any creature that moves into one of these squares or ends its turn in one takes 2d6 damage (2d6 piercing damage for thorns or 2d6 poison for vines). A creature can take this damage only once per turn. You and your familiar are immune to this damage.\n\nThe plants last for 1 minute or until you cast another Garland Spell, whichever comes first.\n\nThe damage increases to 3d6 at 16th level and 4d6 at 20th level."
  },
  {
   "_id": "general-training",

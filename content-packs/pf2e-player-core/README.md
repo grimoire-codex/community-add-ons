@@ -13,6 +13,10 @@ Content for the [`pathfinder-2e`](../../character-sheets/pathfinder-2e/) sheet, 
 | `feat.json` | 846 | Ancestry, class, general and skill feats, with actions, traits and prerequisites |
 | `spell.json` | 489 | Spells and cantrips (rank 0), with traditions, casting, range, area, defense and heightening |
 
+Player Core's equipment is not in this pack yet. Grimoire's own contract test
+holds this pack to the sheet's seven types, so the converter claims the gear's
+ids in its run, keeping them stable, but writes no `item.json`.
+
 ## Where it comes from
 
 The [Pathfinder Second Edition system for Foundry VTT](https://github.com/foundryvtt/pf2e)
@@ -22,11 +26,15 @@ are left out even when they are ORC too. So is anything Player Core refers to fr
 another book: the dwarf's Clan Dagger is from the OGL Core Rulebook, so it is not
 here.
 
+It is built from Foundry commit `b750770` (2026-12-15):
+
 ```bash
-git clone --depth 1 --filter=blob:none --sparse https://github.com/foundryvtt/pf2e.git
+git clone --filter=blob:none --sparse https://github.com/foundryvtt/pf2e.git
 cd pf2e && git sparse-checkout set packs/pf2e/ancestries packs/pf2e/ancestry-features \
     packs/pf2e/heritages packs/pf2e/backgrounds packs/pf2e/classes \
-    packs/pf2e/class-features packs/pf2e/feats packs/pf2e/spells
+    packs/pf2e/class-features packs/pf2e/feats packs/pf2e/spells \
+    packs/pf2e/equipment static/lang
+git checkout b750770f17eb85c2e220be2eaffdfc66ccce749b
 # then, from this repository
 python3 scripts/foundry-pf2e/import_pf2e.py /path/to/pf2e
 python3 scripts/build_index.py
@@ -44,6 +52,10 @@ action's name (`[[/act make-an-impression]]` reads "Make an Impression"), a roll
 is said in words (`floor(@actor.level/2)` reads "half your level, rounded down"), a
 link reads as its own label or the item or creature it names, and a bare link to
 Foundry's own rules pages or effect items is dropped.
+
+Where Foundry keeps rules text in its language files and writes only
+`@Localize[key]` into a description (Spell Repertoire's per-class paragraphs),
+the converter reads the text from `static/lang/en.json` and `re-en.json`.
 
 ## Rules text only
 

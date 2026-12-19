@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generated": "2026-12-07T23:39:10Z",
+  "generated": "2026-12-19T08:53:20Z",
   "addons": [
     {
       "id": "dicecloud-v1",
@@ -10,14 +10,14 @@
       "version": "1.1.0",
       "path": "importers/dicecloud-v1/dicecloud-v1.yml",
       "requires_script": true,
-      "sha256": "67fede218b31981c43071cb3472899664a3a92359cd81db3ee6ed9d26f84c811",
+      "sha256": "ba281381b90b037df86e9340b44a7ee7a3671a3c12c2fa2b1a5ca1c99108cf29",
       "description": "D&D 5e characters from DiceCloud v1: paste a character's link, or upload a saved copy of its API JSON. A public sheet needs nothing more; a private one asks for your DiceCloud API key. Builds the character on the dnd-5e-2024 sheet.",
       "homepage": "https://v1.dicecloud.com",
       "author": "ianfhunter",
       "grimoire_min_version": "1.9.0",
       "sheet": "dnd-5e-2024",
       "user_installable": false,
-      "script_sha256": "ad86860680bf17c8f55dde813829f2e178981fcd704cdb0ff1d25d729b28708a"
+      "script_sha256": "6653d18bffe6727c9dc06b1553752eb8cbb2ff3b2def4be994d744cdf42bafa8"
     },
     {
       "id": "dndbeyond",
@@ -27,14 +27,14 @@
       "version": "1.2.0",
       "path": "importers/dndbeyond/dndbeyond.yml",
       "requires_script": true,
-      "sha256": "745a033cfeef63470626c8b44cab50d3d62b8d3f20d73939cfba50e031868690",
+      "sha256": "74ae9d29f7cc753d730946eafbdfd6d70a5bedf237c44f7c5aad8586b962c452",
       "description": "D&D 5e characters from D&D Beyond: paste a character's link, or upload a saved copy of its JSON. The character must be shared publicly. Builds the character on the dnd-5e-2024 sheet.",
       "homepage": "https://www.dndbeyond.com",
       "author": "ianfhunter",
       "grimoire_min_version": "1.9.0",
       "sheet": "dnd-5e-2024",
       "user_installable": false,
-      "script_sha256": "b7b02382f5846263d4759a74ac4b4cd242617120c28f0cf2f1c7c7c85afaf135"
+      "script_sha256": "fa9fb54b624f499d724debdb3d180308f7ede5129f51b89f1ef199f3ee020c69"
     },
     {
       "id": "drivethrurpg",
@@ -44,7 +44,7 @@
       "version": "1.1.0",
       "path": "scrapers/drivethrurpg/drivethrurpg.yml",
       "requires_script": false,
-      "sha256": "835c05822cce6005513606c61d152041391015dd67694494b145339c9d40f6d7",
+      "sha256": "9ff2d312f57207b2056d32b9e2c86b9ff611d893aa4b7898004214f5582ebb65",
       "description": "Book metadata (authors, artists, publisher, page count, genres, ISBN, product code) from DriveThruRPG.",
       "homepage": "https://www.drivethrurpg.com",
       "author": "hunter-read",
@@ -72,7 +72,7 @@
       "version": "1.0.0",
       "path": "importers/forge-steel/forge-steel.yml",
       "requires_script": false,
-      "sha256": "ee49a8fd540fabc82ba33ea3d859f8a204a089dc61786a032fde1bcbdfa34760",
+      "sha256": "eacb9e4b065f19837193a1bfd049d8a7a6a435a30a0a74fa5ad8a3bc27815a70",
       "description": "Draw Steel heroes built in Forge Steel, from the .ds-hero file its Export button saves. Builds the character on the draw-steel sheet.",
       "homepage": "https://forgesteel.net",
       "author": "hunter-read",
@@ -88,7 +88,7 @@
       "version": "1.0.0",
       "path": "importers/hephaistos-2e/hephaistos-2e.yml",
       "requires_script": false,
-      "sha256": "975c327daff30476f208c06c8993e42063e9c18e4b8e4127ac30c0352edf9dd9",
+      "sha256": "bfedb02b894f1fd23ba2860e84cd4a7b9fc04fa7ec07afeb44e75a94c49e108d",
       "description": "Starfinder 2e characters from Hephaistos 2E or Pathbuilder 2e's Starfinder mode, which write the same JSON. In Hephaistos open the menu at the top left and download the character's JSON; in Pathbuilder choose Menu \u2192 Export \u2192 Export JSON, open the link it gives you and save the page as a .json file. Upload that file. Builds the character on the starfinder-2e sheet.",
       "homepage": "https://sf2e.hephaistos.online",
       "author": "jonstump",
@@ -104,12 +104,12 @@
       "version": "1.0.0",
       "path": "scrapers/nobleknight/nobleknight.yml",
       "requires_script": true,
-      "sha256": "8ef66cfca1ced0d8230ec1b1ba3d0f429c45ebd1a44f9ce2eb6990d035db1b6b",
+      "sha256": "25a5659343ca84a656936f64edad10fc732103429d23ef7aeb39f08f5bb21c03",
       "description": "Book metadata (title, authors, publisher, genres, year, product code) from Noble Knight Games.",
       "homepage": "https://www.nobleknight.com",
       "author": "hunter-read",
       "grimoire_min_version": "1.7.2",
-      "script_sha256": "02d57ba88c8587bdbe71f6e9312ca744241df6b26a6c465ee9ff15e5c996b16d",
+      "script_sha256": "50eccf70b054ff1e23df2823b1d87d274026f05c0782fa1f40e6a4ddf097a064",
       "changelog": [
         {
           "version": "1.0.0",
@@ -127,7 +127,7 @@
       "version": "1.0.0",
       "path": "importers/pathbuilder-2e/pathbuilder-2e.yml",
       "requires_script": false,
-      "sha256": "b2f93bc0c29e41f5f513ff55c44dd812ab4eb3c981f9768a237de2198ea1fefd",
+      "sha256": "ac341d462bbd98d121a9a25905d4b26042ff1334429eb138ac0a819130c43df4",
       "description": "Pathfinder 2e characters from Pathbuilder 2e. In Pathbuilder choose Menu \u2192 Export \u2192 Export JSON, open the link it gives you, save the page as a .json file, and upload that. Builds the character on the pathfinder-2e sheet.",
       "homepage": "https://pathbuilder2e.com",
       "author": "hunter-read",
@@ -143,12 +143,12 @@
       "version": "1.0.2",
       "path": "scrapers/rpggeek/rpggeek.yml",
       "requires_script": true,
-      "sha256": "315468e0947c4b3bc7c1f6d363d9dae255db10e960bb2ce1183d70b989ddb650",
+      "sha256": "8b6b74a4187a6332c630d554cc2397ccf828245d677981f38a885fd62a90f7cf",
       "description": "Book metadata (title, authors, artists, publisher, genres, year) from RPGGeek.",
       "homepage": "https://rpggeek.com",
       "author": "vandie",
       "grimoire_min_version": "1.9.2",
-      "script_sha256": "d17f5e268349ac1f1cca851752f1920af1d4036e6d0330dd79a573898c4ba30c",
+      "script_sha256": "8be8778622f1c9cc4a6db190a7c0f9f705147b15e190b7c880559480d5c6ddde",
       "changelog": [
         {
           "version": "1.0.2",
@@ -178,12 +178,12 @@
       "version": "1.0.2",
       "path": "scrapers/rpggeek-system/rpggeek-system.yml",
       "requires_script": true,
-      "sha256": "ec9c7a18b491ca9e69ae6e52397398dd9d1694c62e0dbd975cecfb659c3ddf08",
+      "sha256": "a10857fed44c25f71b075adb829d77f9fbec0d096fcb07ebda5e93302cd068be",
       "description": "Game-system metadata (publishers, year, genres, dice, system family) from RPGGeek.",
       "homepage": "https://rpggeek.com",
       "author": "vandie",
       "grimoire_min_version": "1.9.2",
-      "script_sha256": "46ecc86e21c5628fc0abb1c895655dd9dd2618d7ab52271cf2314e93b543c4af",
+      "script_sha256": "581d1126a3703c481dcd7217f595c59f4d7635a87c994029d9b9d68a00ce8c47",
       "changelog": [
         {
           "version": "1.0.2",
@@ -213,7 +213,7 @@
       "version": "1.0.1",
       "path": "scrapers/ttrpg-wiki/ttrpg-wiki.yml",
       "requires_script": false,
-      "sha256": "4de7fbfae23828e1a576270bb5be0eb41ede164f57b4ab1eebf260f1fc6530b7",
+      "sha256": "02b6a5f4922d3edf0b2fee6c71c099f1ffe70fd9a66b188eac672d9c8fbe3650",
       "description": "System metadata (publisher, year, family, dice, licence, genre) for 236 tabletop RPGs.",
       "homepage": "https://ttrpgwiki.com",
       "author": "hunter-read",

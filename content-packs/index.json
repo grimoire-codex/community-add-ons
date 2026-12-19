@@ -1,7 +1,7 @@
 {
   "$schema": "../schema/content-pack-index.schema.json",
   "version": 1,
-  "generated": "2026-12-11T15:37:50+00:00",
+  "generated": "2026-12-19T08:53:20+00:00",
   "packs": [
     {
       "pack_id": "dnd-5e-srd",
@@ -11,86 +11,86 @@
         {
           "name": "_meta.json",
           "path": "content-packs/dnd-5e-srd/_meta.json",
-          "sha256": "b904ba84854e09cc9c37e6909510fae5dddbcfcfd90833f77dacae71f2f9ce07",
-          "bytes": 5600
+          "sha256": "7808ab14f7cfd0f02ecbfe3ee1777271b5ad61614a5813ca28251ea05973921a",
+          "bytes": 5822
         },
         {
           "name": "background.json",
           "path": "content-packs/dnd-5e-srd/background.json",
-          "sha256": "80de897ba96bba1b4ee1eb031bb29a9de9608f394a2654a5ddcd4792075f668b",
-          "bytes": 1291
+          "sha256": "f04dff828cb4fc2fcb8c1ec18e466b464b88b197f46a3588df16d944da4ec606",
+          "bytes": 1341
         },
         {
           "name": "class.json",
           "path": "content-packs/dnd-5e-srd/class.json",
-          "sha256": "ec9f7877240a549738d532bbd7536a1b9d2a9d9e2c3befddb3c5c2ef87d05006",
-          "bytes": 8015
+          "sha256": "477e464ef8eaa07636c15ccaf462c8b0ac17d7b7f01d18228437359013059e19",
+          "bytes": 8305
         },
         {
           "name": "condition.json",
           "path": "content-packs/dnd-5e-srd/condition.json",
-          "sha256": "910d0abf0c72555799295df580e8f3570166f5c93c1f2cb8e7ae79b046724a62",
-          "bytes": 7135
+          "sha256": "9d7905810964d0017c91bf1331e4e6fff1271360a71cd9029b0cbae9d45aec1b",
+          "bytes": 7212
         },
         {
           "name": "feat.json",
           "path": "content-packs/dnd-5e-srd/feat.json",
-          "sha256": "1ff029affa7acc0d162c80e93625d86ffe2c66aedccf4d234511778c7e753545",
-          "bytes": 4665
+          "sha256": "863e48d357225c7be1f6ff3df897c1831923f27a4d39f307e766347bfaf0d1f8",
+          "bytes": 4786
         },
         {
           "name": "feature.json",
           "path": "content-packs/dnd-5e-srd/feature.json",
-          "sha256": "15166e44855387cd7b08aec716e87702f2795e65c5b6f48bcd33262da28a1a1b",
-          "bytes": 125117
+          "sha256": "a3226f6d17c4094817b821ea46acb1b219c5c229988bcd20d219c6fba627eb3f",
+          "bytes": 126724
         },
         {
           "name": "item.json",
           "path": "content-packs/dnd-5e-srd/item.json",
-          "sha256": "f8ca8eb28f3868836cb15b5c25818f7cf199051c5257fc2b589001cf153dcc5a",
-          "bytes": 56362
+          "sha256": "46cd395cd025013d6ab3985fc7aa2d254b9de42b3f90b40e3ab0debd53cb0fc1",
+          "bytes": 58078
         },
         {
           "name": "magic_item.json",
           "path": "content-packs/dnd-5e-srd/magic_item.json",
-          "sha256": "b44f11927d8134c672f1cb2d9421930f193dd15d693f0f15d5c8d5c67b2851f3",
-          "bytes": 234843
+          "sha256": "de99e0574c83cf90800f6f7df56f784e9bc5a3f0a3b2d34ee33421eb54bcff62",
+          "bytes": 237053
         },
         {
           "name": "monster.json",
           "path": "content-packs/dnd-5e-srd/monster.json",
-          "sha256": "86d530c22f9f4928e501811ddb1a34a3e699b4f09038a75eb893c39e06f4b769",
-          "bytes": 468074
+          "sha256": "08e6e887342bcf7bd44dc208a82f0f011c74c3b19accba4b0dd093841f76afd4",
+          "bytes": 477164
         },
         {
           "name": "rule.json",
           "path": "content-packs/dnd-5e-srd/rule.json",
-          "sha256": "32f869e5f6ffc84c6d0e472272271c8c39320efe8061d2f42ae84c476986e6f8",
-          "bytes": 168017
+          "sha256": "b20e8b5d3adabab27378c4984b83384875e8d525fb450fc4fdf8b817c135121b",
+          "bytes": 169287
         },
         {
           "name": "species.json",
           "path": "content-packs/dnd-5e-srd/species.json",
-          "sha256": "b30f2b92736a711a54c701abbe5e322974c98dbdd162b06658c870eba5fbaf78",
-          "bytes": 3238
+          "sha256": "4ad794c56d9187ae840df50e4210e95df5c288313e4e52f4db2d49b65b68f9cb",
+          "bytes": 3321
         },
         {
           "name": "spell.json",
           "path": "content-packs/dnd-5e-srd/spell.json",
-          "sha256": "55f7f99923faf7839de5290ac84e892340626a41ad0cbd6f288e530ceb28d17a",
-          "bytes": 354751
+          "sha256": "156657341e3b52917c0b9bd21e906956a435f0db778a21f44f210eda337323a0",
+          "bytes": 359499
         },
         {
           "name": "subclass.json",
           "path": "content-packs/dnd-5e-srd/subclass.json",
-          "sha256": "c40f718d9e8b7c6bbac897c64641b893841bb5e2c9968d92c9ecd88ea4dffb1a",
-          "bytes": 7665
+          "sha256": "026104edba9ef01aee0e615613c5dad76d8591ae5dc9f478153752d88f97ad2e",
+          "bytes": 7775
         },
         {
           "name": "trait.json",
           "path": "content-packs/dnd-5e-srd/trait.json",
-          "sha256": "2b6f1cbd91034832a0d3433665f655da568e6fc027797f413e531bc62de72384",
-          "bytes": 7983
+          "sha256": "77ad0ff61538d41009d4044aa0a11763306365c28880fa3a0fe9737ef8cb9cb0",
+          "bytes": 8183
         }
       ],
       "entry_count": 1674,
@@ -124,92 +124,92 @@
         {
           "name": "_meta.json",
           "path": "content-packs/dnd-5e-srd-5-1/_meta.json",
-          "sha256": "c5bd18a3c253de1218f47c53152fdaa05b833e37a6467bf9c5ec69f2cb6a5b2e",
-          "bytes": 5326
+          "sha256": "1826c533ecdbfc1ff1c67f8903f1e49470d0badbb6ae672f83b1d51a7beeb55a",
+          "bytes": 5531
         },
         {
           "name": "background.json",
           "path": "content-packs/dnd-5e-srd-5-1/background.json",
-          "sha256": "421282064ae99ec971f99d1bc04bf1984b0633ee7eb7af5c4e4ff6a9a24703fe",
-          "bytes": 4206
+          "sha256": "9f417a2a357cd0d055c7293f2993031c399e751445b4e0ddc44a93ab73471c62",
+          "bytes": 4222
         },
         {
           "name": "class.json",
           "path": "content-packs/dnd-5e-srd-5-1/class.json",
-          "sha256": "0226ed99ff18c32b42bef1175081bfa6d7a6c97a31b3307b63aab21794e2a4c6",
-          "bytes": 16917
+          "sha256": "21176b7d01b8a351dae1f5992e9b5bcb55573084ccdf9fffa12b7cb1743c6df3",
+          "bytes": 17286
         },
         {
           "name": "condition.json",
           "path": "content-packs/dnd-5e-srd-5-1/condition.json",
-          "sha256": "2fea04edb4145ff8ef6c1ab8f61cd6d4758fb985a2dc89156dd91e860012b2c2",
-          "bytes": 6157
+          "sha256": "e6ea4d97ff19f16ce045e9c058aee42e6031d0a237a0bc83433bc0336f288f74",
+          "bytes": 6234
         },
         {
           "name": "feat.json",
           "path": "content-packs/dnd-5e-srd-5-1/feat.json",
-          "sha256": "a1075ab8f4233d151bc0bda5cdfed617863388e8ff7fe367841e1d4f4c17ca32",
-          "bytes": 539
+          "sha256": "2dd69b7c4d89470338944d85027b6964904dc88c2fa8f4912017851024fcbd4c",
+          "bytes": 548
         },
         {
           "name": "feature.json",
           "path": "content-packs/dnd-5e-srd-5-1/feature.json",
-          "sha256": "3b02bab27390bce36a473c2d28f481a89f2953c1e2a4443421e2bbfdbe94df5f",
-          "bytes": 134812
+          "sha256": "16bc981e9940c593877a886eff8b3fbc0855f70183d12c759fd284f5f017d7c6",
+          "bytes": 136541
         },
         {
           "name": "item.json",
           "path": "content-packs/dnd-5e-srd-5-1/item.json",
-          "sha256": "cfbf48bd85472fa8163402fa0ea73ebf75b1de632fda62060b4d6e0184c163c3",
-          "bytes": 75466
+          "sha256": "575dcabbfe09ef04ba10cf30bd683ed81870b2b9c8ac9b0142b1b33caf334304",
+          "bytes": 77357
         },
         {
           "name": "magic_item.json",
           "path": "content-packs/dnd-5e-srd-5-1/magic_item.json",
-          "sha256": "976802597229dd5f8101c3ba5e3b516977aa63e8b3976cb6d21212a7947c446d",
-          "bytes": 244235
+          "sha256": "97cf010ed84cadbf2517db43e1ba5604f98b0f7e1f77acbfbeb8f01ef2348b3d",
+          "bytes": 246437
         },
         {
           "name": "monster.json",
           "path": "content-packs/dnd-5e-srd-5-1/monster.json",
-          "sha256": "f31df70e6aafd7afc815d8a000707e6c92d82948a08ee64fb956db93306dfa74",
-          "bytes": 496267
+          "sha256": "be251f8a69f3258479b677463b72d4e6679aaca44ca4966afccfbe4f73d06485",
+          "bytes": 504411
         },
         {
           "name": "race.json",
           "path": "content-packs/dnd-5e-srd-5-1/race.json",
-          "sha256": "f7f263aa1e877f9566c9b3cc55d4bf515122c88e4f51dde8eab9010eb56c3356",
-          "bytes": 13923
+          "sha256": "230a8640c81e04ace92ea7999da7b2011c3035e97415d507e0d490fc5df401e9",
+          "bytes": 14112
         },
         {
           "name": "rule.json",
           "path": "content-packs/dnd-5e-srd-5-1/rule.json",
-          "sha256": "eb1f26ff5d5fc9881339eb9073836df1842f48fdcef4f30b49d11f46554b2fbe",
-          "bytes": 300951
+          "sha256": "ac76fa463a5a27dd63a54e355395178506ccbbfc508d7f4e13696546ea291a27",
+          "bytes": 302645
         },
         {
           "name": "spell.json",
           "path": "content-packs/dnd-5e-srd-5-1/spell.json",
-          "sha256": "4fb4b26ab5b24bda43ed9f4dfeefa1bdf7f6b9d10c3ceac5dcd45cb582710e39",
-          "bytes": 387527
+          "sha256": "f42f704ab8a90d1c2c9ba0b14aeb54f6d4f2531c433310e6aa49cf02e1a1f1f6",
+          "bytes": 391995
         },
         {
           "name": "subclass.json",
           "path": "content-packs/dnd-5e-srd-5-1/subclass.json",
-          "sha256": "91b77f8ed10b7f9d199ccb12abd0a5e9d5ea37fbcc8d3773e3934cac8dac529e",
-          "bytes": 5238
+          "sha256": "ffec701693f0e6ad3c56d50f64ece3a06dd658cf546bd8154066510ad2462656",
+          "bytes": 5360
         },
         {
           "name": "subrace.json",
           "path": "content-packs/dnd-5e-srd-5-1/subrace.json",
-          "sha256": "7e2e45f699309bc5f9c04cd70b8273e8b5c269acf55adea18a302d0d17bcb84b",
-          "bytes": 2823
+          "sha256": "a78ef1b87b4e1496b319f563cabda40ec376c08715028beac9489e7445d68504",
+          "bytes": 2889
         },
         {
           "name": "trait.json",
           "path": "content-packs/dnd-5e-srd-5-1/trait.json",
-          "sha256": "dba26475bb4246bc7e182a4cf3f83f1483c8d697a21e184a1d099dd0486415e8",
-          "bytes": 11105
+          "sha256": "26a676e06675033ebca7c1bbee7d2cd3d9993b384db514f015d5481a12a910b6",
+          "bytes": 11311
         }
       ],
       "entry_count": 1729,
@@ -244,86 +244,86 @@
         {
           "name": "_meta.json",
           "path": "content-packs/draw-steel-core/_meta.json",
-          "sha256": "599ae2c7d4af1890beaa76e9fa3d76e36527e0c3db35b01062996fb2e6feb4b1",
-          "bytes": 966
+          "sha256": "de83f57755179c94c11acd35b72ba022f2f8a63b6c189432bd2798f5b9ca86c6",
+          "bytes": 979
         },
         {
           "name": "ability.json",
           "path": "content-packs/draw-steel-core/ability.json",
-          "sha256": "f233f3ad640a62ebc5087b9f6809357f09fa025392f42fcb4f1ecbc8a1c67aef",
-          "bytes": 390210
+          "sha256": "ef576dc1ae4e6acc952bf37f5e68bc46da5a7de6a15327024b5dda6bc70a6a85",
+          "bytes": 399715
         },
         {
           "name": "ancestry.json",
           "path": "content-packs/draw-steel-core/ancestry.json",
-          "sha256": "6e2026377ce2a4c1c90506fb1eaf76bec807ea8dec5d29b97b92167f0e3725c4",
-          "bytes": 7262
+          "sha256": "c347890ab32135c06da53f501556ce99a8badb0c12e04025af287a68133ad1b2",
+          "bytes": 7408
         },
         {
           "name": "career.json",
           "path": "content-packs/draw-steel-core/career.json",
-          "sha256": "8ee1b2a0f771ee506d620b45de39c5baf921ea7328b8894a19cf57bcbb1d6e75",
-          "bytes": 59334
+          "sha256": "b4c430a96f1fdd787d15351f58e0052a16d1166e80454d47a1da8dd6a80fa9d4",
+          "bytes": 60474
         },
         {
           "name": "class.json",
           "path": "content-packs/draw-steel-core/class.json",
-          "sha256": "cf7bff4a4aba27b3c102db62ddb31b92ff9d4e8a66a1460d21352ed9b8042ce9",
-          "bytes": 18454
+          "sha256": "7d43d5e148672f1bdf43a6b741c333239753c657a31d2906f8aeeeab17d62c0e",
+          "bytes": 19040
         },
         {
           "name": "complication.json",
           "path": "content-packs/draw-steel-core/complication.json",
-          "sha256": "2bab3509d41c35a2fef9fb1ef8bfabb5b01a65b89e226ad538d7a829998a3c0c",
-          "bytes": 70513
+          "sha256": "780f86768fd54ed71992c71a103a4bb14a0571ce7e763462b18d9fed4332c9b6",
+          "bytes": 71015
         },
         {
           "name": "culture.json",
           "path": "content-packs/draw-steel-core/culture.json",
-          "sha256": "43f13b2b8058c1e515f087e46a5801da2e2d31ac03a0f9fd94d2777c8d101ed0",
-          "bytes": 22616
+          "sha256": "2d74cb51cf1191e689e307e8dcbc09f899c0645f4d1d178088fb37c51a0c2e91",
+          "bytes": 23762
         },
         {
           "name": "domain.json",
           "path": "content-packs/draw-steel-core/domain.json",
-          "sha256": "7e1b453909ad16eec109cbe4087b38e77a1cf8e4485147b6750e4285e303ede9",
-          "bytes": 19854
+          "sha256": "355192ff4f509b5b51be58abaa986aaa78175275fdeadfd4548cc4943917eadf",
+          "bytes": 19916
         },
         {
           "name": "feature.json",
           "path": "content-packs/draw-steel-core/feature.json",
-          "sha256": "3b13dfa30e99fc6a76559669a6d6225fac3b57bbb5b9a8bdef5080fe5ad07ec8",
-          "bytes": 245952
+          "sha256": "a2213418429b7268b8d3b07ba62725a9fe7e554ca8158f8110b18d3d8f76fa29",
+          "bytes": 250973
         },
         {
           "name": "kit.json",
           "path": "content-packs/draw-steel-core/kit.json",
-          "sha256": "96ff29675ad388372139e75df1cc02c62936eb8d7fdbcb154e20b946b372df23",
-          "bytes": 16936
+          "sha256": "274442ab57eab346a0004b26a3beb159d088d095430ccca21b34d75bf5afbd55",
+          "bytes": 17447
         },
         {
           "name": "perk.json",
           "path": "content-packs/draw-steel-core/perk.json",
-          "sha256": "487975a6dc88c804646815c7fa589554e54f7651c2bd2dcec27c4d637e3178ad",
-          "bytes": 17334
+          "sha256": "fb95cb7d68843db95b5f9948eab6f1febb32af6a5269908aa99954628f03b649",
+          "bytes": 17618
         },
         {
           "name": "subclass.json",
           "path": "content-packs/draw-steel-core/subclass.json",
-          "sha256": "689f9c227a77909f0f512c9266bebcc644015a868b17373fb055e1ce0d9f79f6",
-          "bytes": 11005
+          "sha256": "53682d8560349eac788678760fa2840c99ff4125855e174255cb9ec5cef68421",
+          "bytes": 11207
         },
         {
           "name": "title.json",
           "path": "content-packs/draw-steel-core/title.json",
-          "sha256": "33d532d22172904235be5640b7e2448afceec11a5e0c615bf94fb27b3bd63f5e",
-          "bytes": 54775
+          "sha256": "1af780771c9df930a765e8b6a50229a98e1a46299c5375f489733b26f82c8957",
+          "bytes": 55211
         },
         {
           "name": "trait.json",
           "path": "content-packs/draw-steel-core/trait.json",
-          "sha256": "770b0c390f1c82597f3d6a2fc497f8517884b11926b9594a62337e64c9db68ab",
-          "bytes": 29937
+          "sha256": "66302f46cc00de869c3d463b6683b816deacf89fbaa22a45e18b7c9a5b8151d9",
+          "bytes": 30740
         }
       ],
       "entry_count": 1691,
@@ -357,50 +357,50 @@
         {
           "name": "_meta.json",
           "path": "content-packs/pf2e-player-core/_meta.json",
-          "sha256": "66a675554aeb2cea43ccfc67876252347a0e581bef7e07b28dabe0d032b0fed5",
-          "bytes": 1835
+          "sha256": "c03d5aab278c196b3b13c007c20669a62f907be43b6271bd61fc52a4f4e5b894",
+          "bytes": 1848
         },
         {
           "name": "ancestry.json",
           "path": "content-packs/pf2e-player-core/ancestry.json",
-          "sha256": "3a1def2f5041743a74903a0238d079bf54ad0b574093c15a81c72d726faa2b06",
-          "bytes": 4831
+          "sha256": "3bd45bdd266576305a81b39adedc1cc1ebca8f2342dce9f9b13bc9e28a923ed5",
+          "bytes": 4953
         },
         {
           "name": "background.json",
           "path": "content-packs/pf2e-player-core/background.json",
-          "sha256": "26cc8f9e043101d78bbcc7224e9327a6dd896b65c00bceda8ef61d39161c255a",
-          "bytes": 20503
+          "sha256": "df771390ec2fdb2767e2ca179fbf3fd223e00cb65a24f5bf3eeab1bf4f026845",
+          "bytes": 21069
         },
         {
           "name": "class.json",
           "path": "content-packs/pf2e-player-core/class.json",
-          "sha256": "476875a355a8f2129d25c0cc16d6afe1e345d29a2dafea3460ba4f2b1c618394",
-          "bytes": 10442
+          "sha256": "8017b559d3b8af9f63776a97d7701505b0c8f1b740e1bcf732695e405f1567b8",
+          "bytes": 10796
         },
         {
           "name": "feat.json",
           "path": "content-packs/pf2e-player-core/feat.json",
-          "sha256": "19ce762e3709aa8a85db1bd4d81a2fd2b321295e31d5989af2885651775fa974",
-          "bytes": 476951
+          "sha256": "acb1eac271a682767fb420f48f39cb26da7dd10d945561c433516d536083e1ce",
+          "bytes": 486259
         },
         {
           "name": "feature.json",
           "path": "content-packs/pf2e-player-core/feature.json",
-          "sha256": "01b4f4c5b734b12d1603658fb3a7b91152bfdd0be36eac8b9b89eece2f8d1350",
-          "bytes": 109219
+          "sha256": "053a6a6b4b17daaaca54e0b3be9c43cdc0eabfae17eaaf3409a8651c39befe8a",
+          "bytes": 110715
         },
         {
           "name": "heritage.json",
           "path": "content-packs/pf2e-player-core/heritage.json",
-          "sha256": "a02e30bc2a18f04c51e67e47341ce847d75ae1931c25ba2205294744d83fe5a8",
-          "bytes": 19149
+          "sha256": "a39c2fb4d37359db6cd0170eebebf226778c8f07be436b88905769a055c36634",
+          "bytes": 19543
         },
         {
           "name": "spell.json",
           "path": "content-packs/pf2e-player-core/spell.json",
-          "sha256": "8e5e00d43990019e9ff758f130cf0af1e93f7fbe09189b76626a03096f9f595b",
-          "bytes": 477099
+          "sha256": "f7f7772aea8ef62e29501339c5eb48830b1a795de3c3f9a96e2080511f097abc",
+          "bytes": 484436
         }
       ],
       "entry_count": 1606,
@@ -428,50 +428,50 @@
         {
           "name": "_meta.json",
           "path": "content-packs/sf2e-player-core/_meta.json",
-          "sha256": "facc82195949bd25dba23d73195a9135cf46957c42e9c7b2d5f118af6e3df453",
-          "bytes": 1329
+          "sha256": "f1040a33e9e06cc13b3156d9136a3d8025de2a319a109c757c6ca491b1a11b06",
+          "bytes": 1342
         },
         {
           "name": "ancestry.json",
           "path": "content-packs/sf2e-player-core/ancestry.json",
-          "sha256": "ebad34e658776e8436473d34437dfe36d7ac1eedee8522abd67dcc2f51db47c5",
-          "bytes": 5109
+          "sha256": "d8f246a8f940e8fa8d6df9dc48175dc3f57603ebb553fa8ee21e616a14d06537",
+          "bytes": 5261
         },
         {
           "name": "background.json",
           "path": "content-packs/sf2e-player-core/background.json",
-          "sha256": "dcf55b4112f3b2d65282b3c6dcc943ca2140504bc45509eb925a4a5919ecd9a5",
-          "bytes": 16272
+          "sha256": "f9be5b6d16098eb2a1ad6ea60581d587d548f5396473e8fafa0604ff23c1620f",
+          "bytes": 16732
         },
         {
           "name": "class.json",
           "path": "content-packs/sf2e-player-core/class.json",
-          "sha256": "11cd100a4ac36c1c84ff2e3020ac5ce95a0a3e509815f5d0ee117e4486670c1c",
-          "bytes": 8321
+          "sha256": "03efd5f3562e6ebd1c6a670437a44c572f88bf2358f56cce0ca9cf72175d4952",
+          "bytes": 8595
         },
         {
           "name": "feat.json",
           "path": "content-packs/sf2e-player-core/feat.json",
-          "sha256": "03429dab0cd84b0bbe5b14797b1886f719e3dd4ceac61ab6cec8efc6b2a1b4ed",
-          "bytes": 290542
+          "sha256": "a941ae90858032c0fab391f6128205fa70e33a80a51dc413416199e30cbe3299",
+          "bytes": 296275
         },
         {
           "name": "feature.json",
           "path": "content-packs/sf2e-player-core/feature.json",
-          "sha256": "a6047d2fbe8f30c8aec39ff1b7259031dc282b0e29f5597985d0c64f61a2403e",
-          "bytes": 76652
+          "sha256": "1e76c521efd2db93fe6bbb7af26aefa2076e98c158c5a5d3cc9d02fa9b7b2151",
+          "bytes": 77761
         },
         {
           "name": "heritage.json",
           "path": "content-packs/sf2e-player-core/heritage.json",
-          "sha256": "1648ab61657eea450a7c6c5029897ebbcbfc58aea02d1874d1057af68551d846",
-          "bytes": 14613
+          "sha256": "91eafa3df6819b898682c6cc2ff58b50f8967b3f513685c9f201c17da4c98593",
+          "bytes": 14919
         },
         {
           "name": "spell.json",
           "path": "content-packs/sf2e-player-core/spell.json",
-          "sha256": "b4d5d3fcb972e328bb70d4d4ede0239fa856685a492578c5af9c14e64f872559",
-          "bytes": 169825
+          "sha256": "fee187a3f1475295044c12f1b6a6d4b7b8d30ca8a1230fbfc5defad4fea3de55",
+          "bytes": 172092
         }
       ],
       "entry_count": 882,
@@ -499,50 +499,50 @@
         {
           "name": "_meta.json",
           "path": "content-packs/sf2e-tech-core/_meta.json",
-          "sha256": "f1a57307a714cc20ff66195ede559cd346f9873bd6b336e7178620f86323df64",
-          "bytes": 1585
+          "sha256": "867238dbb2982076e6734d369b56a763611e243278b31be12cc23f675d59809f",
+          "bytes": 1598
         },
         {
           "name": "ancestry.json",
           "path": "content-packs/sf2e-tech-core/ancestry.json",
-          "sha256": "4b37fc2c08e4a98dac4f6bea6f5fa7b58f4c5e776193c14e05663cce4c0771a2",
-          "bytes": 1692
+          "sha256": "28d3d8188f8118827d8a7109087d4934bb80af8735399bde5640235d007e2ed7",
+          "bytes": 1739
         },
         {
           "name": "background.json",
           "path": "content-packs/sf2e-tech-core/background.json",
-          "sha256": "edd5cc5d120ad2042824028feb16f2f6ce225f64cc3d50fad772449031165caa",
-          "bytes": 7534
+          "sha256": "702978fab97b49daf8b3f23bec0cf16dbf16c12242aeeba88991347a20955e79",
+          "bytes": 7744
         },
         {
           "name": "class.json",
           "path": "content-packs/sf2e-tech-core/class.json",
-          "sha256": "7de5093d2a5bbb8ecab9085c8c23c2b162039fb556410407a3c55f52f8734881",
-          "bytes": 2690
+          "sha256": "14e26102d05000e17bbdd0ddaf2ccf0bfab5aa6452933ed47563a5d3ecbec200",
+          "bytes": 2786
         },
         {
           "name": "feat.json",
           "path": "content-packs/sf2e-tech-core/feat.json",
-          "sha256": "4b4218e2f3f9bb579cf5cfdfe7676edc93a252fad6a21883cea40c5a8a1c25c1",
-          "bytes": 184007
+          "sha256": "828620e90920ce40fee19177989de9a1dd0c496572eb571ce39965c139b03e95",
+          "bytes": 187529
         },
         {
           "name": "feature.json",
           "path": "content-packs/sf2e-tech-core/feature.json",
-          "sha256": "b1c772ed99eb8f8fbfbc68487fc4c5f830fb337da64525fad40187f9eb631753",
-          "bytes": 37894
+          "sha256": "5a0bd2a0cf2dcae049e8b8d1fb152cd79ea607b894e5bc16ec70e0e61fbb8eb1",
+          "bytes": 38265
         },
         {
           "name": "heritage.json",
           "path": "content-packs/sf2e-tech-core/heritage.json",
-          "sha256": "86add4c25cbd3e14d4a1a9e05d61d3af99f9fad05002337e5ffd82a2f04ffa14",
-          "bytes": 7097
+          "sha256": "d1f3ef3e6652ca129aa92855c12742110b65f7df424bf9fb9a5737c52b635f4c",
+          "bytes": 7243
         },
         {
           "name": "spell.json",
           "path": "content-packs/sf2e-tech-core/spell.json",
-          "sha256": "ca8fc7a47870310f774e8f65334790e270684d8d13184342343d7c63ad423d67",
-          "bytes": 87404
+          "sha256": "ec051a4a7011e983bd9ccd66d0f78415de19c52ceae40cd73822c8f4d212217d",
+          "bytes": 88861
         }
       ],
       "entry_count": 496,

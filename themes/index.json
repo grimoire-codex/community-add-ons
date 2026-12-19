@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generated": "2026-11-10T16:20:42Z",
+  "generated": "2026-12-19T08:53:20Z",
   "themes": [
     {
       "id": "codex-red",
@@ -12,7 +12,7 @@
         "dark"
       ],
       "path": "themes/codex-red/codex-red.json",
-      "sha256": "1edd5226b7677cb3e5429e851074f7839a4dd275d6dd7be9cde7448c84f041ee",
+      "sha256": "9501e9775f3a205c41d171bf457f14e9b39ee54795cb0b8e761e824c1623d161",
       "app_mode": "codex",
       "author": "hunter-read",
       "description": "Crimson on cool gunmetal, from the Codex logo. Codex's steel accent traded for crimson, with danger and warning moved off it - onto vermilion and amber - so a destructive button never looks like the primary one. Every text and accent pairing clears WCAG AA (4.5:1). Follows System, so it tracks your OS setting.",
@@ -29,7 +29,7 @@
         "dark"
       ],
       "path": "themes/high-contrast/high-contrast.json",
-      "sha256": "b6de8d3c1dae8448ca9328bf33ed14021cceb0d7273e87a7ad4d58a98b0b6e4a",
+      "sha256": "9c7e934c0f2334fa785a9e9dc45464836020c63df4a22ad014ada1a9cf270af8",
       "app_mode": "grimoire",
       "author": "hunter-read",
       "description": "Maximum legibility in both light and dark: pure black or pure white surfaces, full-strength text, and saturated accents. Every foreground clears WCAG AAA (7:1) against every background, and the low-contrast greys of the default theme are gone. Follows System, so it tracks your OS setting. Raises luminance contrast only \u2014 it does not address colourblindness, which needs more than a change of colour.",
@@ -46,7 +46,7 @@
         "dark"
       ],
       "path": "themes/one-dark/one-dark.json",
-      "sha256": "110c080d890ab344f745e4c484bdb2318e4630508d9676cc4af835b3a62cbcce",
+      "sha256": "ca5f89689b510899f60b427c2d841259c66853cb988804341008544f6125acb5",
       "app_mode": "grimoire",
       "author": "hunter-read",
       "description": "Atom's One Dark and One Light, brought to Grimoire. The familiar editor palette \u2014 slate-blue surfaces and soft syntax hues in dark, warm off-white and deeper inks in light \u2014 with the gold accent traded for One's blue. Follows System, so it tracks your OS setting.",

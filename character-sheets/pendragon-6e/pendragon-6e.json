@@ -7024,15 +7024,15 @@
       "label": "Knockdown"
     },
     "weapon_damage": {
-      "formula": "floor((str + siz) / 6)",
+      "formula": "round((str + siz) / 6)",
       "label": "Weapon Damage (d6)"
     },
     "brawling_damage": {
-      "formula": "floor((str + siz) / 6)",
+      "formula": "round((str + siz) / 6)",
       "label": "Brawling Damage"
     },
     "movement_rate": {
-      "formula": "floor((str + dex) / 2) + 5",
+      "formula": "round((str + dex) / 2) + 5",
       "label": "Movement Rate"
     },
     "major_wound": {
@@ -7040,7 +7040,7 @@
       "label": "Major Wound"
     },
     "healing_rate": {
-      "formula": "floor(con / 5)",
+      "formula": "round(con / 5)",
       "label": "Healing Rate"
     },
     "total_hit_points": {
@@ -7048,7 +7048,7 @@
       "label": "Total Hit Points"
     },
     "unconscious": {
-      "formula": "floor((con + siz) / 4)",
+      "formula": "round((con + siz) / 4)",
       "label": "Unconscious"
     },
     "count_wounds_minor": {
@@ -7088,15 +7088,15 @@
       "label": "Knockdown"
     },
     "spouse_weapon_damage": {
-      "formula": "floor((spouse_str + spouse_siz) / 6)",
+      "formula": "round((spouse_str + spouse_siz) / 6)",
       "label": "Weapon Damage (d6)"
     },
     "spouse_brawling_damage": {
-      "formula": "floor((spouse_str + spouse_siz) / 6)",
+      "formula": "round((spouse_str + spouse_siz) / 6)",
       "label": "Brawling Damage"
     },
     "spouse_movement_rate": {
-      "formula": "floor((spouse_str + spouse_dex) / 2) + 5",
+      "formula": "round((spouse_str + spouse_dex) / 2) + 5",
       "label": "Movement Rate"
     },
     "spouse_major_wound": {
@@ -7104,7 +7104,7 @@
       "label": "Major Wound"
     },
     "spouse_healing_rate": {
-      "formula": "floor(spouse_con / 5)",
+      "formula": "round(spouse_con / 5)",
       "label": "Healing Rate"
     },
     "spouse_total_hit_points": {
@@ -7112,7 +7112,7 @@
       "label": "Total Hit Points"
     },
     "spouse_unconscious": {
-      "formula": "floor((spouse_con + spouse_siz) / 4)",
+      "formula": "round((spouse_con + spouse_siz) / 4)",
       "label": "Unconscious"
     },
     "spouse_count_wounds_minor": {
@@ -7148,15 +7148,15 @@
       "label": "Knockdown"
     },
     "squire1_weapon_damage": {
-      "formula": "floor((squire1_str + squire1_siz) / 6)",
+      "formula": "round((squire1_str + squire1_siz) / 6)",
       "label": "Weapon Damage (d6)"
     },
     "squire1_brawling_damage": {
-      "formula": "floor((squire1_str + squire1_siz) / 6)",
+      "formula": "round((squire1_str + squire1_siz) / 6)",
       "label": "Brawling Damage"
     },
     "squire1_movement_rate": {
-      "formula": "floor((squire1_str + squire1_dex) / 2) + 5",
+      "formula": "round((squire1_str + squire1_dex) / 2) + 5",
       "label": "Movement Rate"
     },
     "squire1_major_wound": {
@@ -7164,7 +7164,7 @@
       "label": "Major Wound"
     },
     "squire1_healing_rate": {
-      "formula": "floor(squire1_con / 5)",
+      "formula": "round(squire1_con / 5)",
       "label": "Healing Rate"
     },
     "squire1_total_hit_points": {
@@ -7172,7 +7172,7 @@
       "label": "Total Hit Points"
     },
     "squire1_unconscious": {
-      "formula": "floor((squire1_con + squire1_siz) / 4)",
+      "formula": "round((squire1_con + squire1_siz) / 4)",
       "label": "Unconscious"
     },
     "squire1_count_wounds_minor": {
@@ -7208,15 +7208,15 @@
       "label": "Knockdown"
     },
     "squire2_weapon_damage": {
-      "formula": "floor((squire2_str + squire2_siz) / 6)",
+      "formula": "round((squire2_str + squire2_siz) / 6)",
       "label": "Weapon Damage (d6)"
     },
     "squire2_brawling_damage": {
-      "formula": "floor((squire2_str + squire2_siz) / 6)",
+      "formula": "round((squire2_str + squire2_siz) / 6)",
       "label": "Brawling Damage"
     },
     "squire2_movement_rate": {
-      "formula": "floor((squire2_str + squire2_dex) / 2) + 5",
+      "formula": "round((squire2_str + squire2_dex) / 2) + 5",
       "label": "Movement Rate"
     },
     "squire2_major_wound": {
@@ -7224,7 +7224,7 @@
       "label": "Major Wound"
     },
     "squire2_healing_rate": {
-      "formula": "floor(squire2_con / 5)",
+      "formula": "round(squire2_con / 5)",
       "label": "Healing Rate"
     },
     "squire2_total_hit_points": {
@@ -7232,7 +7232,7 @@
       "label": "Total Hit Points"
     },
     "squire2_unconscious": {
-      "formula": "floor((squire2_con + squire2_siz) / 4)",
+      "formula": "round((squire2_con + squire2_siz) / 4)",
       "label": "Unconscious"
     },
     "squire2_count_wounds_minor": {
@@ -7268,15 +7268,15 @@
       "label": "Knockdown"
     },
     "squire3_weapon_damage": {
-      "formula": "floor((squire3_str + squire3_siz) / 6)",
+      "formula": "round((squire3_str + squire3_siz) / 6)",
       "label": "Weapon Damage (d6)"
     },
     "squire3_brawling_damage": {
-      "formula": "floor((squire3_str + squire3_siz) / 6)",
+      "formula": "round((squire3_str + squire3_siz) / 6)",
       "label": "Brawling Damage"
     },
     "squire3_movement_rate": {
-      "formula": "floor((squire3_str + squire3_dex) / 2) + 5",
+      "formula": "round((squire3_str + squire3_dex) / 2) + 5",
       "label": "Movement Rate"
     },
     "squire3_major_wound": {
@@ -7284,7 +7284,7 @@
       "label": "Major Wound"
     },
     "squire3_healing_rate": {
-      "formula": "floor(squire3_con / 5)",
+      "formula": "round(squire3_con / 5)",
       "label": "Healing Rate"
     },
     "squire3_total_hit_points": {
@@ -7292,7 +7292,7 @@
       "label": "Total Hit Points"
     },
     "squire3_unconscious": {
-      "formula": "floor((squire3_con + squire3_siz) / 4)",
+      "formula": "round((squire3_con + squire3_siz) / 4)",
       "label": "Unconscious"
     },
     "squire3_count_wounds_minor": {

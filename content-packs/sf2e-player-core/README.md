@@ -12,7 +12,7 @@ Content for the [`starfinder-2e`](../../character-sheets/starfinder-2e/) sheet, 
 | `feature.json` | 123 | Class features by level, and ancestry features |
 | `feat.json` | 521 | Ancestry, class, general and skill feats, with actions, traits and prerequisites |
 | `spell.json` | 151 | Spells and cantrips (rank 0), with traditions, casting, range, area, defense and heightening |
-| `item.json` | 437 | Weapons, armor, gear, consumables and magic items, with level, price, Bulk, traits, rarity and usage |
+| `item.json` | 446 | Weapons, armor, gear, consumables and magic items, with level, price in credits, Bulk, traits, rarity and usage. Weapons add category, group, damage, hands, range, reload, capacity and expend; armor its AC bonus, Dex cap, check and Speed penalties, Strength, category and group; shields their AC bonus, Hardness, Hit Points and Broken Threshold |
 
 The `item` type is this pack's own, declared in its `_meta.json` under
 `content_types`. Grimoire shows it, read-only, in the Starfinder **Compendium** tab
@@ -24,15 +24,15 @@ written, so adding it to a published pack is safe.
 The [Pathfinder Second Edition system for Foundry VTT](https://github.com/foundryvtt/pf2e)
 also carries Paizo's Starfinder Second Edition rules content as JSON, recording each
 item's book and licence. The pack takes **Starfinder Player Core only**, and only items
-marked ORC. It was built at Foundry commit `6b1bc5fd06080261a9ace4ab31307a9173a65f33`.
+marked ORC. It was built at Foundry commit `312d70f4b2800b9ecf99e4fafab164eb904ca72b`.
 
 ```bash
 git clone --filter=blob:none --sparse https://github.com/foundryvtt/pf2e.git
-cd pf2e && git checkout 6b1bc5fd06080261a9ace4ab31307a9173a65f33
+cd pf2e && git checkout 312d70f4b2800b9ecf99e4fafab164eb904ca72b
 git sparse-checkout set packs/sf2e/ancestries packs/sf2e/ancestry-features \
     packs/sf2e/heritages packs/sf2e/backgrounds packs/sf2e/classes \
     packs/sf2e/class-features packs/sf2e/feats packs/sf2e/spells \
-    packs/sf2e/equipment
+    packs/sf2e/equipment static/lang
 # then, from this repository
 python3 scripts/foundry-pf2e/import_pf2e.py /path/to/pf2e --system sf2e
 python3 scripts/build_index.py
@@ -72,6 +72,9 @@ deities, the Drift - as Reserved Material. So the pack carries rules text only:
   entry is left out and listed below. So is an entry that loses every sentence of its
   rule, with nothing left but colour. A kept entry with an empty description stops the
   build.
+- Gear often has no rule prose beyond `Upgrades: 1`, so an item is left out for
+  being colour alone only when a dropped sentence had rule words in it. The Laser
+  Pistol loses "the most popular sidearm in the Pact Worlds" and keeps its stats.
 
 Left out by name (a name matching a reserved term):
 
@@ -117,16 +120,7 @@ Left out because a sentence that states its rule names the setting and the rule 
 | Spectra Ascendant | feat | Drift |
 | Prismeni | heritage | Drift |
 | Aeon Rifle | item | Azlanti |
-| Doshko | item | Veskarium |
-| Laser Pistol | item | Pact Worlds |
-| Laser Rifle | item | Pact Worlds |
-| Mobile Bulwark | item | Veskarium |
-| Quilted Armor | item | Akiton |
 | Shooting Starknife | item | Golarion |
-| Shotalashu Armor | item | Castrovel |
-| Starfall Pistol | item | Akitonian |
-| Talon | item | Swarm |
-| Tempweave | item | Castrovel |
 | Seek the Stars | spell | Pact Worlds |
 
 Left out by requirement - an entry that requires one left out above goes with it:

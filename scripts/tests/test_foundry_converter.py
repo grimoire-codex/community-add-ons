@@ -25,6 +25,16 @@ def load_module(name: str, relative: str):
 conv = load_module("import_pf2e", "scripts/foundry-pf2e/import_pf2e.py")
 
 
+#: The real check, for the source tests at the end; every other test builds from a
+#: fixture tree that is not a git checkout.
+check_source = conv.check_source
+
+
+@pytest.fixture(autouse=True)
+def any_source(monkeypatch):
+    monkeypatch.setattr(conv, "check_source", lambda source: "0" * 40)
+
+
 @pytest.fixture(scope="module")
 def sf2e():
     return conv.Reserved(conv.SYSTEMS["sf2e"]["terms"])
@@ -139,6 +149,37 @@ def test_an_entry_left_with_colour_and_no_rule_is_left_out(sf2e):
 def test_colour_dropped_beside_a_rule_does_not_leave_the_entry_out(sf2e):
     body = "Your ancestors fled the Swarm. You can Stride twice."
     assert sf2e.scrub(body) == "You can Stride twice."
+
+
+def test_an_items_colour_naming_the_setting_goes_and_the_item_stays(sf2e):
+    # Laser Pistol: `Upgrades: 1` and a paragraph of colour, no rule prose.
+    body = ("Upgrades: 1\n\nThis compact pistol is the most popular sidearm in the Pact Worlds "
+            "thanks to its reliability. Most common laser pistols have a lightweight polycarbon body.")
+    assert sf2e.scrub(body, item=True) == (
+        "Upgrades: 1\n\nMost common laser pistols have a lightweight polycarbon body.")
+
+
+def test_an_items_rule_naming_the_setting_still_leaves_it_out(sf2e):
+    body = "Upgrades: 1\n\nIt deals 1d6 fire damage to creatures in the Drift Beacon's area."
+    with pytest.raises(conv.RuleLost) as lost:
+        sf2e.scrub(body, item=True)
+    assert lost.value.term == "Drift"
+
+
+def test_an_item_left_with_colour_after_a_rule_sentence_goes_is_left_out(sf2e):
+    # "focus" is a rule word, so the dropped sentence may have been the rule.
+    body = ("Upgrades: 0\n\nA mainstay of the Azlanti Star Empire, this rifle has a slot to "
+            "focus its beams.")
+    with pytest.raises(conv.RuleLost):
+        sf2e.scrub(body, item=True)
+
+
+def test_an_items_colour_beside_its_rules_goes(sf2e):
+    body = ("Developed by scientists who survived a Swarm attack, this augmentation spits acid.\n\n"
+            "Effect You exhale acid in a 15-foot cone, dealing 3d6 acid damage.")
+    # Despoiler Maw: "attack" is a rule word, but the item's rules are still there.
+    assert sf2e.scrub(body, item=True) == \
+        "Effect You exhale acid in a 15-foot cone, dealing 3d6 acid damage."
 
 
 # --- a build stops, or leaves an entry out ------------------------------------------
@@ -466,6 +507,12 @@ def test_a_localize_key_no_file_holds_reads_as_its_words(lang):
     assert conv.text("<p>@Localize[PF2E.Rule.SpellSwapping]</p>") == "Spell Swapping"
 
 
+def test_a_bold_name_before_language_text_stands_as_its_own_paragraph(lang):
+    # Spell Repertoire: "<strong>Bard</strong> @Localize[...]" read "Bard You learn ...".
+    assert conv.text("<p><strong>Bard</strong> @Localize[PF2E.Rule.PartOne]</p>") == \
+        "Bard\n\nYou learn two spells."
+
+
 def test_without_language_files_a_key_reads_as_its_words(monkeypatch):
     monkeypatch.setattr(conv, "LANG", [])
     assert conv.text("<p>@Localize[PF2E.Rule.PartOne]</p>") == "Part One"
@@ -534,18 +581,43 @@ def test_a_price_set_for_a_bundle_names_the_count(price, text):
     assert conv.price_text(price) == text
 
 
+@pytest.mark.parametrize("price, text", [
+    ({"value": {"sp": 30}}, "30 credits"),                     # Laser Pistol
+    ({"value": {"sp": 64500}}, "64,500 credits"),
+    ({"value": {"sp": 1}}, "1 credit"),
+    ({"value": {"gp": 3}}, "30 credits"),                      # Foundry's sheet: 1 gp is 10 credits
+    ({"per": 10, "value": {"sp": 2}}, "2 credits per 10"),
+    ({"value": {}}, ""),
+])
+def test_a_starfinder_price_is_in_credits(price, text):
+    assert conv.price_text(price, "sf2e") == text
+
+
+@pytest.mark.parametrize("value, text", [(0, "—"), (0.1, "L"), (1, "1"), (2.0, "2"), (None, "")])
+def test_bulk_reads_as_the_book_prints_it(value, text):
+    assert conv.bulk_text(value) == text
+
+
 def test_an_abbreviated_usage_id_is_spelled_out():
     assert conv.usage_text("etched-onto-lm-nonmetal-armor") == \
-        "Etched Onto Light or Medium Nonmetal Armor"
-    assert conv.usage_text("etched-onto-med-heavy-armor") == "Etched Onto Medium or Heavy Armor"
+        "Etched onto light or medium nonmetal armor"
+    assert conv.usage_text("etched-onto-med-heavy-armor") == "Etched onto medium or heavy armor"
     # Foundry's ids are backwards: the Holy rune has `wo-holy-rune` and needs a
     # weapon that is not unholy.
     assert conv.usage_text("etched-onto-weapon-wo-holy-rune") == \
-        "Etched Onto a Weapon Without an Unholy Rune"
+        "Etched onto a weapon without an unholy rune"
     assert conv.usage_text("etched-onto-weapon-wo-unholy-rune") == \
-        "Etched Onto a Weapon Without a Holy Rune"
-    assert conv.usage_text("held-in-one-plus-hands") == "Held in one or more Hands"
-    assert conv.usage_text("held-in-one-hand") == "Held in one Hand"
+        "Etched onto a weapon without a holy rune"
+    assert conv.usage_text("held-in-one-plus-hands") == "Held in one or more hands"
+
+
+@pytest.mark.parametrize("usage, text", [
+    ("held-in-one-hand", "Held in one hand"),
+    ("installed-on-a-weapon-without-a-silencer", "Installed on a weapon without a silencer"),
+    ("worngloves", "Worn gloves"),
+])
+def test_usage_capitalizes_only_its_first_word(usage, text):
+    assert conv.usage_text(usage) == text
 
 
 def foundry_gear(name: str, book: str) -> dict:
@@ -582,3 +654,44 @@ def test_starfinder_gear_carries_its_price_bulk_and_usage(pack):
         assert set(entry) >= {"_id", "name", "level", "price", "bulk", "traits", "rarity",
                               "usage", "category", "description"}, entry["name"]
         assert entry["description"].strip(), entry["name"]
+
+
+# --- the source is public foundryvtt/pf2e ---------------------------------------------
+
+
+def git_repo(path: Path, origin: str) -> Path:
+    import subprocess
+    run = lambda *a: subprocess.run(["git", "-C", str(path), *a], check=True, capture_output=True)
+    path.mkdir(parents=True, exist_ok=True)
+    run("init", "-q")
+    run("-c", "user.name=t", "-c", "user.email=t@t", "commit", "-q", "--allow-empty", "-m", "x")
+    run("remote", "add", "origin", origin)
+    return path
+
+
+def test_a_source_that_is_not_a_git_checkout_stops_the_run(tmp_path, capsys):
+    with pytest.raises(SystemExit):
+        check_source(str(tmp_path))
+    assert "not a git checkout" in capsys.readouterr().err
+
+
+def test_a_fork_of_foundry_stops_the_run(tmp_path, capsys):
+    repo = git_repo(tmp_path / "pf2e", "ssh://git@git.example.com:2222/me/foundry-pf2e.git")
+    with pytest.raises(SystemExit):
+        check_source(str(repo))
+    assert "not https://github.com/foundryvtt/pf2e" in capsys.readouterr().err
+
+
+def test_a_commit_only_in_the_local_checkout_stops_the_run(tmp_path, capsys):
+    # origin is the public repository, but nothing fetched from it holds HEAD.
+    repo = git_repo(tmp_path / "pf2e", "https://github.com/foundryvtt/pf2e.git")
+    with pytest.raises(SystemExit):
+        check_source(str(repo))
+    assert "is not on any branch of foundryvtt/pf2e" in capsys.readouterr().err
+
+
+@pytest.mark.parametrize("url", ["https://github.com/foundryvtt/pf2e.git",
+                                 "https://github.com/foundryvtt/pf2e",
+                                 "git@github.com:foundryvtt/pf2e.git"])
+def test_the_public_repository_is_recognised(url):
+    assert conv.PUBLIC_REPO.search(url)

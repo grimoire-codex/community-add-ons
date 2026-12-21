@@ -4,7 +4,7 @@
   "schema_id": "starfinder-2e",
   "name": "Starfinder Player Core",
   "version": "1.0.1",
-  "description": "The ancestries, heritages, backgrounds, classes, class features, feats and spells of Starfinder Player Core, converted from the Pathfinder Second Edition system for Foundry VTT. ORC-licensed content from that one book only.",
+  "description": "The ancestries, heritages, backgrounds, classes, class features, feats, spells and equipment of Starfinder Player Core, converted from the Pathfinder Second Edition system for Foundry VTT. ORC-licensed content from that one book only.",
   "license": "ORC",
   "license_url": "https://paizo.com/orclicense",
   "attribution": "ORC Notice: This product is licensed under the ORC License located at the Library of Congress at TX 9-307-067 and available online at various locations. All warranties are disclaimed as set forth therein. Attribution: This product is based on the following Licensed Material: Starfinder Player Core © 2025 Paizo Inc., Authors: Jessica Catalan, Thurston Hillman, Jenny Jarzabski, Mike Kimmel, and Dustin Knight. Reserved Material: Starfinder and its trademarks are Paizo Inc.'s, and this pack is not published, endorsed, or specifically approved by Paizo Inc. Converted from the Pathfinder Second Edition system for Foundry Virtual Tabletop (https://github.com/foundryvtt/pf2e), whose code is licensed under the Apache License 2.0.",
@@ -63,6 +63,86 @@
         "category": {
           "type": "text",
           "label": "Type"
+        },
+        "weapon_category": {
+          "type": "text",
+          "label": "Weapon Category"
+        },
+        "weapon_group": {
+          "type": "text",
+          "label": "Weapon Group"
+        },
+        "damage": {
+          "type": "text",
+          "label": "Damage"
+        },
+        "damage_type": {
+          "type": "text",
+          "label": "Damage Type"
+        },
+        "hands": {
+          "type": "text",
+          "label": "Hands"
+        },
+        "range": {
+          "type": "number",
+          "label": "Range (feet)"
+        },
+        "reload": {
+          "type": "text",
+          "label": "Reload"
+        },
+        "capacity": {
+          "type": "number",
+          "label": "Capacity"
+        },
+        "expend": {
+          "type": "number",
+          "label": "Expend"
+        },
+        "ac_bonus": {
+          "type": "number",
+          "label": "AC Bonus"
+        },
+        "dex_cap": {
+          "type": "number",
+          "label": "Dex Cap"
+        },
+        "check_penalty": {
+          "type": "number",
+          "label": "Check Penalty"
+        },
+        "speed_penalty": {
+          "type": "number",
+          "label": "Speed Penalty"
+        },
+        "strength_req": {
+          "type": "number",
+          "label": "Strength"
+        },
+        "armor_category": {
+          "type": "text",
+          "label": "Armor Category"
+        },
+        "armor_group": {
+          "type": "text",
+          "label": "Armor Group"
+        },
+        "hardness": {
+          "type": "number",
+          "label": "Hardness"
+        },
+        "hit_points": {
+          "type": "number",
+          "label": "Hit Points"
+        },
+        "broken_threshold": {
+          "type": "number",
+          "label": "Broken Threshold"
+        },
+        "grade": {
+          "type": "text",
+          "label": "Grade"
         },
         "description": {
           "type": "textarea",

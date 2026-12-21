@@ -44,6 +44,7 @@ import json
 import os
 import pathlib
 import re
+import subprocess
 import sys
 from typing import NoReturn
 
@@ -430,6 +431,10 @@ def text(markup: str | None, kind: str = "") -> str:
     read as the spell's rank.
     """
     s = markup or ""
+    # "<p><strong>Bard</strong> @Localize[...]</p>": the bold name heads the
+    # paragraphs the key expands to (Spell Repertoire), so it stands alone
+    # rather than running into "The collection of spells...".
+    s = re.sub(r"(<p>\s*<strong>[^<]+</strong>)\s*(?=@Localize\[)", r"\1</p><p>", s)
     # Language-file text first, so the macros inside it are read like the rest.
     # It can itself hold a `@Localize`, so expand a few times.
     if LANG:
@@ -570,7 +575,7 @@ class Reserved:
             fixed = phrase.sub("", fixed)
         return None if self.search(fixed) else re.sub(r"\s+([,.;])", r"\1", fixed).strip()
 
-    def scrub(self, body: str) -> str:
+    def scrub(self, body: str, item: bool = False) -> str:
         """Drop every sentence, list item, table row or section that names the setting.
 
         A section under a heading that names it - Avatar's forms, one per deity -
@@ -584,6 +589,12 @@ class Reserved:
         entries, is colour alone: the dropped sentences were the rule, though no
         keyword said so ("you know which direction to travel to reach the
         Starstone").
+
+        Gear (`item=True`) often has no rule prose beyond `Upgrades: 1`, so
+        colour alone is what is left of most items. There, only a dropped
+        sentence with rule words (`_RULE_WORDS`) counts towards that check: the
+        Laser Pistol's "the most popular sidearm in the Pact Worlds thanks to
+        its reliability" is colour and goes, and the pistol stays.
         """
         kept_paragraphs: list[str] = []
         skipping = False
@@ -601,7 +612,7 @@ class Reserved:
                     found = self.search(line)
                     if not found:
                         lines.append(line)
-                    elif dropped is None:
+                    elif dropped is None and (not item or _RULE_WORDS.search(line)):
                         dropped = (line, found.group(0))
                     continue
                 sentences = []
@@ -614,7 +625,7 @@ class Reserved:
                         if fixed is None:
                             raise RuleLost(sentence, found.group(0))
                         sentences.append(fixed)
-                    elif dropped is None:
+                    elif dropped is None and (not item or _RULE_WORDS.search(sentence)):
                         dropped = (sentence, found.group(0))
                 if sentences:
                     lines.append(" ".join(sentences))
@@ -637,8 +648,8 @@ class Reserved:
         """A list field (languages, lores, prerequisites) loses each member that names the setting."""
         return [n for n in names if n and not self.search(n)]
 
-    def rules(self, markup: str, kind: str = "") -> str:
-        return self.scrub(text(markup, kind))
+    def rules(self, markup: str, kind: str = "", item: bool = False) -> str:
+        return self.scrub(text(markup, kind), item=item)
 
 
 #: Words that mark a sentence as a rule rather than colour. Deliberately broad:
@@ -681,7 +692,8 @@ def lead_trimmed(body: str, whole_paragraphs: bool = False) -> str:
     or heritage may open with a whole paragraph of it.
     """
     paragraphs = body.split("\n\n")
-    while whole_paragraphs and len(paragraphs) > 1 and not _RULE_WORDS.search(paragraphs[0]):
+    while (whole_paragraphs and len(paragraphs) > 1 and not _RULE_WORDS.search(paragraphs[0])
+           and not _heading(paragraphs[0])):
         paragraphs.pop(0)
     sentences = _SENTENCE.split(paragraphs[0])
     while len(sentences) > 1 and not _RULE_WORDS.search(sentences[0]):
@@ -809,19 +821,30 @@ def rarity(system: dict) -> str:
 _CURRENCY = [("pp", "pp"), ("gp", "gp"), ("sp", "sp"), ("cp", "cp")]
 
 
-def price_text(price) -> str:
+def price_text(price, system: str = "pf2e") -> str:
     """Foundry's `system.price` as a book would print it: `3 gp, 2 sp`, or ``.
 
     A price Foundry sets for a bundle - Arrows (10) for 1 sp - carries `per`;
     the book's count goes after it, `1 sp per 10`, so one arrow is not 1 sp.
+
+    Starfinder prices are in credits, which Foundry keeps in the `sp` slot
+    (1 gp is 10 credits, as its sheet counts them): `30 credits`.
     """
     if not isinstance(price, dict):
         return ""
     value = price.get("value")
     if not isinstance(value, dict) or not value:
         return ""
-    parts = [f"{value[key]} {label}" for key, label in _CURRENCY if value.get(key)]
-    text = ", ".join(parts)
+    if system == "sf2e":
+        credits = (100 * (value.get("pp") or 0) + 10 * (value.get("gp") or 0)
+                   + (value.get("sp") or 0) + (value.get("cp") or 0) / 10)
+        if not credits:
+            return ""
+        amount = int(credits) if float(credits).is_integer() else credits
+        text = f"{amount:,} credit{'' if amount == 1 else 's'}"
+    else:
+        parts = [f"{value[key]} {label}" for key, label in _CURRENCY if value.get(key)]
+        text = ", ".join(parts)
     per = price.get("per")
     if text and isinstance(per, int) and per > 1:
         text += f" per {per:,}"
@@ -829,16 +852,15 @@ def price_text(price) -> str:
 
 
 def bulk_text(value) -> str:
-    """Foundry stores Light Bulk as 0.1; a book prints it `L`."""
+    """Foundry stores Light Bulk as 0.1 and negligible Bulk as 0; a book prints `L` and `—`."""
     if value is None:
         return ""
+    if value == 0:
+        return "—"
     if value == 0.1:
         return "L"
     return str(int(value)) if isinstance(value, float) and value.is_integer() else str(value)
 
-
-_USAGE_SMALL = {"in", "a", "an", "the", "of", "or", "to", "with", "and", "one", "two",
-                "more"}
 
 # Usage ids Foundry abbreviates, spelled out. The language file is not in the
 # sparse checkout. The holy and unholy ids are named the wrong way round in
@@ -860,9 +882,93 @@ def usage_text(value) -> str:
     value = _USAGE_ABBREVIATED.get(str(value), str(value))
     # Foundry writes some usage ids without the space ("worngloves").
     value = re.sub(r"^worn(?=[a-z])", "worn ", value)
-    words = value.replace("-", " ").split()
-    return " ".join(w if i and w in _USAGE_SMALL else w[:1].upper() + w[1:]
-                    for i, w in enumerate(words))
+    words = " ".join(value.replace("-", " ").split())
+    # The id loses the hyphen a book keeps: "a two-handed weapon".
+    words = re.sub(r"\b(one|two) handed\b", r"\1-handed", words)
+    return words[:1].upper() + words[1:]
+
+
+def damage_text(damage: dict) -> str:
+    """A weapon's damage as a book prints it: `1d8 slashing`, `1 piercing`,
+    `1 acid plus 1d6 persistent acid`."""
+    parts = []
+    kind = damage.get("damageType") or ""
+    dice, die = damage.get("dice") or 0, damage.get("die") or ""
+    if die and dice:
+        parts.append(f"{dice}{die} {kind}".strip())
+    elif dice:
+        parts.append(f"{dice} {kind}".strip())
+    persistent = damage.get("persistent") or {}
+    if persistent.get("number") and persistent.get("faces"):
+        parts.append(f"{persistent['number']}d{persistent['faces']} persistent "
+                     f"{persistent.get('type') or kind}".strip())
+    return " plus ".join(parts)
+
+
+def _required(entry: dict, field: str):
+    """`system[field]` of a Foundry item; missing, it stops the build naming both."""
+    value = entry["system"].get(field)
+    if value is None:
+        fail(f'error: item "{entry["name"]}": Foundry field system.{field} is missing')
+    return value
+
+
+#: How many hands a weapon's usage id holds it in, as a book's Hands column prints it.
+_HANDS = {"held-in-one-hand": "1", "held-in-two-hands": "2", "held-in-one-plus-hands": "1+",
+          "held-in-one-or-two-hands": "1 or 2"}
+
+
+def item_stats(entry: dict, grade: bool) -> dict:
+    """The stat block a book prints for a weapon, armor or shield.
+
+    Other gear gets none of these fields, rather than zeros that would read as
+    real numbers; a weapon with no range (a melee weapon) gets no range.
+    """
+    s = entry["system"]
+    kind = entry.get("type", "")
+    stats: dict = {}
+    if kind == "armor":
+        stats = {
+            "ac_bonus": _required(entry, "acBonus"), "dex_cap": _required(entry, "dexCap"),
+            "check_penalty": _required(entry, "checkPenalty"),
+            "speed_penalty": _required(entry, "speedPenalty"),
+            # No Strength entry means none is needed.
+            "strength_req": s.get("strength") or 0,
+            "armor_category": _required(entry, "category"),
+            "armor_group": s.get("group") or ""}
+    elif kind == "shield":
+        hp = s.get("hp") or {}
+        stats = {"ac_bonus": _required(entry, "acBonus"),
+                 "speed_penalty": _required(entry, "speedPenalty"),
+                 "hardness": s.get("hardness") or 0, "hit_points": hp.get("max") or 0}
+        if hp.get("max"):
+            # A shield's Broken Threshold is half its Hit Points; Foundry works it out.
+            stats["broken_threshold"] = hp["max"] // 2
+    elif kind == "weapon":
+        damage = _required(entry, "damage")
+        stats = {"weapon_category": _required(entry, "category"),
+                 "weapon_group": s.get("group") or ""}
+        # A grenade that only blinds or a smoke grenade deals no damage, and a
+        # weapon worn on the hand is not held: those fields are left out.
+        if damage_text(damage):
+            stats["damage"] = damage_text(damage)
+            stats["damage_type"] = damage.get("damageType") or ""
+        hands = _HANDS.get((s.get("usage") or {}).get("value"))
+        if hands:
+            stats["hands"] = hands
+        if s.get("range"):
+            stats["range"] = s["range"]
+        reload = (s.get("reload") or {}).get("value")
+        if reload not in (None, ""):
+            stats["reload"] = str(reload)
+        capacity = (s.get("ammo") or {}).get("capacity")
+        if capacity:
+            stats["capacity"] = capacity
+        if s.get("expend"):
+            stats["expend"] = s["expend"]
+    if grade and stats and s.get("grade"):
+        stats["grade"] = s["grade"]
+    return stats
 
 
 def build(source: str, system: str, book: str, cfg: dict,
@@ -959,7 +1065,8 @@ def build(source: str, system: str, book: str, cfg: dict,
         if f["name"] in left_out:
             continue
         try:
-            item_text[f["name"]] = res.rules((f["system"].get("description") or {}).get("value"))
+            item_text[f["name"]] = res.rules((f["system"].get("description") or {}).get("value"),
+                                             item=True)
         except RuleLost as lost:
             left_out.add(f["name"])
             omitted.append((f["name"], "item", f"rule names {lost.term}"))
@@ -1158,7 +1265,7 @@ def build(source: str, system: str, book: str, cfg: dict,
         out["item"].append({
             "_id": claim(it["name"], "item"), "name": it["name"],
             "level": (s.get("level") or {}).get("value", 0),
-            "price": price_text(s.get("price")),
+            "price": price_text(s.get("price"), system),
             # Foundry stores a coin's Bulk as the 1 that 1,000 coins weigh, and
             # applies the 1,000 in code; the book prints the rule, so the entry does.
             "bulk": ("1 per 1,000 coins" if s.get("category") == "coin"
@@ -1166,11 +1273,41 @@ def build(source: str, system: str, book: str, cfg: dict,
             "traits": tr, "rarity": rarity(s),
             "usage": usage_text((s.get("usage") or {}).get("value")),
             "category": title(it.get("type", "")),
+            **item_stats(it, system == "sf2e"),
             "description": desc})
 
     if not matched:
         fail(f'error: book "{book}": no ORC items found in {os.path.join(source, "packs", system)}')
     return out, omitted
+
+
+#: The one public source the packs are built from; their READMEs pin a commit of it.
+PUBLIC_REPO = re.compile(r"github\.com[:/]foundryvtt/pf2e(?:\.git)?/?$")
+
+
+def check_source(source: str) -> str:
+    """The commit `source` is at, once it is known to be public foundryvtt/pf2e.
+
+    A pack's README pins a commit anyone can check out. A checkout of a fork,
+    or a commit that exists only locally, would build packs nobody else can
+    rebuild, so the run stops before writing anything.
+    """
+    def git(*args: str) -> str:
+        done = subprocess.run(["git", "-C", source, *args], capture_output=True, text=True)
+        return done.stdout.strip() if done.returncode == 0 else ""
+
+    url = git("remote", "get-url", "origin")
+    if not url:
+        fail(f"error: {source}: not a git checkout of foundryvtt/pf2e; clone "
+             "https://github.com/foundryvtt/pf2e.git and check out the commit the pack's README pins")
+    if not PUBLIC_REPO.search(url):
+        fail(f"error: {source}: its origin is {url}, not https://github.com/foundryvtt/pf2e; "
+             "build only from the public repository")
+    head = git("rev-parse", "HEAD")
+    if not git("branch", "-r", "--contains", head, "--list", "origin/*"):
+        fail(f"error: {source}: commit {head[:10]} is not on any branch of foundryvtt/pf2e "
+             "(git fetch origin, or check out a public commit)")
+    return head
 
 
 def run(argv: list[str]) -> None:
@@ -1196,6 +1333,8 @@ def run(argv: list[str]) -> None:
         print(f'warning: --book builds "{args.book}" alone, so its ids may differ from a '
               "combined build; do not commit its output", file=sys.stderr)
 
+    head = check_source(args.source)
+    print(f"building from foundryvtt/pf2e at {head}", file=sys.stderr)
     packs_dir = os.path.join(args.source, "packs", args.system)
     if not os.path.isdir(packs_dir):
         fail(f"error: {packs_dir}: not found (sparse-checkout packs/{args.system}/...?)")

@@ -3,7 +3,7 @@
   "pack_id": "pf2e-player-core",
   "schema_id": "pathfinder-2e",
   "name": "Pathfinder Player Core",
-  "version": "1.0.2",
+  "version": "1.0.1",
   "description": "The ancestries, heritages, backgrounds, classes, class features, feats and spells of Pathfinder Player Core (the remastered core rulebook), converted from the Pathfinder Second Edition system for Foundry VTT. ORC-licensed content from that one book only.",
   "license": "ORC",
   "license_url": "https://paizo.com/orclicense",

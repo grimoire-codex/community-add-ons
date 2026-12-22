@@ -248,7 +248,7 @@
     {
       "id": "pendragon-6e",
       "name": "Pendragon 6th Edition",
-      "version": "1.1.0",
+      "version": "1.1.1",
       "path": "character-sheets/pendragon-6e/pendragon-6e.json",
       "sha256": "fdd95f4522cb9d4ed44c09469041c93ef3d49c8fb12f83852e3ac512cb55fb42",
       "custom_layout": true,

@@ -198,6 +198,21 @@ export class Browser {
     if (!campaigns.some((campaign) => campaign.id === this.campaignId)) {
       this.campaignId = campaigns[0].id;
     }
+    // Built once per visit, so changing it doesn't take the keyboard off it.
+    if (!this.toolbar.hasChildNodes()) this.buildCampaignPicker(campaigns);
+    const resources = await client.json(`/campaigns/${this.campaignId}/resources`, { signal });
+    return resources
+      .filter((resource) => resource.resource_type in RESOURCES)
+      .filter((resource) => !this.revealed || resource.visibility !== "gm")
+      .map((resource) => ({
+        kind: RESOURCES[resource.resource_type],
+        id: resource.resource_id,
+        name: titleOf(resource.name),
+        thumbnail: resource.has_thumbnail,
+      }));
+  }
+
+  buildCampaignPicker(campaigns) {
     this.toolbar.replaceChildren(
       select(
         {
@@ -218,27 +233,18 @@ export class Browser {
         },
       })
     );
-    const resources = await client.json(`/campaigns/${this.campaignId}/resources`, { signal });
-    return resources
-      .filter((resource) => resource.resource_type in RESOURCES)
-      .filter((resource) => !this.revealed || resource.visibility !== "gm")
-      .map((resource) => ({
-        kind: RESOURCES[resource.resource_type],
-        id: resource.resource_id,
-        name: titleOf(resource.name),
-        thumbnail: resource.has_thumbnail,
-      }));
   }
 
   card(client, item, signal) {
     const picture = h("span", { class: "picture" });
     if (item.thumbnail) this.loadThumbnail(client, item, picture, signal);
-    return h(
+    const card = h(
       "button",
-      { type: "button", class: "card", title: item.name, onclick: () => this.open(client, item, picture) },
+      { type: "button", class: "card", title: item.name, onclick: () => this.open(client, item, card) },
       picture,
       h("span", { class: "name" }, item.name)
     );
+    return card;
   }
 
   /** Images can't send the API key themselves, so they are fetched and shown from memory. */
@@ -254,11 +260,14 @@ export class Browser {
     }
   }
 
-  open(client, item, picture) {
+  open(client, item, card) {
     this.viewing = new AbortController();
     this.openPage();
-    showDetails(this.page, client, item, picture.cloneNode(true), {
-      back: () => this.closePage(),
+    showDetails(this.page, client, item, card.querySelector(".picture").cloneNode(true), {
+      back: () => {
+        this.closePage();
+        card.focus();
+      },
       signal: this.viewing.signal,
     });
   }

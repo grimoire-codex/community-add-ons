@@ -207,7 +207,8 @@ h1 {
   overflow-wrap: anywhere;
 }
 
-form {
+form,
+.details > .body {
   display: flex;
   flex-direction: column;
   gap: 12px;

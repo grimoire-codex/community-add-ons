@@ -4,7 +4,7 @@ import { test } from "node:test";
 
 import { manifest } from "../manifest.mjs";
 import { GrimoireClient, normalizeUrl } from "../src/api.js";
-import { LABEL, ensureLink, outlasts, publicUrl } from "../src/links.js";
+import { LABEL, ensureLink, extendLink, outlasts, publicUrl } from "../src/links.js";
 import { centered, mapGrid, mimeOf, tokenGrid } from "../src/placement.js";
 import { t } from "../src/strings.js";
 
@@ -66,7 +66,9 @@ test("a refusal carries Grimoire's own reason", async (context) => {
 test("an item's link is reused, and only ever extended", async () => {
   const reuse = async (existing, days) => {
     const client = fakeClient([existing]);
-    const { created } = await ensureLink(client, "map", "m1", days);
+    const { link: found, created } = await ensureLink(client, "map", "m1", days);
+    assert.deepEqual(client.sent, [], "nothing changes until the picture is known to load");
+    await extendLink(client, found, days);
     return { created, sent: client.sent };
   };
   assert.deepEqual(await reuse(link(), 7), { created: false, sent: [] });
@@ -112,6 +114,11 @@ test("a map's grid follows the picture's size and starts at its first corner", (
   const at = (width) => mapGrid({ width, authoring: authoring(data) });
   assert.deepEqual(at(1400), { dpi: 70, offset: { x: 21, y: 56 } });
   assert.deepEqual(at(700), { dpi: 35, offset: { x: 10.5, y: 28 } });
+});
+
+test("a grid corrected by hand wins over the one walls were drawn on", () => {
+  const map = authoring({ pixels_per_grid: 70 }, { source: "manual", cell_px: 100 });
+  assert.equal(mapGrid({ width: 1400, authoring: map }).dpi, 100);
 });
 
 test("PDFs take their grid from the number of squares, and unknown grids are guessed", () => {

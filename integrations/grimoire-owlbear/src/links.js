@@ -43,28 +43,24 @@ export function publicUrl(client, link) {
 }
 
 /**
- * A link to `type` (map or token) `id` that lasts at least `days`. A link that
- * exists already is only ever extended: other scenes may be using it.
- *
- * `created` tells a new link from one that was there before.
+ * A link to `type` (map or token) `id`: the one it already has, or a new one that
+ * lasts `days`. `created` tells which.
  */
 export async function ensureLink(client, type, id, days) {
   const links = await client.json("/share-links", {
     params: { resource_type: type, resource_id: id },
   });
   const existing = findReusable(links);
-  if (existing) {
-    const link = outlasts(existing, days)
-      ? existing
-      : await client.json(`/share-links/${existing.id}`, {
-          method: "PATCH",
-          body: { expires_in_days: days },
-        });
-    return { link, created: false };
-  }
+  if (existing) return { link: existing, created: false };
   const link = await client.json("/share-links", {
     method: "POST",
     body: { resource_type: type, resource_id: id, label: LABEL, expires_in_days: days },
   });
   return { link, created: true };
+}
+
+/** Make a link last at least `days`. Never shortens it: other scenes may be using it. */
+export async function extendLink(client, link, days) {
+  if (outlasts(link, days)) return;
+  await client.json(`/share-links/${link.id}`, { method: "PATCH", body: { expires_in_days: days } });
 }

@@ -25,6 +25,15 @@ export function mimeOf(filename) {
   return TYPES[/\.([a-z0-9]+)$/i.exec(filename ?? "")?.[1].toLowerCase()];
 }
 
+/** Pixels in one square of the picture Grimoire measured, or 0 when it doesn't know. */
+export function knownCell({ grid, data, pixel_width: measured }) {
+  if (!measured) return 0;
+  // Walls remember the grid they were drawn on, but a grid set by hand is newer
+  // or the same.
+  if (grid.source !== "manual" && data?.pixels_per_grid) return data.pixels_per_grid;
+  return grid.source === "default" ? 0 : grid.cell_px;
+}
+
 /**
  * A map's grid, with its first corner as the offset.
  *
@@ -38,8 +47,7 @@ export function mapGrid({ width, authoring }) {
   if (measured) {
     // The picture players load can be another size than the one Grimoire measured.
     const scale = width / measured;
-    const px = data?.pixels_per_grid || grid.cell_px;
-    cell = px * scale;
+    cell = (knownCell(authoring) || DEFAULT_CELL) * scale;
     offset = {
       x: (data?.grid_offset?.x ?? 0) * scale,
       y: (data?.grid_offset?.y ?? 0) * scale,

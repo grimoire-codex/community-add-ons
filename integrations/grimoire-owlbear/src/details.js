@@ -2,7 +2,7 @@
 
 import { checkbox, errorText, field, h, hint, problem, select } from "./dom.js";
 import { LIFETIMES } from "./links.js";
-import { mimeOf } from "./placement.js";
+import { knownCell, mimeOf } from "./placement.js";
 import { addMap, addToken } from "./scene.js";
 import * as settings from "./settings.js";
 import { t } from "./strings.js";
@@ -55,8 +55,9 @@ function lifetimeField() {
   );
 }
 
-function gridHint({ grid, data, pixel_width: measured }) {
-  const px = measured && (data?.pixels_per_grid || (grid.source !== "default" && grid.cell_px));
+function gridHint(authoring) {
+  const { grid } = authoring;
+  const px = knownCell(authoring);
   if (px) return hint(t("Grid", { px: Math.round(px * 100) / 100 }));
   if (grid.source !== "default" && grid.width) return hint(t("GridSquares", grid));
   return hint(t("NoGrid"));
@@ -122,14 +123,17 @@ function addForm(item, { fields, add }) {
  * `picture` is an element that shows its thumbnail.
  */
 export async function showDetails(page, client, item, picture, { back, signal }) {
+  const leave = h("button", { type: "button", class: "back", onclick: back }, `‹ ${t("Back")}`);
+  const body = h("div", { class: "body" });
+  page.replaceChildren(leave, picture, h("h1", {}, item.name), body);
+  leave.focus();
+
   let latest;
-  const show = (...content) => {
-    page.replaceChildren(
-      h("button", { type: "button", class: "back", onclick: back }, `‹ ${t("Back")}`),
-      picture,
-      h("h1", {}, item.name),
-      ...content.filter(Boolean)
-    );
+  const show = (...content) => body.replaceChildren(...content.filter(Boolean));
+  const choose = async (id) => {
+    await load(id);
+    // The picker was rebuilt; keep the keyboard on it.
+    if (latest === id) body.querySelector("select")?.focus();
   };
   const load = async (id) => {
     latest = id;
@@ -139,7 +143,7 @@ export async function showDetails(page, client, item, picture, { back, signal })
     try {
       const record = await client.json(`/${item.kind}/${id}`, { signal });
       if (stale()) return;
-      const versions = versionField(record, load);
+      const versions = versionField(record, choose);
       const reason = obstacle(record);
       if (reason) {
         show(versions, hint(reason));

@@ -47,7 +47,8 @@ Then turn on **Grimoire Library** in your room's extensions.
 
 2. **Create an API key.** In Grimoire, go to **Settings → Connections → API Keys** and
    give a new key **Read** on `maps`, `tokens` and `campaigns`, and **Read and write** on
-   `share-links`. It needs nothing else.
+   `share-links`. It needs nothing else. If you aren't an admin, ask one to turn on API
+   keys for you first, under **Settings → People**.
 
 3. **Enter both in Owlbear Rodeo.** Click the Grimoire icon at the top left of the room,
    and fill in **Connection**. **Test connection** shows which areas the key can read.

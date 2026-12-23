@@ -3,7 +3,7 @@
 import OBR, { buildImage } from "@owlbear-rodeo/sdk";
 
 import { GrimoireError } from "./api.js";
-import { ensureLink, publicUrl } from "./links.js";
+import { ensureLink, extendLink, publicUrl } from "./links.js";
 import { centered, mapGrid, mimeOf, tokenGrid } from "./placement.js";
 
 /** Pixel size of a picture, loaded the way Owlbear loads it for each player. */
@@ -55,6 +55,7 @@ async function addPicture(client, { type, id, name, days, visible, layer, gridOf
       .layer(layer)
       .visible(visible)
       .build();
+    if (!created) await extendLink(client, link, days);
     await OBR.scene.items.addItems([item]);
     return item;
   } catch (error) {

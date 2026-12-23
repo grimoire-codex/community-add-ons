@@ -1,0 +1,47 @@
+name: Publish the Owlbear Rodeo extension
+
+# Owlbear Rodeo runs the extension from GitHub Pages, so publishing the site is
+# the release: everyone who installed it gets the new version.
+on:
+  push:
+    branches: [main]
+    paths:
+      - "integrations/grimoire-owlbear/**"
+      - ".github/workflows/deploy-owlbear.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency: deploy-pages
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}grimoire-owlbear/manifest.json
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Test and build
+        working-directory: integrations/grimoire-owlbear
+        run: |
+          npm ci
+          npm test
+          npm run build
+          mkdir "$RUNNER_TEMP/site"
+          mv dist "$RUNNER_TEMP/site/grimoire-owlbear"
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: ${{ runner.temp }}/site
+
+      - id: deploy
+        uses: actions/deploy-pages@v4

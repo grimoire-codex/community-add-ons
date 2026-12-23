@@ -24,7 +24,7 @@
   "level": 1,
   "actions": "",
   "traits": "Mystic",
-  "description": "Connection Skill Occultism\n\nConnection Spells cantrip: Scan Environment; 1st: Akashic Download; 2nd: Instant Virus; 3rd: Hypercognition; 4th: Clairvoyance; 5th: Wave of Warning; 6th: Truesight; 7th: Death Sentence; 8th: Akashic Revival; 9th: Foresight\n\nEpiphany Spells initial: Akashic Fount; advanced: Akashic Assistant; greater: Data Drain\n\nHarmony When you Transfer Vitality, the target receives a psychic download from the Akashic Record and can immediately attempt to Recall Knowledge as a reaction. This doesn't trigger any special abilities, reactions, or free actions that trigger when a creature uses Recall Knowledge.\n\nPerfect Harmony You create an extradimensional memory palace that functions as Planar Palace. Creating a door to the demiplane takes 1 minute. The memory palace keeps the same layout each time you access it, adjustable during daily preparations. Each phantasmal minion in your memory palace functions as an akashic assistant (like those created by the akashic assistant epiphany spell)."
+  "description": "Tradition occult\n\nConnection Skill Occultism\n\nConnection Spells cantrip: Scan Environment; 1st: Akashic Download; 2nd: Instant Virus; 3rd: Hypercognition; 4th: Clairvoyance; 5th: Wave of Warning; 6th: Truesight; 7th: Death Sentence; 8th: Akashic Revival; 9th: Foresight\n\nEpiphany Spells initial: Akashic Fount; advanced: Akashic Assistant; greater: Data Drain\n\nHarmony When you Transfer Vitality, the target receives a psychic download from the Akashic Record and can immediately attempt to Recall Knowledge as a reaction. This doesn't trigger any special abilities, reactions, or free actions that trigger when a creature uses Recall Knowledge.\n\nPerfect Harmony You create an extradimensional memory palace that functions as Planar Palace. Creating a door to the demiplane takes 1 minute. The memory palace keeps the same layout each time you access it, adjustable during daily preparations. Each phantasmal minion in your memory palace functions as an akashic assistant (like those created by the akashic assistant epiphany spell)."
  },
  {
   "_id": "analyst",
@@ -51,7 +51,7 @@
   "level": 1,
   "actions": "",
   "traits": "Witchwarper",
-  "description": "Paradox Skill Deception\n\nParadox Spells cantrip: Stumble; 1st: Shifting Surge; 2nd: Dispel Magic; 3rd: Void Whispers; 4th: Eldritch Wrath; 5th: Wall of Stone; 6th: Slice Reality; 7th: Death Sentence; 8th: Void Vessel; 9th: Call Cosmos\n\nWarp Spells initial: Warp Terrain; advanced: Warp World; greater: Parallel Forms\n\nQuantum Field Movements blur as images of alternate iterations of your enemies flicker around them. When an enemy in your quantum field attempts an action with the concentrate trait, the action is disrupted unless they succeed at a DC 5 Flat. The first time a creature fails this check, it becomes temporarily immune for 24 hours."
+  "description": "Tradition arcane\n\nParadox Skill Deception\n\nParadox Spells cantrip: Stumble; 1st: Shifting Surge; 2nd: Dispel Magic; 3rd: Void Whispers; 4th: Eldritch Wrath; 5th: Wall of Stone; 6th: Slice Reality; 7th: Death Sentence; 8th: Void Vessel; 9th: Call Cosmos\n\nWarp Spells initial: Warp Terrain; advanced: Warp World; greater: Parallel Forms\n\nQuantum Field Movements blur as images of alternate iterations of your enemies flicker around them. When an enemy in your quantum field attempts an action with the concentrate trait, the action is disrupted unless they succeed at a DC 5 Flat. The first time a creature fails this check, it becomes temporarily immune for 24 hours."
  },
  {
   "_id": "armor-expertise",
@@ -591,7 +591,7 @@
   "level": 1,
   "actions": "",
   "traits": "Witchwarper",
-  "description": "Paradox Skill Piloting\n\nParadox Spells cantrip: Injury Echo; 1st: Fleet Step; 2nd: Temporal Bullets; 3rd: Time's Edge; 4th: Weight of Ages; 5th: Chrono Push; 6th: Phantasmal Calamity; 7th: True Target; 8th: Moment of Renewal; 9th: Foresight\n\nWarp Spells initial: Warp Time; advanced: Accelerate; greater: Time Loop\n\nQuantum Field You have a modicum of control of the temporal flow that surrounds you. An enemy creature that uses a move action inside your quantum field takes a –5-foot status penalty to its Speed during that action. You and your allies gain a +5-foot status bonus to Speed during move actions that are used inside your quantum field."
+  "description": "Tradition occult\n\nParadox Skill Piloting\n\nParadox Spells cantrip: Injury Echo; 1st: Fleet Step; 2nd: Temporal Bullets; 3rd: Time's Edge; 4th: Weight of Ages; 5th: Chrono Push; 6th: Phantasmal Calamity; 7th: True Target; 8th: Moment of Renewal; 9th: Foresight\n\nWarp Spells initial: Warp Time; advanced: Accelerate; greater: Time Loop\n\nQuantum Field You have a modicum of control of the temporal flow that surrounds you. An enemy creature that uses a move action inside your quantum field takes a –5-foot status penalty to its Speed during that action. You and your allies gain a +5-foot status bonus to Speed during move actions that are used inside your quantum field."
  },
  {
   "_id": "primary-target-feature",
@@ -681,7 +681,7 @@
   "level": 1,
   "actions": "",
   "traits": "Mystic",
-  "description": "Connection Skill Performance\n\nConnection Spells cantrip: Summon Instrument; 1st: Motivating Ringtone; 2nd: Noise Blast; 3rd: Hypnotize; 4th: Battle Sonata; 5th: Synaptic Pulse; 6th: Vibrant Pattern; 7th: Howl; 8th: Uncontrollable Dance; 9th: Unfathomable Song\n\nEpiphany Spells initial: Anthem; advanced: Shuffle; greater: Remix\n\nHarmony When you Transfer Vitality, you can extend the duration of any active epiphany from the rhythm connection by 1 round.\n\nPerfect Harmony The first time each round you Transfer Vitality, the target who regained Hit Points can Stride as a free action. This has the traversal trait."
+  "description": "Tradition primal\n\nConnection Skill Performance\n\nConnection Spells cantrip: Summon Instrument; 1st: Motivating Ringtone; 2nd: Noise Blast; 3rd: Hypnotize; 4th: Battle Sonata; 5th: Synaptic Pulse; 6th: Vibrant Pattern; 7th: Howl; 8th: Uncontrollable Dance; 9th: Unfathomable Song\n\nEpiphany Spells initial: Anthem; advanced: Shuffle; greater: Remix\n\nHarmony When you Transfer Vitality, you can extend the duration of any active epiphany from the rhythm connection by 1 round.\n\nPerfect Harmony The first time each round you Transfer Vitality, the target who regained Hit Points can Stride as a free action. This has the traversal trait."
  },
  {
   "_id": "savvy-improviser",
@@ -699,7 +699,7 @@
   "level": 1,
   "actions": "",
   "traits": "Mystic",
-  "description": "Connection Skill Stealth\n\nConnection Spells cantrip: Figment; 1st: Grim Tendrils; 2nd: Invisibility; 3rd: Slow; 4th: Flicker; 5th: Shadow Blast; 6th: Mislead; 7th: Eclipse Burst; 8th: Disappearance; 9th: Phantasmagoria\n\nEpiphany Spells initial: Shadow Snap; advanced: Cloying Shadows; greater: Shadow Prison\n\nHarmony When you Transfer Vitality, the target's shadow darkens and swells, reducing bright light within a 10-foot emanation of the target to dim light. This is a form of magical darkness and can overcome non-magical light sources or attempt to counteract magical light. The target becomes Concealed while in this dim light and can use the concealed condition to Hide. This lasts until the end of your next turn.\n\nPerfect Harmony You gain the Umbral Stride action. When you Transfer Vitality, the target can use this action once before the end of their next turn."
+  "description": "Tradition divine\n\nConnection Skill Stealth\n\nConnection Spells cantrip: Figment; 1st: Grim Tendrils; 2nd: Invisibility; 3rd: Slow; 4th: Flicker; 5th: Shadow Blast; 6th: Mislead; 7th: Eclipse Burst; 8th: Disappearance; 9th: Phantasmagoria\n\nEpiphany Spells initial: Shadow Snap; advanced: Cloying Shadows; greater: Shadow Prison\n\nHarmony When you Transfer Vitality, the target's shadow darkens and swells, reducing bright light within a 10-foot emanation of the target to dim light. This is a form of magical darkness and can overcome non-magical light sources or attempt to counteract magical light. The target becomes Concealed while in this dim light and can use the concealed condition to Hide. This lasts until the end of your next turn.\n\nPerfect Harmony You gain the Umbral Stride action. When you Transfer Vitality, the target can use this action once before the end of their next turn."
  },
  {
   "_id": "sharpshooter-feature",

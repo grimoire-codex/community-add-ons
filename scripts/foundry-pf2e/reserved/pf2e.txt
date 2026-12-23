@@ -107,3 +107,6 @@ Ragathiel
 Kazutal
 Tsukiyo
 Hei Feng
+# the order of knights; Starfinder's Tech Core carries them too (Hellknight Plate,
+# and the Electroflail's opening phrase)
+Hellknights?

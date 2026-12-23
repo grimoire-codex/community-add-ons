@@ -192,7 +192,7 @@
   "targets": "",
   "defense": "",
   "duration": "",
-  "description": "You release a magically self-editing line of code into the target, tackling the root cause of any technical failings afflicting it. You attempt to counteract the glitching condition affecting the target. Regardless of the result, the target becomes immune to bugfix for 1 minute."
+  "description": "You release a magically self-editing line of code into the target, tackling the root cause of any technical failings afflicting it. You attempt to counteract the Glitching condition affecting the target. Regardless of the result, the target becomes immune to bugfix for 1 minute."
  },
  {
   "_id": "build-booster-ring",
@@ -312,7 +312,7 @@
   "targets": "the triggering creature",
   "defense": "Will",
   "duration": "",
-  "description": "Trigger A creature within range Casts a Spell or performs an action with the auditory trait. You interrupt a creature's speech with a censoring emoji resembling a speaker with a line through it or a giant red X around its mouth or speakers. The triggering creature must attempt a Will save.\n\nCritical Success The creature is unaffected.\n\nSuccess The creature is Off-Guard until the end of your next turn.\n\nFailure The creature is Stupefied 1 and off-guard for 1 minute.\n\nCritical Failure The creature is Stupefied 3 and off-guard for 1 minute."
+  "description": "Trigger A creature within range Casts a Spell or performs an action with the auditory trait.\n\nYou interrupt a creature's speech with a censoring emoji resembling a speaker with a line through it or a giant red X around its mouth or speakers. The triggering creature must attempt a Will save.\n\nCritical Success The creature is unaffected.\n\nSuccess The creature is Off-Guard until the end of your next turn.\n\nFailure The creature is Stupefied 1 and off-guard for 1 minute.\n\nCritical Failure The creature is Stupefied 3 and off-guard for 1 minute."
  },
  {
   "_id": "circuit-trace",

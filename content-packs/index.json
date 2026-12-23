@@ -1,7 +1,7 @@
 {
   "$schema": "../schema/content-pack-index.schema.json",
   "version": 1,
-  "generated": "2026-12-11T15:37:50+00:00",
+  "generated": "2026-12-23T22:38:09+00:00",
   "packs": [
     {
       "pack_id": "dnd-5e-srd",
@@ -357,7 +357,7 @@
         {
           "name": "_meta.json",
           "path": "content-packs/pf2e-player-core/_meta.json",
-          "sha256": "66a675554aeb2cea43ccfc67876252347a0e581bef7e07b28dabe0d032b0fed5",
+          "sha256": "c1dc89a1e56b2d5118e8aa5e56fb85099f53531d9e7153e20826a5bfa16d9072",
           "bytes": 1835
         },
         {
@@ -381,14 +381,14 @@
         {
           "name": "feat.json",
           "path": "content-packs/pf2e-player-core/feat.json",
-          "sha256": "19ce762e3709aa8a85db1bd4d81a2fd2b321295e31d5989af2885651775fa974",
-          "bytes": 476951
+          "sha256": "03196ee7d2d8fc74e4f2ffc03ac8e734fa7de43716f277e6528fb025eadbedbe",
+          "bytes": 476827
         },
         {
           "name": "feature.json",
           "path": "content-packs/pf2e-player-core/feature.json",
-          "sha256": "01b4f4c5b734b12d1603658fb3a7b91152bfdd0be36eac8b9b89eece2f8d1350",
-          "bytes": 109219
+          "sha256": "e1ff2c228badf843acb1e7b11e447522bb7fd9c781cdb52e97ecd2e942da66df",
+          "bytes": 117066
         },
         {
           "name": "heritage.json",
@@ -399,8 +399,8 @@
         {
           "name": "spell.json",
           "path": "content-packs/pf2e-player-core/spell.json",
-          "sha256": "8e5e00d43990019e9ff758f130cf0af1e93f7fbe09189b76626a03096f9f595b",
-          "bytes": 477099
+          "sha256": "068049d759dc13a36137626cab2a74fc1214fca19d25515b63026679beda63e8",
+          "bytes": 477054
         }
       ],
       "entry_count": 1606,
@@ -413,7 +413,7 @@
         "heritage",
         "spell"
       ],
-      "version": "1.0.0",
+      "version": "1.0.1",
       "description": "The ancestries, heritages, backgrounds, classes, class features, feats and spells of Pathfinder Player Core (the remastered core rulebook), converted from the Pathfinder Second Edition system for Foundry VTT. ORC-licensed content from that one book only.",
       "license": "ORC",
       "license_url": "https://paizo.com/orclicense",
@@ -428,8 +428,8 @@
         {
           "name": "_meta.json",
           "path": "content-packs/sf2e-player-core/_meta.json",
-          "sha256": "facc82195949bd25dba23d73195a9135cf46957c42e9c7b2d5f118af6e3df453",
-          "bytes": 1329
+          "sha256": "16ef0cdb29db85dc1659a4ef5067e9d4d570d0d8b820fedaa43dad25249f1aa8",
+          "bytes": 4450
         },
         {
           "name": "ancestry.json",
@@ -458,8 +458,8 @@
         {
           "name": "feature.json",
           "path": "content-packs/sf2e-player-core/feature.json",
-          "sha256": "a6047d2fbe8f30c8aec39ff1b7259031dc282b0e29f5597985d0c64f61a2403e",
-          "bytes": 76652
+          "sha256": "079cfc83c1cd2278406df37d4ab0c2e376e290c730e942be376f414aae140fa0",
+          "bytes": 76752
         },
         {
           "name": "heritage.json",
@@ -468,13 +468,19 @@
           "bytes": 14613
         },
         {
+          "name": "item.json",
+          "path": "content-packs/sf2e-player-core/item.json",
+          "sha256": "f1244f1e0eb1ca7316e8a6467325d128df4f6042a223515a22318a18943f1426",
+          "bytes": 315785
+        },
+        {
           "name": "spell.json",
           "path": "content-packs/sf2e-player-core/spell.json",
           "sha256": "b4d5d3fcb972e328bb70d4d4ede0239fa856685a492578c5af9c14e64f872559",
           "bytes": 169825
         }
       ],
-      "entry_count": 882,
+      "entry_count": 1330,
       "content_types": [
         "ancestry",
         "background",
@@ -482,10 +488,11 @@
         "feat",
         "feature",
         "heritage",
+        "item",
         "spell"
       ],
-      "version": "1.0.0",
-      "description": "The ancestries, heritages, backgrounds, classes, class features, feats and spells of Starfinder Player Core, converted from the Pathfinder Second Edition system for Foundry VTT. ORC-licensed content from that one book only.",
+      "version": "1.0.1",
+      "description": "The ancestries, heritages, backgrounds, classes, class features, feats, spells and equipment of Starfinder Player Core, converted from the Pathfinder Second Edition system for Foundry VTT. ORC-licensed content from that one book only.",
       "license": "ORC",
       "license_url": "https://paizo.com/orclicense",
       "attribution": "ORC Notice: This product is licensed under the ORC License located at the Library of Congress at TX 9-307-067 and available online at various locations. All warranties are disclaimed as set forth therein. Attribution: This product is based on the following Licensed Material: Starfinder Player Core \u00a9 2025 Paizo Inc., Authors: Jessica Catalan, Thurston Hillman, Jenny Jarzabski, Mike Kimmel, and Dustin Knight. Reserved Material: Starfinder and its trademarks are Paizo Inc.'s, and this pack is not published, endorsed, or specifically approved by Paizo Inc. Converted from the Pathfinder Second Edition system for Foundry Virtual Tabletop (https://github.com/foundryvtt/pf2e), whose code is licensed under the Apache License 2.0.",
@@ -499,8 +506,8 @@
         {
           "name": "_meta.json",
           "path": "content-packs/sf2e-tech-core/_meta.json",
-          "sha256": "f1a57307a714cc20ff66195ede559cd346f9873bd6b336e7178620f86323df64",
-          "bytes": 1585
+          "sha256": "970e5ddbf2f5e35309a4426bfa3e0d2837e1c43486b5c04c12cb72eb9189975a",
+          "bytes": 4706
         },
         {
           "name": "ancestry.json",
@@ -539,13 +546,19 @@
           "bytes": 7097
         },
         {
+          "name": "item.json",
+          "path": "content-packs/sf2e-tech-core/item.json",
+          "sha256": "2f0e0f28cf95caf938ce3f41c43ddb0ed17c8a628ce0c643fda444253aa691d7",
+          "bytes": 378900
+        },
+        {
           "name": "spell.json",
           "path": "content-packs/sf2e-tech-core/spell.json",
-          "sha256": "ca8fc7a47870310f774e8f65334790e270684d8d13184342343d7c63ad423d67",
-          "bytes": 87404
+          "sha256": "2da1de4040cbc37309779a36385b0faacca68f91c0c770d2124ca933f4b96728",
+          "bytes": 87407
         }
       ],
-      "entry_count": 496,
+      "entry_count": 961,
       "content_types": [
         "ancestry",
         "background",
@@ -553,10 +566,11 @@
         "feat",
         "feature",
         "heritage",
+        "item",
         "spell"
       ],
-      "version": "1.0.0",
-      "description": "The ancestries, heritages, backgrounds, classes, class features, feats and spells of Starfinder Tech Core, converted from the Pathfinder Second Edition system for Foundry VTT. ORC-licensed content from that one book only.",
+      "version": "1.0.1",
+      "description": "The ancestries, heritages, backgrounds, classes, class features, feats, spells and equipment of Starfinder Tech Core, converted from the Pathfinder Second Edition system for Foundry VTT. ORC-licensed content from that one book only.",
       "license": "ORC",
       "license_url": "https://paizo.com/orclicense",
       "attribution": "ORC Notice: This product is licensed under the ORC License located at the Library of Congress at TX 9-307-067 and available online at various locations. All warranties are disclaimed as set forth therein. Attribution: This product is based on the following Licensed Material: Starfinder Tech Core \u00a9 2026 Paizo Inc. Authors: James Abendroth, Alexander Augunas, Kate Baker, James Beck, Vishesh Bhartiya, Harry Bigle, Joseph Blomquist, Tineke Bolleman, Jessica Catalan, Brite Cheney, John Curtin, Alison Cybe, Kim Frandsen, Sasha Laranoa Harving, Dustin Knight, Derry Luttrell, Mahpiya, Randal Meyer, Solomon St. John, Tony Saunders, Abbey Schnell, Sam W Tennyson, Aras Yazgan. Reserved Material: Starfinder and its trademarks are Paizo Inc.'s, and this pack is not published, endorsed, or specifically approved by Paizo Inc. Converted from the Pathfinder Second Edition system for Foundry Virtual Tabletop (https://github.com/foundryvtt/pf2e), whose code is licensed under the Apache License 2.0.",

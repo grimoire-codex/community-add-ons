@@ -597,7 +597,7 @@
   "targets": "",
   "defense": "Will",
   "duration": "1 minute",
-  "description": "You become intensely entrancing, and creatures are distracted by you as long as they remain within the area. You can exclude any creatures you choose from the effects. If a creature is in the aura when you Cast the Spell or when a creature enters the area for the first time, it must attempt a Will saving throw. If a creature leaves and reenters, it uses the results of its original save.\n\nCritical Success The creature is unaffected and temporarily immune for 1 hour.\n\nSuccess The creature is Fascinated with you for its next action, then is temporarily immune for 1 hour.\n\nFailure The creature is Fascinated with you.\n\nCritical Failure The creature is Fascinated with you, and its attitude toward you improves by one step.\n\nHeightened (+1) Increase the size of the emanation by 15 feet."
+  "description": "You become intensely entrancing, and creatures are distracted by you as long as they remain within the area. You can exclude any creatures you choose from the effects. If a creature is in the aura when you Cast the Spell or when it enters the aura for the first time, it must attempt a Will saving throw. If a creature leaves and reenters, it uses the results of its original save.\n\nCritical Success The creature is unaffected and temporarily immune for 1 hour.\n\nSuccess The creature is Fascinated with you for its next action, then is temporarily immune for 1 hour.\n\nFailure The creature is fascinated with you.\n\nCritical Failure The creature is fascinated with you, and its attitude toward you improves by one step.\n\nHeightened (+1) Increase the size of the emanation by 15 feet."
  },
  {
   "_id": "cataclysm",
@@ -2202,7 +2202,7 @@
   "targets": "",
   "defense": "",
   "duration": "1 minute",
-  "description": "You become living flame, giving you fire immunity, resistance 10 to precision damage, and weakness 5 to cold and to water. Any creature that touches you or damages you with an unarmed attack or non-reach melee weapon takes 3d6 fire damage.\n\nYour unarmed attacks deal an additional 1d4 fire damage, and your fire spells deal one additional die of fire damage (of the same damage die the spell uses). You can cast Ignition as an innate spell; the casting is reduced from 2 actions to 1.\n\nIn fire form, you have a fly Speed of 40 feet and don't need to breathe.\n\nHeightened (9th) Creatures touching you take 4d6 fire damage instead of 3d6, your unarmed attacks deal 2d4 additional fire damage, and you have a fly Speed of 60 feet."
+  "description": "You become living flame, giving you fire immunity, resistance 10 to precision damage, and weakness 5 to cold and to water. Any creature that touches you or damages you with an unarmed attack or non-reach melee weapon takes 3d6 fire damage.\n\nYour unarmed attacks deal an additional 1d4 fire damage, and your fire spells deal one additional die of fire damage (of the same damage die the spell uses). You can cast Ignition as an innate spell; the casting is reduced from 2 actions to 1.\n\nIn fire form, you have a fly Speed of 40 feet and don't need to breathe.\n\nHeightened (9th) Creatures touching you take 4d6 fire damage instead of 3d6, your unarmed attacks deal an additional 2d4 fire damage, and you have a fly Speed of 60 feet."
  },
  {
   "_id": "figment",
@@ -3687,7 +3687,7 @@
   "targets": "",
   "defense": "Fortitude",
   "duration": "",
-  "description": "You unleash a wave of death to snuff out the life force of those in its path. Each living creature of 17th level or lower in the line must attempt a Fortitude save. If the damage from massacre reduces a creature to 0 Hit Points, that creature dies instantly. If massacre doesn't kill even a single creature, the void energy hungrily turns backward toward you, dealing an additional 30 void damage to every living creature in the line (even those above 17th level) and 30 void damage to you.\n\nCritical Success The creature is unaffected.\n\nSuccess The creature takes 9d6 void damage.\n\nFailure The creature takes (ternary(gte(the spell's rank,10),115,100)) void damage.\n\nCritical Failure The creature dies.\n\nHeightened (10th) The spell can affect living creatures up to 19th level. Increase the damage to 10d6 on a success, and to 115 on a failure."
+  "description": "You unleash a wave of death to snuff out the life force of those in its path. Each living creature of 17th level or lower in the line must attempt a Fortitude save. If the damage from massacre reduces a creature to 0 Hit Points, that creature dies instantly. If massacre doesn't kill even a single creature, the void energy hungrily turns backward toward you, dealing an additional 30 void damage to every living creature in the line (even those above 17th level) and 30 void damage to you.\n\nCritical Success The creature is unaffected.\n\nSuccess The creature takes 9d6 void damage.\n\nFailure The creature takes 100 void damage.\n\nCritical Failure The creature dies.\n\nHeightened (10th) The spell can affect living creatures up to 19th level. Increase the damage to 10d6 on a success, and to 115 on a failure."
  },
  {
   "_id": "mending",

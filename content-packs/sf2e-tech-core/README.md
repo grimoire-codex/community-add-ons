@@ -16,7 +16,7 @@ each other's companions, never duplicates.
 | `feature.json` | 41 | Class features by level, and ancestry features |
 | `feat.json` | 320 | Ancestry, class, general and skill feats, with actions, traits and prerequisites |
 | `spell.json` | 97 | Spells and cantrips (rank 0), with traditions, casting, range, area, defense and heightening |
-| `item.json` | 463 | Weapons, armor, gear, consumables and magic items, with level, price in credits, Bulk, traits, rarity and usage. Weapons add category, group, damage, hands, range, reload, capacity and expend; armor its AC bonus, Dex cap, check and Speed penalties, Strength, category and group; shields their AC bonus, Hardness, Hit Points and Broken Threshold |
+| `item.json` | 465 | Weapons, armor, gear, consumables and magic items, with level, price in credits, Bulk, traits, rarity and usage. Weapons add category, group, damage, hands, range, reload, capacity and expend; armor its AC bonus, Dex cap, check and Speed penalties, Strength, category and group; shields their AC bonus, Hardness, Hit Points and Broken Threshold |
 
 The `item` type is this pack's own, declared in its `_meta.json` under
 `content_types`. Grimoire shows it, read-only, in the Starfinder **Compendium** tab
@@ -79,6 +79,8 @@ deities, the Drift - as Reserved Material. So the pack carries rules text only:
 - Gear often has no rule prose beyond `Upgrades: 1`, so an item is left out for
   being colour alone only when a dropped sentence had rule words in it. The Laser
   Pistol loses "the most popular sidearm in the Pact Worlds" and keeps its stats.
+  Aeon Storm and Stormbreaker Armor lose a colour sentence that only looks like a rule; the
+  converter lists those by name.
 
 Left out by name (a name matching a reserved term):
 
@@ -106,10 +108,8 @@ Left out because a sentence that states its rule names the setting and the rule 
 | --- | --- | --- |
 | Keeper of Traditions | feat | Verces |
 | Aeonheart Living Hologram | heritage | Azlanti |
-| Aeon Storm | item | Azlanti |
 | Hellsight | item | Hell |
 | Hellsight (Tactical) | item | Hell |
-| Stormbreaker Armor | item | Veskarium |
 | Universal Translation App (Advanced) | item | Absalom |
 | Universal Translation App (Commercial) | item | Absalom |
 | Universal Translation App (Tactical) | item | Absalom |

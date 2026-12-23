@@ -90,6 +90,16 @@ SYSTEMS = {
         # Heaven, Hell, the Astral Plane), so both term files apply.
         "terms": ["pf2e", "sf2e"],
         "required_directories": ["equipment"],
+        # Gear whose sentence naming the setting is colour, though a word in it
+        # reads as a rule ("focus", "strike forces", "treated", the 5 of a planet's
+        # name). Each was read by a person. An exception holds only while the
+        # sentence still opens with these words, so new text is looked at again.
+        "colour_sentences": {
+            "Aeon Rifle": "A mainstay of the",
+            "Aeon Storm": "This submachine gun is a favored weapon",
+            "Shooting Starknife": "This traditional star-shaped blade design",
+            "Stormbreaker Armor": "Originally developed to protect",
+        },
     },
 }
 
@@ -575,7 +585,7 @@ class Reserved:
             fixed = phrase.sub("", fixed)
         return None if self.search(fixed) else re.sub(r"\s+([,.;])", r"\1", fixed).strip()
 
-    def scrub(self, body: str, item: bool = False) -> str:
+    def scrub(self, body: str, item: bool = False, colour: str = "") -> str:
         """Drop every sentence, list item, table row or section that names the setting.
 
         A section under a heading that names it - Avatar's forms, one per deity -
@@ -595,6 +605,9 @@ class Reserved:
         sentence with rule words (`_RULE_WORDS`) counts towards that check: the
         Laser Pistol's "the most popular sidearm in the Pact Worlds thanks to
         its reliability" is colour and goes, and the pistol stays.
+
+        A sentence naming the setting that opens with `colour` was read by a person
+        and is colour whatever words it holds, so it goes without either check.
         """
         kept_paragraphs: list[str] = []
         skipping = False
@@ -620,6 +633,8 @@ class Reserved:
                     found = self.search(sentence)
                     if not found:
                         sentences.append(sentence)
+                    elif colour and sentence.startswith(colour):
+                        continue
                     elif _STATES_RULE.search(sentence) and not _EXAMPLE.search(sentence):
                         fixed = self._without_phrase(sentence)
                         if fixed is None:
@@ -648,8 +663,8 @@ class Reserved:
         """A list field (languages, lores, prerequisites) loses each member that names the setting."""
         return [n for n in names if n and not self.search(n)]
 
-    def rules(self, markup: str, kind: str = "", item: bool = False) -> str:
-        return self.scrub(text(markup, kind), item=item)
+    def rules(self, markup: str, kind: str = "", item: bool = False, colour: str = "") -> str:
+        return self.scrub(text(markup, kind), item=item, colour=colour)
 
 
 #: Words that mark a sentence as a rule rather than colour. Deliberately broad:
@@ -872,6 +887,11 @@ _USAGE_ABBREVIATED = {
     "etched-onto-weapon-wo-holy-rune": "etched-onto-a-weapon-without-an-unholy-rune",
     "etched-onto-weapon-wo-unholy-rune": "etched-onto-a-weapon-without-a-holy-rune",
     "held-in-one-plus-hands": "held-in-one-or-more-hands",
+    "installed-in-one-handed-weapon-grip": "installed-in-a-one-handed-weapon-grip",
+    "installed-in-ranged-weapon-without-a-loudener": "installed-in-a-ranged-weapon-without-a-loudener",
+    "installed-in-two-handed-weapon": "installed-in-a-two-handed-weapon",
+    # "Other" tells a reader nothing.
+    "other": "",
 }
 
 
@@ -932,10 +952,10 @@ def item_stats(entry: dict, grade: bool) -> dict:
             "ac_bonus": _required(entry, "acBonus"), "dex_cap": _required(entry, "dexCap"),
             "check_penalty": _required(entry, "checkPenalty"),
             "speed_penalty": _required(entry, "speedPenalty"),
-            # No Strength entry means none is needed.
-            "strength_req": s.get("strength") or 0,
-            "armor_category": _required(entry, "category"),
-            "armor_group": s.get("group") or ""}
+            "armor_category": title(_required(entry, "category")),
+            "armor_group": title(s.get("group") or "")}
+        if s.get("strength"):
+            stats["strength_req"] = s["strength"]
     elif kind == "shield":
         hp = s.get("hp") or {}
         stats = {"ac_bonus": _required(entry, "acBonus"),
@@ -946,13 +966,13 @@ def item_stats(entry: dict, grade: bool) -> dict:
             stats["broken_threshold"] = hp["max"] // 2
     elif kind == "weapon":
         damage = _required(entry, "damage")
-        stats = {"weapon_category": _required(entry, "category"),
-                 "weapon_group": s.get("group") or ""}
+        stats = {"weapon_category": title(_required(entry, "category")),
+                 "weapon_group": title(s.get("group") or "")}
         # A grenade that only blinds or a smoke grenade deals no damage, and a
         # weapon worn on the hand is not held: those fields are left out.
         if damage_text(damage):
             stats["damage"] = damage_text(damage)
-            stats["damage_type"] = damage.get("damageType") or ""
+            stats["damage_type"] = title(damage.get("damageType") or "")
         hands = _HANDS.get((s.get("usage") or {}).get("value"))
         if hands:
             stats["hands"] = hands
@@ -960,14 +980,15 @@ def item_stats(entry: dict, grade: bool) -> dict:
             stats["range"] = s["range"]
         reload = (s.get("reload") or {}).get("value")
         if reload not in (None, ""):
-            stats["reload"] = str(reload)
+            # Foundry's "-" is a weapon that is never reloaded; a book prints a dash.
+            stats["reload"] = "—" if reload == "-" else str(reload)
         capacity = (s.get("ammo") or {}).get("capacity")
         if capacity:
             stats["capacity"] = capacity
         if s.get("expend"):
             stats["expend"] = s["expend"]
     if grade and stats and s.get("grade"):
-        stats["grade"] = s["grade"]
+        stats["grade"] = title(s["grade"])
     return stats
 
 
@@ -1061,12 +1082,13 @@ def build(source: str, system: str, book: str, cfg: dict,
     # stats, so an item's description is allowed to come out empty where a feat's
     # is not.
     item_text: dict[str, str] = {}
+    colour = cfg.get("colour_sentences", {})
     for f in equipment:
         if f["name"] in left_out:
             continue
         try:
             item_text[f["name"]] = res.rules((f["system"].get("description") or {}).get("value"),
-                                             item=True)
+                                             item=True, colour=colour.get(f["name"], ""))
         except RuleLost as lost:
             left_out.add(f["name"])
             omitted.append((f["name"], "item", f"rule names {lost.term}"))
@@ -1282,19 +1304,25 @@ def build(source: str, system: str, book: str, cfg: dict,
 
 
 #: The one public source the packs are built from; their READMEs pin a commit of it.
-PUBLIC_REPO = re.compile(r"github\.com[:/]foundryvtt/pf2e(?:\.git)?/?$")
+#: GitHub ignores the case of an owner and repository name.
+PUBLIC_REPO = re.compile(r"^(?:https://|ssh://)?(?:[^@/]+@)?github\.com[:/]foundryvtt/pf2e(?:\.git)?/?$",
+                         re.IGNORECASE)
 
 
 def check_source(source: str) -> str:
     """The commit `source` is at, once it is known to be public foundryvtt/pf2e.
 
-    A pack's README pins a commit anyone can check out. A checkout of a fork,
-    or a commit that exists only locally, would build packs nobody else can
-    rebuild, so the run stops before writing anything.
+    A pack's README pins a commit anyone can check out. A checkout of a fork, a
+    commit that exists only locally, or files edited since that commit would
+    build packs nobody else can rebuild, so the run stops before writing anything.
     """
-    def git(*args: str) -> str:
-        done = subprocess.run(["git", "-C", source, *args], capture_output=True, text=True)
-        return done.stdout.strip() if done.returncode == 0 else ""
+    def git(*args: str) -> str | None:
+        """The command's output, or None when it fails."""
+        try:
+            done = subprocess.run(["git", "-C", source, *args], capture_output=True, text=True)
+        except FileNotFoundError:
+            fail("error: git: not found; the converter needs it to check where its source came from")
+        return done.stdout.strip() if done.returncode == 0 else None
 
     url = git("remote", "get-url", "origin")
     if not url:
@@ -1303,10 +1331,19 @@ def check_source(source: str) -> str:
     if not PUBLIC_REPO.search(url):
         fail(f"error: {source}: its origin is {url}, not https://github.com/foundryvtt/pf2e; "
              "build only from the public repository")
-    head = git("rev-parse", "HEAD")
-    if not git("branch", "-r", "--contains", head, "--list", "origin/*"):
-        fail(f"error: {source}: commit {head[:10]} is not on any branch of foundryvtt/pf2e "
-             "(git fetch origin, or check out a public commit)")
+    head = git("rev-parse", "--verify", "HEAD")
+    if not head or not git("branch", "-r", "--contains", head, "--list", "origin/*"):
+        fail(f"error: {source}: commit {(head or 'HEAD')[:10]} is not on any branch of "
+             "foundryvtt/pf2e (git fetch origin, or check out a public commit)")
+    # Only the JSON the converter reads; an ignored file is read like any other.
+    changed = git("status", "--porcelain", "--untracked-files=all", "--ignored", "--",
+                  ":(glob)packs/**/*.json", ":(glob)static/lang/*.json")
+    if changed is None:
+        fail(f"error: {source}: git status failed, so its files can't be checked against {head[:10]}")
+    if changed:
+        lines = changed.splitlines()
+        fail(f"error: {source}: {len(lines)} file(s) differ from commit {head[:10]}, "
+             f"such as {lines[0].split(maxsplit=1)[1]}; restore them, or use a fresh clone")
     return head
 
 
